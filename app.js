@@ -879,7 +879,7 @@ function renderSidebar() {
     const isUnsemesteredChitChat = !channel.semester_id && String(channel.name || "").trim().toLocaleLowerCase() === "chit chat";
     const unread = state.channelUnread.get(channel.id)?.count || 0;
     const channelName = channelDisplayName(channel.name);
-    return el("div", { class: `channel${channel.id === state.channel?.id ? " is-active" : ""}${isUnsemesteredChitChat ? " is-chit-chat" : ""}` },
+    return el("div", { class: `channel channel-theme-${(subjectNumber - 1) % 6}${channel.semester_id ? " semester-channel" : ""}${channel.id === state.channel?.id ? " is-active" : ""}${isUnsemesteredChitChat ? " is-chit-chat" : ""}` },
       el("button", {
         class: `channel-link${isUnsemesteredChitChat ? " chit-chat-link" : ""}`, type: "button", title: `${channelName}${unread ? ` · ${unread} unread message${unread === 1 ? "" : "s"}` : ""}`,
         "aria-label": `${channelName}${unread ? `, ${unread} unread message${unread === 1 ? "" : "s"}` : ""}`,
@@ -903,9 +903,9 @@ function renderSidebar() {
   }
   const loose = state.channels.filter((channel) => !channel.semester_id);
   if (loose.length) tree.push(el("div", { class: "category" }, ...loose.map((channel, index) => channelRow(channel, index + 1))));
-  for (const semester of state.semesters) {
+  for (const [semesterIndex, semester] of state.semesters.entries()) {
     const channels = state.channels.filter((channel) => channel.semester_id === semester.id);
-    tree.push(el("div", { class: "category" },
+    tree.push(el("div", { class: `category semester-category semester-theme-${semesterIndex % 6}` },
       el("div", { class: "category-head" }, el("span", { text: semester.name }),
         admin ? rowActions([[`Add a channel to ${semester.name}`, "+", () => addChannel(semester)], [`Rename ${semester.name}`, "✎", () => renameSemester(semester)], [`Delete ${semester.name}`, "✕", () => deleteSemester(semester)]]) : null),
       ...channels.map((channel, index) => channelRow(channel, index + 1)),
@@ -917,6 +917,9 @@ function renderSidebar() {
 
 function renderHeader() {
   const channel = state.channel;
+  const roomIndex = channel ? state.channels.filter((candidate) => candidate.semester_id === channel.semester_id).findIndex((candidate) => candidate.id === channel.id) : -1;
+  const roomThemes = ["#65d6c8", "#b69cff", "#ff9c72", "#e4c76a", "#78b8ff", "#ef8fbd"];
+  document.querySelector(".main")?.style.setProperty("--room-accent", roomThemes[Math.max(0, roomIndex) % roomThemes.length]);
   const special = state.workspace && { "spirit-ai": ["doom", "Spirit AI"], memories: ["camera", "Memories"], admin: ["🛠", "Admin panel"] }[state.view];
   document.querySelector(".channel-title").hidden = !channel && !special;
   document.querySelector(".tabs").hidden = !channel;
