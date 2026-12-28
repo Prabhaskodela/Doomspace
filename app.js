@@ -845,19 +845,13 @@ function upsertFile(row) {
 /* ---------- Rendering ---------- */
 
 function renderRail() {
-  $("rail-list").replaceChildren(...state.workspaces.map((workspace) => {
-    const active = workspace.id === state.workspace?.id;
-    return el("button", {
-      id: active ? "ws-menu-btn" : undefined,
-      class: `rail-btn${active ? " is-active" : ""}${workspace.icon_path ? " has-photo" : ""}`,
-      type: "button",
-      title: active ? `${workspace.name} · Workspace options` : workspace.name,
-      "aria-label": active ? `${workspace.name} workspace options` : workspace.name,
-      "aria-haspopup": active ? "menu" : undefined,
-      "aria-expanded": active ? String(!$("ws-menu").hidden) : undefined,
-      onclick: () => active ? toggleMenu() : openWorkspace(workspace.id),
-    }, workspaceIcon(workspace));
-  }));
+  $("rail-list").replaceChildren(...state.workspaces.map((workspace) => el("button", {
+    class: `rail-btn${workspace.id === state.workspace?.id ? " is-active" : ""}${workspace.icon_path ? " has-photo" : ""}`,
+    type: "button",
+    title: workspace.name,
+    "aria-label": workspace.name,
+    onclick: () => openWorkspace(workspace.id),
+  }, workspaceIcon(workspace))));
 }
 
 function rowActions(actions) {
@@ -3697,8 +3691,7 @@ function toggleMenu(open) {
   if (open === undefined) open = menu.hidden;
   if (open && !state.workspace) return;
   menu.hidden = !open;
-  const menuButton = $("ws-menu-btn");
-  if (menuButton) menuButton.setAttribute("aria-expanded", String(open));
+  $("ws-menu-btn").setAttribute("aria-expanded", String(open));
   if (!open || !state.workspace) return;
   const admin = state.role === "admin";
   const owner = state.workspace.created_by === state.user.id;
