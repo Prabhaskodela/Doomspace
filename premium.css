@@ -1689,3 +1689,23 @@ html,body,.app{background:#101113!important;color:#f4f4f5!important}
 :focus-visible{outline-color:#dedfe2!important}
 ::-webkit-scrollbar-track{background:#111214!important}::-webkit-scrollbar-thumb{background:#505157!important;border-color:#111214!important}
 ::selection{background:#aeb0b566!important;color:#fff!important}
+
+
+/* Forest-sage accent: replace remaining blue/cyan highlights while keeping charcoal surfaces. */
+:root{--accent:#91a88e;--accent-soft:#c4d5bd;--accent-glow:#91a88e18;--violet:#91a88e;--pink:#b5c6a9;--mint:#a9bea0;--amber:#c3b18a}
+.ws-name,.ws-name:hover,.ws-name[aria-expanded=true]{border-color:#91a88e55!important}
+.rail-btn:hover,.rail-btn.add:hover,.rail-btn.join:hover,.rail-btn.is-active{border-color:#91a88e!important;box-shadow:0 0 0 3px #91a88e18!important}
+.memories-link:hover,.memories-link.is-active{border-color:#91a88e!important}
+.channel.is-active{box-shadow:inset 3px 0 #a9bea0,0 8px 24px #0008!important}
+.tab.is-active::after{background:#a9bea0!important}
+.channel-title .hash,.intro-hash{color:#c4d5bd!important;border-color:#91a88e45!important}
+.channel-sem{border-color:#91a88e38!important;color:#c4d5bd!important}
+.msg-meta strong{color:#b5c6a9!important}
+.reply-bar{border-left-color:#91a88e!important}
+.composer:focus-within{border-color:#91a88e!important;box-shadow:0 0 0 3px #91a88e18,0 14px 38px #0009!important}
+.attach:hover,.tool:hover,.icon-btn:hover,.btn:hover,.profile-action:hover,.photo-choose:hover,.mention-option:hover{border-color:#91a88e!important}
+.send{background:linear-gradient(135deg,#c4d5bd,#849b80)!important;border-color:#d5e2cf!important;color:#151915!important}
+.input:focus,.select:focus,.text-input:focus,textarea:focus,select:focus{border-color:#91a88e!important;box-shadow:0 0 0 3px #91a88e18!important}
+#storage-fill{background:linear-gradient(90deg,#718a6d,#c4d5bd)!important}
+:focus-visible{outline-color:#b5c6a9!important}
+::selection{background:#91a88e66!important;color:#fff!important}
