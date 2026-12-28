@@ -880,52 +880,38 @@ function renderSidebar() {
     const unread = state.channelUnread.get(channel.id)?.count || 0;
     const channelName = channelDisplayName(channel.name);
     return el("div", { class: `channel${channel.id === state.channel?.id ? " is-active" : ""}${isUnsemesteredChitChat ? " is-chit-chat" : ""}` },
-      el("button", { class: `channel-link${isUnsemesteredChitChat ? " chit-chat-link" : ""}`, type: "button",
-        title: channelName, "aria-label": channelName, onclick: () => openChannel(channel.id) },
-        isUnsemesteredChitChat ? el("span", { class: "channel-group-logo", "aria-hidden": "true" }, workspaceIcon(workspace))
+      el("button", {
+        class: `channel-link${isUnsemesteredChitChat ? " chit-chat-link" : ""}`, type: "button", title: `${channelName}${unread ? ` · ${unread} unread message${unread === 1 ? "" : "s"}` : ""}`,
+        "aria-label": `${channelName}${unread ? `, ${unread} unread message${unread === 1 ? "" : "s"}` : ""}`,
+        onclick: () => openChannel(channel.id),
+      },
+        isUnsemesteredChitChat
+          ? el("span", { class: "channel-group-logo", "aria-hidden": "true" }, workspaceIcon(workspace))
           : el("span", { class: "hash subject-number", "aria-hidden": "true", text: subjectNumber }),
         el("span", { class: "channel-copy" },
           el("span", { class: "channel-label", text: channelName }),
           channel.course_code ? el("span", { class: "channel-code-mini", text: channel.course_code }) : null),
         unread ? el("span", { class: "channel-unread", text: unread > 99 ? "99+" : String(unread), "aria-hidden": "true" }) : null),
-      admin ? rowActions([[ `Edit ${channelName}`, "✎", () => editChannel(channel) ], [ `Delete ${channelName}`, "✕", () => deleteChannel(channel) ]]) : null);
+      admin ? rowActions([[`Edit ${channelName}`, "✎", () => editChannel(channel)], [`Delete ${channelName}`, "✕", () => deleteChannel(channel)]]) : null);
   };
-  const section = (name, ...items) => el("section", { class: "nav-section" }, el("div", { class: "category-head", text: name }), ...items);
-  const navButton = (label, icon, active, action) => el("button", {
-    class: `workspace-nav-link${active ? " is-active" : ""}`, type: "button", onclick: action,
-    "aria-current": active ? "page" : "false",
-  }, el("span", { class: "workspace-nav-icon", "aria-hidden": "true" }, icon),
-  el("span", { class: "workspace-nav-label", text: label }));
   const tree = [];
   if (workspace) {
-    const loose = state.channels.filter((channel) => !channel.semester_id);
-    const chitChat = loose.find((channel) => String(channel.name || "").trim().toLocaleLowerCase() === "chit chat") || loose[0];
-    tree.push(section("FAVORITES", el("div", { class: "favorites-empty", text: "Pin workspaces for quick access" })));
-    tree.push(section("OVERVIEW",
-      navButton("Home", "⌂", state.view === "channel" && Boolean(state.channel && !state.channel.semester_id), () => chitChat ? openChannel(chitChat.id) : showEmpty("channel")),
-      navButton("Memories", "▧", state.view === "memories", openMemories),
-      navButton("Workspaces", "▦", false, () => $("rail-list").scrollIntoView({ behavior: "smooth", block: "nearest" }))));
-    tree.push(section("PLANNING",
-      navButton("Spirit AI", "✧", state.view === "spirit-ai", openSpiritAi),
-      navButton("Spirit AI Settings", "⚙", false, openSpiritAiSettings),
-      navButton("Local AI Settings", "⌘", false, openAiSettings)));
-    tree.push(section("KNOWLEDGE",
-      navButton("Wiki", "▤", state.view === "channel" && state.tab === "files", () => {
-        const target = state.channel || chitChat;
-        if (target && state.channel?.id !== target.id) void openChannel(target.id);
-        if (target) setTab("files");
-      })));
-    if (admin) tree.push(section("WORKSPACE ADMIN", navButton("Admin panel", "⚒", state.view === "admin", openAdmin)));
-    for (const semester of state.semesters) {
-      const channels = state.channels.filter((channel) => channel.semester_id === semester.id);
-      tree.push(el("div", { class: "category" },
-        el("div", { class: "category-head", text: semester.name },
-          admin ? rowActions([[ `Add a channel to ${semester.name}`, "+", () => addChannel(semester) ], [ `Rename ${semester.name}`, "✎", () => renameSemester(semester) ], [ `Delete ${semester.name}`, "✕", () => deleteSemester(semester) ]]) : null),
-        ...channels.map((channel, index) => channelRow(channel, index + 1)),
-        channels.length ? null : el("p", { class: "category-empty", text: admin ? "No subjects yet. Add one with +" : "No subjects yet" })));
-    }
-    if (admin) tree.push(el("button", { class: "add-semester", type: "button", onclick: addSemester }, "+ Add semester"));
+    tree.push(el("button", { class: `spirit-ai-link${state.view === "spirit-ai" ? " is-active" : ""}`, type: "button", onclick: openSpiritAi },
+      el("span", { "aria-hidden": "true", text: "✦" }), "Spirit AI"));
+    tree.push(el("button", { class: `memories-link${state.view === "memories" ? " is-active" : ""}`, type: "button", onclick: openMemories },
+      el("span", { class: "memories-mark", "aria-hidden": "true" }, memoriesIcon()), "Memories"));
   }
+  const loose = state.channels.filter((channel) => !channel.semester_id);
+  if (loose.length) tree.push(el("div", { class: "category" }, ...loose.map((channel, index) => channelRow(channel, index + 1))));
+  for (const semester of state.semesters) {
+    const channels = state.channels.filter((channel) => channel.semester_id === semester.id);
+    tree.push(el("div", { class: "category" },
+      el("div", { class: "category-head" }, el("span", { text: semester.name }),
+        admin ? rowActions([[`Add a channel to ${semester.name}`, "+", () => addChannel(semester)], [`Rename ${semester.name}`, "✎", () => renameSemester(semester)], [`Delete ${semester.name}`, "✕", () => deleteSemester(semester)]]) : null),
+      ...channels.map((channel, index) => channelRow(channel, index + 1)),
+      channels.length ? null : el("p", { class: "category-empty", text: admin ? "No channels yet. Add one with +" : "No channels yet" })));
+  }
+  if (admin && state.workspace) tree.push(el("button", { class: "add-semester", type: "button", onclick: addSemester }, "+ Add semester"));
   $("channel-tree").replaceChildren(...tree);
 }
 
