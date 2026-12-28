@@ -1641,3 +1641,15 @@ input:focus,textarea:focus,select:focus,.input:focus{outline:0!important;border-
 @media(max-width:1050px){.members{background:#0b1510!important}.channel-header,.main-header{padding:0 18px!important}}
 @media(max-width:760px){.nav{grid-template-columns:58px minmax(0,1fr)!important}.nav-brand{height:62px!important;padding:0 12px!important}.nav-brand img{width:38px!important;height:38px!important;min-width:38px!important}.channel-header,.main-header{min-height:60px!important;padding:0 14px!important}.center-screen .card{padding:25px!important}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+
+/* Layout correction and spacing pass for the new Doom Space shell. */
+.nav{display:contents!important}
+.app{grid-template-columns:72px 276px minmax(0,1fr) 252px!important}
+.rail{grid-column:1!important;align-items:center!important;padding-top:18px!important;gap:11px!important}
+.sidebar{grid-column:2!important;min-width:0!important}
+.main{grid-column:3!important}
+.members{grid-column:4!important}
+.rail-btn{width:44px!important;height:44px!important;border-radius:14px!important;border:1px solid #254332!important;background:#101d15!important}
+.rail-btn.active,.rail-btn[aria-current="page"]{background:#17432b!important;border-color:#4bd98d!important;box-shadow:0 0 0 3px #32df8818!important}
+@media(max-width:1100px){.app{grid-template-columns:64px 244px minmax(0,1fr)!important}.members{display:none!important}}
+@media(max-width:760px){.app{grid-template-columns:58px minmax(0,1fr)!important}.sidebar{grid-column:2!important}.main{grid-column:2!important}}
