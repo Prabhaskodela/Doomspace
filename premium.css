@@ -2096,3 +2096,76 @@ body{
  #app .subject-toolbar{padding-bottom:8px!important}
  #app .subject-action{height:40px!important;min-width:96px!important}
 }
+
+
+/* Layout stabilization: keep the reference dashboard aligned and fully visible. */
+html,body{min-width:320px!important;width:100%!important;height:100%!important;margin:0!important;overflow:hidden!important}
+#app.app{
+ position:relative!important;box-sizing:border-box!important;
+ display:grid!important;
+ grid-template-columns:minmax(270px,300px) minmax(0,1fr) minmax(245px,285px)!important;
+ grid-template-rows:minmax(0,1fr)!important;
+ width:100%!important;height:100vh!important;height:100dvh!important;min-height:0!important;
+ padding:18px!important;gap:0!important;overflow:hidden!important;
+}
+#app.app>*{box-sizing:border-box!important;min-width:0!important;min-height:0!important}
+#app>.nav{grid-column:1!important;grid-row:1!important;width:auto!important;height:100%!important;max-height:100%!important}
+#app>.main{
+ grid-column:2!important;grid-row:1!important;width:100%!important;height:100%!important;
+ max-width:none!important;min-width:0!important;min-height:0!important;
+ display:flex!important;flex-direction:column!important;overflow:hidden!important;
+}
+#app>.members{
+ grid-column:3!important;grid-row:1!important;width:100%!important;height:100%!important;
+ max-width:none!important;min-width:0!important;min-height:0!important;overflow-y:auto!important;
+}
+#app>.nav>.sidebar{min-width:0!important;min-height:0!important;flex:1 1 auto!important}
+#app .channel-tree{min-width:0!important;min-height:0!important;overflow-x:hidden!important;overflow-y:auto!important}
+#app .channel-header{
+ flex:0 0 auto!important;display:grid!important;
+ grid-template-columns:minmax(0,1fr) auto!important;
+ grid-template-rows:auto auto!important;align-items:center!important;
+ gap:10px 14px!important;min-height:0!important;height:auto!important;
+ padding:13px 18px!important;overflow:hidden!important;
+}
+#app .subject-toolbar{
+ grid-column:1/-1!important;grid-row:1!important;
+ display:flex!important;flex:initial!important;width:100%!important;min-width:0!important;
+ min-height:48px!important;max-height:54px!important;box-sizing:border-box!important;
+ margin:0!important;padding:0 0 9px!important;overflow-x:auto!important;overflow-y:hidden!important;
+ white-space:nowrap!important;
+}
+#app .channel-header>.channel-title{
+ grid-column:1!important;grid-row:2!important;min-width:0!important;margin:0!important;
+}
+#app .channel-header>.tabs{
+ grid-column:2!important;grid-row:2!important;min-width:0!important;max-width:100%!important;
+ margin:0!important;flex:initial!important;
+}
+#app .channel-header>.menu-toggle{grid-column:1!important;grid-row:2!important}
+#app .main>.chat,#app .main>.files,#app .main>.ai-view,#app .main>.memories,#app .main>.admin{
+ flex:1 1 auto!important;min-height:0!important;min-width:0!important;overflow:hidden!important;
+}
+#app .messages{min-height:0!important;overflow:auto!important}
+#app .composer{max-width:100%!important;box-sizing:border-box!important}
+#app .members{box-sizing:border-box!important}
+#app .subject-action{max-width:170px!important;min-width:105px!important;white-space:normal!important}
+#app .subject-action-copy{max-width:110px!important}
+#app .subject-action-copy strong{max-width:110px!important}
+#app .nav-brand,#app .ws-name,#app .workspace-nav-link,#app .channel-link{box-sizing:border-box!important;max-width:100%!important}
+@media(max-width:1180px){
+ #app.app{grid-template-columns:minmax(245px,285px) minmax(0,1fr)!important;padding:12px!important}
+ #app>.members{display:none!important}
+ #app>.main{grid-column:2!important;border-right:1px solid rgba(231,222,213,.14)!important;border-radius:0 16px 16px 0!important}
+ #app>.nav{grid-column:1!important;border-radius:16px 0 0 16px!important}
+}
+@media(max-width:760px){
+ #app.app{display:block!important;padding:0!important;width:100%!important;height:100dvh!important;overflow:hidden!important}
+ #app>.main{display:flex!important;width:100%!important;height:100%!important;border:0!important;border-radius:0!important}
+ #app>.nav{height:calc(100dvh - 16px)!important;max-height:calc(100dvh - 16px)!important}
+ #app .channel-header{grid-template-columns:minmax(0,1fr)!important;grid-template-rows:auto auto auto!important;padding:10px!important;gap:8px!important}
+ #app .subject-toolbar{grid-column:1!important;grid-row:1!important;min-height:42px!important;max-height:46px!important}
+ #app .channel-header>.channel-title{grid-column:1!important;grid-row:2!important}
+ #app .channel-header>.tabs{grid-column:1!important;grid-row:3!important;width:100%!important}
+ #app .channel-header>.menu-toggle{grid-column:1!important;grid-row:2!important;justify-self:start!important}
+}
