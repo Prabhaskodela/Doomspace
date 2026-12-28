@@ -858,6 +858,16 @@ function rowActions(actions) {
   return el("span", { class: "row-actions" }, ...actions.map(([label, icon, handler]) => el("button", { type: "button", title: label, "aria-label": label, onclick: handler }, icon)));
 }
 
+function memoriesIcon() {
+  return el("svg", {
+    viewBox: "0 0 24 24", class: "sidebar-feature-icon", "aria-hidden": "true",
+    fill: "none", stroke: "currentColor", "stroke-width": "1.7", "stroke-linecap": "round", "stroke-linejoin": "round",
+  },
+    el("path", { d: "M5 7.5h3l1.3-2h5.4l1.3 2h3A1.5 1.5 0 0 1 20.5 9v9a1.5 1.5 0 0 1-1.5 1.5H5A1.5 1.5 0 0 1 3.5 18V9A1.5 1.5 0 0 1 5 7.5Z" }),
+    el("circle", { cx: "12", cy: "13.5", r: "3.2" }),
+  );
+}
+
 function renderSidebar() {
   const admin = state.role === "admin";
   const workspace = state.workspace;
@@ -888,7 +898,7 @@ function renderSidebar() {
     tree.push(el("button", { class: `spirit-ai-link${state.view === "spirit-ai" ? " is-active" : ""}`, type: "button", onclick: openSpiritAi },
       el("span", { "aria-hidden": "true", text: "✦" }), "Spirit AI"));
     tree.push(el("button", { class: `memories-link${state.view === "memories" ? " is-active" : ""}`, type: "button", onclick: openMemories },
-      el("span", { "aria-hidden": "true", text: "📷" }), "Memories"));
+      el("span", { class: "memories-mark", "aria-hidden": "true" }, memoriesIcon()), "Memories"));
   }
   const loose = state.channels.filter((channel) => !channel.semester_id);
   if (loose.length) tree.push(el("div", { class: "category" }, ...loose.map((channel, index) => channelRow(channel, index + 1))));
@@ -906,7 +916,7 @@ function renderSidebar() {
 
 function renderHeader() {
   const channel = state.channel;
-  const special = state.workspace && { "spirit-ai": ["✦", "Spirit AI"], memories: ["📷", "Memories"], admin: ["🛠", "Admin panel"] }[state.view];
+  const special = state.workspace && { "spirit-ai": ["✦", "Spirit AI"], memories: ["camera", "Memories"], admin: ["🛠", "Admin panel"] }[state.view];
   document.querySelector(".channel-title").hidden = !channel && !special;
   document.querySelector(".tabs").hidden = !channel;
   const channelMark = $("channel-hash");
@@ -915,7 +925,8 @@ function renderHeader() {
     ? state.channels.filter((candidate) => candidate.semester_id === channel.semester_id).findIndex((candidate) => candidate.id === channel.id) + 1
     : 0;
   channelMark.classList.toggle("team-logo", isUnsemesteredChitChat);
-  if (special) channelMark.textContent = special[0];
+  if (special?.[0] === "camera") channelMark.replaceChildren(memoriesIcon());
+  else if (special) channelMark.textContent = special[0];
   else if (isUnsemesteredChitChat) channelMark.replaceChildren(workspaceIcon(state.workspace));
   else if (channel) channelMark.textContent = String(channelNumber).padStart(2, "0");
   else channelMark.replaceChildren();
@@ -3456,12 +3467,16 @@ function aiHelp(result, model) {
   }
   const headline = result.reason === "missing-model"
     ? `Ollama is running, but ${result.model} isn't installed.`
-    : result.reason === "unreachable" ? "Can't reach Ollama on this laptop yet." : result.message;
+    : result.reason === "bad-url" ? "The Ollama address is invalid. Use http://127.0.0.1:11434."
+      : result.reason === "http-error" ? result.message
+        : result.reason === "timeout" ? "Ollama took too long to respond. Check that it is running."
+          : result.reason === "unreachable" ? "The browser couldn't reach Ollama. It may be stopped, blocked by Windows, or not allowing this website."
+            : result.message || "Ollama connection failed.";
   const commands = setupCommands();
-  if (/Windows/i.test(navigator.userAgent)) commands.reverse(); // this computer's command first
+  if (/Windows/i.test(navigator.userAgent)) commands.reverse();
   return [
     el("p", { class: "bad", text: headline }),
-    el("p", { text: "Set it up with one command. It installs Ollama, lets Spirited Workspace use it, and downloads the AI model (about 3.5 GB):" }),
+    el("p", { text: "On Windows, run the setup command below in a new PowerShell window. It installs or repairs Ollama, allows this website, starts the service, and downloads the selected model." }),
     ...commands.map(({ label, text }) => el("div", { class: "setup-command" },
       el("small", { text: label }),
       el("div", { class: "copy-row" },
@@ -3491,23 +3506,36 @@ function setupCommands() {
 }
 
 async function openAiSettings() {
-  const url = el("input", { class: "input", value: state.ai.settings.url, placeholder: AI_DEFAULTS.url, spellcheck: "false" });
+  const url = el("input", { class: "input", type: "url", inputmode: "url", autocomplete: "url", class: "input", value: state.ai.settings.url, placeholder: AI_DEFAULTS.url, spellcheck: "false" });
   const model = el("input", { class: "input", value: state.ai.settings.model, placeholder: AI_DEFAULTS.model, spellcheck: "false" });
-  const check = el("div", { class: "ai-check muted" }, "Summaries run on your own laptop with Ollama. Files go from Spirited Workspace to your laptop and nowhere else.");
-  const test = async () => {
+  const check = el("div", { class: "ai-check muted", role: "status", "aria-live": "polite" },
+    el("strong", { text: "Private, on-device AI" }),
+    el("p", { text: "Your files and prompts are sent directly from this browser to Ollama running on your own computer. They are not sent to Gemini or stored by Spirit AI." }));
+  const testButton = el("button", { class: "btn", type: "button", onclick: test }, "Test connection");
+  async function test() {
     const chosen = { url: url.value.trim() || AI_DEFAULTS.url, model: model.value.trim() || AI_DEFAULTS.model };
-    check.replaceChildren("Checking…");
-    check.replaceChildren(...aiHelp(await checkAi(chosen), chosen.model));
-  };
-  const body = el("div", { class: "ai-form" },
-    el("label", { class: "field" }, el("span", { text: "Ollama address (change the port if yours is different)" }), url),
-    el("label", { class: "field" }, el("span", { text: "Model" }), model),
-    el("button", { class: "btn", type: "button", onclick: test }, "Test connection"),
-    check);
-  if (!(await ask({ title: "Your local AI", body, okLabel: "Save" }))) return;
+    testButton.disabled = true;
+    testButton.textContent = "Checking…";
+    check.replaceChildren(el("p", { text: "Checking the local Ollama server and model…" }));
+    const result = await checkAi(chosen);
+    check.replaceChildren(...aiHelp(result, chosen.model));
+    testButton.disabled = false;
+    testButton.textContent = "Test connection";
+  }
+  const body = el("div", { class: "ai-form local-ai-settings" },
+    el("div", { class: "local-ai-intro" },
+      el("strong", { text: "Connection" }),
+      el("p", { class: "muted small", text: "Keep the default address unless Ollama is running on another computer or port." })),
+    el("label", { class: "field" }, el("span", { text: "Ollama address" }), url),
+    el("label", { class: "field" }, el("span", { text: "Local model" }), model),
+    testButton,
+    check,
+    el("p", { class: "muted small local-ai-note", text: "If PowerShell reports an error, keep the full error message. Do not paste API keys or private tokens here." }));
+  if (!(await ask({ title: "Local AI settings", body, okLabel: "Save settings" }))) return;
   state.ai.settings = aiSettings.save({ url: url.value.trim(), model: model.value.trim() });
   const result = await refreshAi();
-  toast(result.ok ? `Connected to ${result.model}` : "Saved, but your local AI isn't reachable yet");
+  renderAiView();
+  toast(result.ok ? `Connected to ${result.model}` : "Settings saved. Use Test connection to see what needs fixing.");
 }
 
 async function summarize(file) {
