@@ -2203,3 +2203,45 @@ html,body{min-width:320px!important;width:100%!important;height:100%!important;m
   .spirit-boot,.spirit-boot .boot-image{transition:none!important;animation:none!important}
   .spirit-boot::before{animation:none!important}
 }
+
+
+/* Final viewport fit: use the complete browser canvas and keep all three
+   workspace panels aligned without the clipped, floating header seen before. */
+html,body{box-sizing:border-box!important;width:100%!important;height:100%!important;min-height:0!important;margin:0!important;overflow:hidden!important}
+*,*::before,*::after{box-sizing:border-box}
+#app.app{
+  position:relative!important;isolation:isolate!important;
+  width:100%!important;height:100dvh!important;min-height:0!important;
+  max-height:100dvh!important;margin:0!important;
+  padding:12px!important;
+  grid-template-columns:minmax(310px,25vw) minmax(0,1fr) minmax(270px,22vw)!important;
+  grid-template-rows:minmax(0,1fr)!important;
+  gap:0!important;overflow:hidden!important;
+}
+#app>.nav{min-width:0!important;min-height:0!important;height:100%!important}
+#app>.main{
+  min-width:0!important;min-height:0!important;height:100%!important;
+  max-height:100%!important;overflow:hidden!important;
+}
+#app>.members{min-width:0!important;min-height:0!important;height:100%!important;max-height:100%!important}
+#app .channel-header{
+  position:relative!important;z-index:2!important;
+  flex:0 0 auto!important;min-width:0!important;min-height:112px!important;
+  height:auto!important;max-height:none!important;overflow:visible!important;
+  display:flex!important;flex-wrap:wrap!important;align-content:center!important;
+  align-items:center!important;gap:8px 10px!important;
+  padding:12px 16px!important;
+}
+#app .channel-header>*{min-width:0!important;max-width:100%!important}
+#app .tabs{flex:0 1 auto!important;min-width:0!important;max-width:100%!important;flex-wrap:wrap!important}
+#app .messages{min-width:0!important;min-height:0!important;overscroll-behavior:contain!important}
+#app .composer{max-width:calc(100% - 32px)!important}
+@media(max-width:1320px) and (min-width:761px){
+  #app.app{grid-template-columns:minmax(280px,29vw) minmax(0,1fr)!important;padding:10px!important}
+  #app>.members{display:none!important}
+  #app>.main{border-right:1px solid rgba(231,222,213,.14)!important;border-radius:0 18px 18px 0!important}
+}
+@media(max-width:760px){
+  #app.app{height:100dvh!important;max-height:100dvh!important;padding:0!important}
+  #app .channel-header{min-height:0!important;padding:10px 12px!important}
+}
