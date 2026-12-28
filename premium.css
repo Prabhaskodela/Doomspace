@@ -1455,3 +1455,81 @@ html,body,.app{background-color:#100d19;color:#f5f0ff}
 #storage-fill{background:linear-gradient(90deg,#9270e8,#c3aaff)}
 :focus-visible{outline-color:#c7afff}
 ::selection{background:#9270e866;color:#fff}
+
+
+/* Lavender refinement: remove the last legacy tones and make controls complete. */
+.ws-header{background:linear-gradient(135deg,#21183a,#1a1430)!important;border-bottom:1px solid #b99cff35!important}
+.ws-name,.ws-name:hover,.ws-name[aria-expanded="true"]{
+  background:linear-gradient(120deg,#30234f,#241a40)!important;
+  border:1px solid #b99cff65!important;border-radius:14px!important;
+  color:#fbf8ff!important;box-shadow:0 5px 18px #08041155,inset 0 1px #ffffff12!important;
+}
+.ws-name:hover,.ws-name[aria-expanded="true"]{
+  background:linear-gradient(120deg,#49336f,#352451)!important;
+  border-color:#d3c0ff!important;box-shadow:0 0 0 3px #b99cff20,0 8px 22px #08041166!important;
+}
+.ws-title>span{color:#fffaff!important}
+.ws-title small{color:#c8b9e8!important}
+.ws-name>span[aria-hidden="true"]{color:#d9c5ff!important}
+
+/* Subject tiles: fill the entire clickable surface without clipped hover edges. */
+.subject-action{
+  display:flex!important;position:relative!important;isolation:isolate!important;
+  width:100%!important;min-width:0!important;min-height:68px!important;
+  overflow:visible!important;clip-path:none!important;
+  border:1px solid #b99cff45!important;border-radius:15px!important;
+  background:linear-gradient(145deg,#261d42,#211936)!important;
+  color:#fbf8ff!important;box-shadow:0 5px 16px #08041130!important;
+  transform:none!important;
+}
+.subject-action::before{
+  content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;
+  background:linear-gradient(120deg,#b69aff,#8d6bd2 55%,#c6aaff);
+  opacity:0;pointer-events:none;transition:opacity .2s ease;
+}
+.subject-action:hover,.subject-action:focus-visible{
+  background:linear-gradient(145deg,#30234f,#251b40)!important;
+  border-color:#d5c3ff!important;color:#fff!important;
+  box-shadow:0 9px 25px #aa8bff35!important;transform:translateY(-1px)!important;
+}
+.subject-action:hover::before,.subject-action:focus-visible::before{opacity:1}
+.subject-action:hover strong,.subject-action:hover small,
+.subject-action:focus-visible strong,.subject-action:focus-visible small{
+  color:#211633!important;position:relative;z-index:1;
+}
+.subject-action-copy{min-width:0;position:relative;z-index:1}
+.subject-action-copy strong{color:#f8f3ff!important}
+.subject-action-copy small{color:#bdb0d9!important}
+.subject-action-icon{background:#3a2a5d!important;color:#dfd0ff!important;border:1px solid #b99cff38!important}
+.subject-action:hover .subject-action-icon,.subject-action:focus-visible .subject-action-icon{
+  background:#211633!important;color:#fff!important;border-color:#211633!important;
+}
+.subject-action.is-active{
+  background:linear-gradient(135deg,#4a3472,#30224f)!important;
+  border-color:#d0baff!important;box-shadow:inset 0 0 0 1px #d0baff35,0 7px 20px #08041140!important;
+}
+.subject-action.is-active .subject-action-icon{background:#c2aaff!important;color:#211633!important}
+
+/* Members control is a true circular icon button, not a rounded rectangle. */
+#members-toggle,.members-toggle{
+  display:grid!important;place-items:center!important;flex:0 0 40px!important;
+  width:40px!important;height:40px!important;min-width:40px!important;min-height:40px!important;
+  padding:0!important;gap:0!important;border:1px solid #b99cff65!important;
+  border-radius:50%!important;background:linear-gradient(145deg,#39285d,#241a40)!important;
+  color:#e9ddff!important;box-shadow:0 4px 14px #08041145!important;
+}
+#members-toggle>span,.members-toggle>span{display:none!important}
+#members-toggle .header-icon,.members-toggle .header-icon{
+  display:block!important;width:21px!important;height:21px!important;flex:0 0 21px!important;
+  color:inherit!important;
+}
+#members-toggle:hover,.members-toggle:hover,#members-toggle[aria-expanded="true"]{
+  background:linear-gradient(145deg,#a98aff,#7654bd)!important;
+  border-color:#d8c8ff!important;color:#fff!important;
+  box-shadow:0 0 0 4px #aa8bff22,0 7px 18px #08041155!important;
+  transform:translateY(-1px)!important;
+}
+#members-toggle:focus-visible,.members-toggle:focus-visible{border-radius:50%!important}
+@media(max-width:380px){
+  #members-toggle,.members-toggle{width:38px!important;height:38px!important;flex-basis:38px!important;min-width:38px!important;min-height:38px!important}
+}
