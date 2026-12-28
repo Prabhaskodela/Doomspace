@@ -3344,11 +3344,11 @@ function renderSpiritAiView() {
     el("div", { class: "ai-top spirit-ai-top" },
       el("div", {},
         el("h3", { text: "Spirit AI" }),
-        el("p", { class: "muted small", text: "Your personal AI assistant for study, coding, writing, and everyday questions. Add your own Gemini API key in Settings to get started." })),
+        el("p", { class: "muted small spirit-ai-subtitle", text: "Ask anything. Get help with study, coding, and writing." })),
       el("div", { class: "ai-top-actions" },
         el("button", { class: "btn small ghost", type: "button", onclick: openSpiritAiSettings }, "⚙ Settings"),
         el("button", { class: "btn small ghost", type: "button", onclick: () => clearSpiritAiThread(workspace.id) }, "Clear chat"))),
-    el("p", { class: "spirit-ai-disclosure", text: "Your prompts and attachments are sent to Google Gemini using the API key saved in your private Spirit AI settings. Google processes this content under the terms of your API account. Avoid confidential or sensitive uploads." }),
+    el("p", { class: "spirit-ai-disclosure", text: "Prompts and attachments are sent to Google Gemini. Avoid sharing sensitive information." }),
     el("div", { class: "ai-thread spirit-ai-thread", id: "spirit-ai-thread" }),
     el("div", { class: "spirit-ai-composer-wrap" }, fileRow, form));
   renderSpiritAiThread();
