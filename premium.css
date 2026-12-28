@@ -999,3 +999,142 @@ button::after,
  max-width:42px!important;max-height:42px!important;
  flex-basis:42px!important;
 }
+
+
+/* DOOM SPACE — cool aurora / titanium palette.
+   Replace the previous warm chocolate-brown tones throughout the workspace.
+   Keep layout, sizing, wallpaper behaviour and component structure unchanged. */
+:root{
+ --bg:#151a22;--rail:#141b25;--side:#202b3a;--main:#1c2633;
+ --raised:#293748;--line:rgba(177,205,229,.17);
+ --text:#edf4fb;--muted:#b9c9d9;--subtle:#879caf;
+ --pink:#8f9cff;--violet:#8f9cff;--mint:#76c8d8;
+ --amber:#a8b9d4;--danger:#e87991;
+}
+html,body{
+ background:
+  radial-gradient(ellipse at 12% 18%,rgba(67,105,153,.24),transparent 38%),
+  radial-gradient(ellipse at 88% 78%,rgba(77,91,151,.20),transparent 40%),
+  radial-gradient(ellipse at 52% 0%,rgba(71,133,151,.13),transparent 42%),
+  linear-gradient(135deg,#141a23 0%,#202b39 52%,#151d29 100%)!important;
+ color:#edf4fb!important;
+}
+.nav{
+ background:linear-gradient(180deg,rgba(24,34,48,.96),rgba(20,28,41,.96))!important;
+ border-color:var(--line)!important;
+}
+.nav-brand{background:linear-gradient(115deg,rgba(20,31,45,.96),rgba(27,37,52,.92))!important}
+.rail{
+ background:rgba(15,24,37,.94)!important;
+ border-color:var(--line)!important;
+}
+.rail-btn,.rail-btn.add,.rail-btn.join{
+ background:linear-gradient(145deg,rgba(57,76,99,.52),rgba(29,43,61,.76))!important;
+ border-color:rgba(164,193,220,.20)!important;color:#dce9f6!important;
+}
+.rail-btn:hover,.rail-btn.add:hover,.rail-btn.join:hover{
+ background:rgba(93,133,174,.23)!important;border-color:rgba(133,185,220,.55)!important;
+}
+.rail-btn.is-active{
+ background:linear-gradient(145deg,rgba(73,112,157,.65),rgba(47,75,112,.82))!important;
+ border-color:rgba(137,190,231,.64)!important;color:#f1f8ff!important;
+ box-shadow:0 0 0 3px rgba(110,167,215,.10),0 9px 24px rgba(0,0,0,.22)!important;
+}
+.sidebar{
+ background:
+  radial-gradient(ellipse at 10% 70%,rgba(62,102,145,.16),transparent 56%),
+  linear-gradient(180deg,rgba(32,44,60,.97),rgba(24,34,48,.97))!important;
+ border-color:var(--line)!important;
+}
+.ws-header{background:rgba(24,37,53,.72)!important;border-color:var(--line)!important}
+.ws-name,.channel-title{color:#edf4fb!important}
+.category-head{color:#a8bbce!important}
+.category-head::after{background:rgba(177,205,229,.14)!important}
+.channel{color:#c2d0df!important}
+.channel:hover{background:rgba(163,194,224,.09)!important;color:#f5f9ff!important}
+.channel.is-active{
+ background:linear-gradient(100deg,rgba(72,119,164,.27),rgba(87,105,145,.15))!important;
+ border-color:rgba(129,179,218,.40)!important;
+ box-shadow:inset 3px 0 #83c6df,0 6px 18px rgba(0,0,0,.14)!important;
+ color:#f2f8ff!important;
+}
+.channel-tree>.memories-link,.channel-tree>.spirit-ai-link,
+.channel-tree .channel.is-chit-chat{
+ background:linear-gradient(120deg,rgba(65,103,143,.25),rgba(83,101,145,.17))!important;
+ border-color:rgba(145,179,210,.30)!important;color:#e3effa!important;
+}
+.channel-tree>.memories-link:hover,.channel-tree>.spirit-ai-link:hover,
+.channel-tree .channel.is-chit-chat:hover{
+ background:rgba(86,137,177,.25)!important;border-color:rgba(139,197,226,.58)!important;
+}
+.channel-tree>.memories-link.is-active,.channel-tree>.spirit-ai-link.is-active,
+.channel-tree .channel.is-chit-chat.is-active{
+ background:rgba(68,119,158,.34)!important;border-color:rgba(133,197,226,.62)!important;
+ box-shadow:inset 3px 0 #83c6df,0 8px 20px rgba(0,0,0,.16)!important;
+}
+.channel-link .hash.subject-number,.channel-title .hash,.intro-hash{
+ background:linear-gradient(145deg,rgba(66,91,125,.48),rgba(35,49,68,.78))!important;
+ border-color:rgba(143,178,213,.38)!important;color:#c8ddf2!important;
+}
+.main{
+ background:linear-gradient(145deg,rgba(37,51,68,.94),rgba(25,36,51,.96))!important;
+ border-color:var(--line)!important;
+}
+.channel-header{
+ background:linear-gradient(100deg,rgba(25,38,54,.94),rgba(30,44,60,.92))!important;
+ border-color:var(--line)!important;
+}
+.tabs{
+ background:rgba(16,26,39,.62)!important;border-color:rgba(170,199,225,.18)!important;
+}
+.tab{color:#aebfd0!important}
+.tab:hover{background:rgba(148,184,216,.10)!important;color:#f1f7fd!important}
+.tab.is-active{
+ background:linear-gradient(135deg,rgba(71,112,155,.38),rgba(65,79,119,.40))!important;
+ border-color:rgba(136,187,222,.52)!important;color:#dceeff!important;
+}
+.composer{
+ background:linear-gradient(135deg,rgba(48,66,86,.86),rgba(29,44,62,.91))!important;
+ border-color:rgba(169,202,229,.24)!important;
+ box-shadow:0 14px 36px rgba(0,0,0,.24),inset 0 1px 0 rgba(255,255,255,.07)!important;
+}
+.composer:focus-within{
+ border-color:rgba(126,196,224,.64)!important;
+ box-shadow:0 0 0 3px rgba(112,182,215,.12),0 14px 36px rgba(0,0,0,.25)!important;
+}
+.composer>input{color:#f0f7fd!important}
+.composer>input::placeholder{color:#9eb1c4!important}
+.composer .tool,.composer .attach{
+ background:rgba(170,202,230,.09)!important;border-color:rgba(170,202,230,.17)!important;
+ color:#d9e8f5!important;
+}
+.composer .send,.btn.primary,.btn.danger{
+ background:linear-gradient(135deg,#91a6ff,#6f8bdc)!important;
+ color:#101a2b!important;border:1px solid rgba(190,207,255,.35)!important;
+}
+.members{
+ background:linear-gradient(180deg,rgba(25,37,52,.96),rgba(19,29,42,.97))!important;
+ border-color:var(--line)!important;
+}
+.me{background:rgba(17,27,40,.80)!important;border-color:var(--line)!important}
+.icon-btn,.btn{
+ background:rgba(151,184,214,.08)!important;border-color:rgba(170,199,225,.18)!important;
+ color:#dce9f5!important;
+}
+.icon-btn:hover,.btn:hover{
+ background:rgba(105,151,191,.20)!important;border-color:rgba(136,190,222,.48)!important;
+}
+.input,textarea,select{
+ background:rgba(16,27,41,.80)!important;border-color:rgba(166,197,223,.20)!important;
+ color:#edf5fc!important;
+}
+.input:focus,textarea:focus,select:focus{
+ border-color:rgba(126,196,224,.64)!important;box-shadow:0 0 0 3px rgba(112,182,215,.11)!important;
+}
+.card,.dialog,.modal,.settings-panel,.ws-menu,.mention-picker,.picker,.account-settings{
+ background:linear-gradient(145deg,rgba(39,55,73,.97),rgba(22,34,49,.98))!important;
+ border-color:rgba(172,201,226,.20)!important;
+ box-shadow:0 24px 70px rgba(0,0,0,.44)!important;
+}
+a{color:#9fd6ed!important}
+:focus-visible{outline-color:#91cce7!important}
