@@ -1510,3 +1510,42 @@ a,.link{color:#a7ddcb}
   .memories-link{min-height:40px;margin-bottom:8px}
   .channel.is-chit-chat{margin-bottom:8px}
 }
+
+
+/* Final compact feature navigation overrides: beat legacy mobile and sidebar rules. */
+.channel-tree > .memories-link{
+  display:flex!important;align-items:center!important;justify-content:flex-start!important;
+  box-sizing:border-box;width:100%;height:40px;min-height:40px!important;max-height:40px;
+  flex:0 0 40px;margin:0 0 8px!important;padding:6px 9px!important;gap:9px!important;
+  border:1px solid #9ad9c438;border-radius:8px;background:#9ad9c40a;
+  color:#b9ded1;font:600 13px/1.2 'Space Grotesk',sans-serif;letter-spacing:0;
+  box-shadow:inset 0 1px 0 #ffffff08;transform:none;
+}
+.channel-tree > .memories-link > .memories-mark{
+  display:grid!important;width:25px!important;height:25px!important;min-width:25px;min-height:25px;
+  flex:0 0 25px!important;place-items:center;padding:0;border:1px solid #9ad9c440;
+  border-radius:7px;background:#9ad9c414;color:#9ad9c4;
+}
+.channel-tree > .memories-link .sidebar-feature-icon{
+  display:block!important;width:16px!important;height:16px!important;min-width:16px;min-height:16px;
+  fill:none;stroke:currentColor;stroke-width:1.8;opacity:1;visibility:visible;
+}
+.channel-tree > .memories-link:hover{border-color:#9ad9c47a;background:#9ad9c417;color:#d8f2e8}
+.channel-tree > .memories-link.is-active{border-color:#9ad9c488;background:#9ad9c420;color:#e7fff5;box-shadow:inset 0 1px 0 #ffffff0b,0 0 0 1px #9ad9c415}
+.channel-tree > .memories-link.is-active .memories-mark{border-color:#9ad9c477;background:#9ad9c425;color:#c8f4e4}
+.channel-tree .channel.is-chit-chat .channel-link.chit-chat-link{
+  border-color:#83a9c94d;background:#83a9c909;color:#b8d4e8;
+}
+.channel-tree .channel.is-chit-chat .channel-link.chit-chat-link:hover{
+  border-color:#83a9c98a;background:#83a9c916;color:#e0f0fb;
+}
+.channel-tree .channel.is-chit-chat.is-active .channel-link.chit-chat-link{
+  border-color:#83a9c98a;background:#83a9c91c;color:#e0f0fb;
+  box-shadow:inset 0 0 0 1px #83a9c914;
+}
+.channel-tree .channel.is-chit-chat .channel-link.chit-chat-link .channel-group-logo{
+  border-color:#83a9c94d;background:#83a9c910;color:#b8d4e8;
+}
+.channel-tree .channel.is-chit-chat.is-active .channel-link.chit-chat-link .channel-group-logo{
+  border-color:#83a9c978;background:#83a9c91c;
+}
