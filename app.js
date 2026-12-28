@@ -3691,7 +3691,7 @@ function toggleMenu(open) {
   if (open === undefined) open = menu.hidden;
   if (open && !state.workspace) return;
   menu.hidden = !open;
-  $("ws-menu-btn").setAttribute("aria-expanded", String(open));
+  $("ws-menu-btn")?.setAttribute("aria-expanded", String(open));
   if (!open || !state.workspace) return;
   const admin = state.role === "admin";
   const owner = state.workspace.created_by === state.user.id;
@@ -3699,8 +3699,14 @@ function toggleMenu(open) {
   menu.querySelectorAll("button").forEach((button) => { button.hidden = hiddenFor[button.dataset.ws]; });
 }
 
+const workspaceMenuButton = $("ws-menu-btn");
+workspaceMenuButton?.addEventListener("click", (event) => {
+  event.stopPropagation();
+  toggleMenu();
+});
+
 const workspaceMenu = $("ws-menu");
-if (workspaceMenu) workspaceMenu.addEventListener("click", (event) => {
+workspaceMenu?.addEventListener("click", (event) => {
   const action = event.target.closest("button")?.dataset.ws;
   if (!action) return;
   toggleMenu(false);
