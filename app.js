@@ -3380,7 +3380,7 @@ function renderSpiritAiView() {
     el("div", { class: "ai-top spirit-ai-top" },
       el("div", {},
         el("h3", { text: "Spirit AI" }),
-        el("p", { class: "muted small spirit-ai-subtitle", text: "Ask anything. Get help with study, coding, and writing." })),
+      ),
       el("div", { class: "ai-top-actions" },
         el("button", { class: "btn small ghost", type: "button", onclick: openSpiritAiSettings }, "⚙ Settings"),
         el("button", { class: "btn small ghost", type: "button", onclick: () => clearSpiritAiThread(workspace.id) }, "Clear chat"))),
