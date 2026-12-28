@@ -1602,3 +1602,42 @@ a,.link{color:#a7ddcb}
 .channel-tree .channel.is-chit-chat .channel-group-logo{
   border-color:#83a9c97d!important;background:#83a9c928!important;color:#d5eafa!important;
 }
+
+/* DOOM SPACE — premium emerald command center */
+:root{--ds-bg:#070d0a;--ds-panel:#0d1712;--ds-panel2:#132219;--ds-line:#254332;--ds-green:#32df88;--ds-text:#edf8f0;--ds-muted:#8ea195}
+html,body{background:var(--ds-bg)!important;color:var(--ds-text)!important}
+body{background-image:radial-gradient(ellipse at 75% -8%,#087a431c,transparent 35%),radial-gradient(ellipse at 0 90%,#0b633015,transparent 32%)!important}
+.app{background:transparent!important}
+.nav{display:grid!important;grid-template-columns:66px minmax(220px,268px)!important;background:#09120d!important;border-right:1px solid #254332!important;box-shadow:14px 0 38px #0003!important}
+.rail{grid-column:1;background:#060c08!important;border-right:1px solid #1b3022!important}
+.sidebar{grid-column:2;background:linear-gradient(180deg,#0e1912,#09110d)!important;border-right:1px solid #254332!important}
+.nav-brand{height:76px!important;padding:0 18px!important;gap:12px!important;border-bottom:1px solid #254332!important}
+.nav-brand img,.brand-wordmark,.doom-boot-logo{width:44px!important;height:44px!important;min-width:44px!important;object-fit:cover!important;object-position:50% 38%!important;border-radius:50%!important;border:1px solid #55e99b99!important;box-shadow:0 0 0 4px #32df8815,0 8px 25px #0008!important}
+.nav-brand-copy strong{font-family:'Space Grotesk',sans-serif!important;font-size:17px!important;letter-spacing:-.04em!important;color:#effff4!important}
+.ws-header{padding:18px 16px!important;border-bottom:1px solid #254332!important}
+.ws-name{background:linear-gradient(135deg,#14291c,#0d1b13)!important;border:1px solid #315d40!important;border-radius:14px!important;padding:13px!important}
+.channel-tree{padding:15px 12px!important}
+.channel-tree>.memories-link,.channel-tree>.spirit-ai-link,.channel-tree .channel.is-chit-chat{background:linear-gradient(110deg,#153c27,#10251a)!important;border:1px solid #3d9e68!important;color:#e8fff0!important;border-radius:13px!important}
+.channel-tree>.memories-link:hover,.channel-tree>.spirit-ai-link:hover,.channel-tree .channel.is-chit-chat:hover{background:linear-gradient(110deg,#1b5032,#153321)!important;border-color:#54e99a!important}
+.channel.is-active,.channel-link.is-active{background:linear-gradient(100deg,#17432b,#10281a)!important;border-color:#39c77c!important;color:#eafff1!important;box-shadow:inset 3px 0 #42e18e!important}
+.main{background:transparent!important;min-width:0!important}
+.channel-header,.main-header{background:#09130edb!important;backdrop-filter:blur(18px)!important;border-bottom:1px solid #254332!important;min-height:72px!important;padding:0 28px!important}
+.channel-header h1,.channel-header h2,.main h1,.main h2{font-family:'Space Grotesk',sans-serif!important;letter-spacing:-.035em!important}
+.members{background:linear-gradient(180deg,#0d1912,#09110d)!important;border-left:1px solid #254332!important}
+.composer,.message-composer,.chat-composer{background:linear-gradient(180deg,#14231a,#0d1711)!important;border:1px solid #315d43!important;border-radius:19px!important;box-shadow:0 12px 35px #0004!important}
+input,textarea,select,.input{background:#0b1510!important;border:1px solid #2a4434!important;color:#effaf2!important;border-radius:11px!important}
+input:focus,textarea:focus,select:focus,.input:focus{outline:0!important;border-color:#36d984!important;box-shadow:0 0 0 3px #36d9841d!important}
+.btn.primary,.button.primary,button.primary{background:linear-gradient(135deg,#2bd982,#0d9956)!important;border:1px solid #58eba0!important;color:#03150b!important;font-weight:750!important;box-shadow:0 8px 24px #16a45b2b!important}
+.btn.ghost,.btn.secondary,.icon-btn{background:#132219!important;border:1px solid #31513b!important;color:#d9f4e2!important;border-radius:11px!important}
+.card,.modal,.dialog,.panel,.settings-card{background:linear-gradient(145deg,#122019,#0b1510)!important;border:1px solid #31523d!important;border-radius:20px!important;box-shadow:0 24px 70px #0006!important}
+.center-screen{background:radial-gradient(ellipse at 72% 18%,#0c8c4b30,transparent 40%),linear-gradient(145deg,#070d0a,#0b1710)!important}
+.center-screen .card{width:min(460px,calc(100vw - 32px))!important;padding:34px!important;background:linear-gradient(150deg,#14251b,#0b1510)!important;border:1px solid #356449!important;border-radius:24px!important}
+.center-screen .brand{display:flex;justify-content:center;margin-bottom:22px!important}
+.center-screen .brand-wordmark{width:88px!important;height:88px!important}
+.spirit-boot{background:radial-gradient(ellipse at center,#0e3b24,#07100b 56%,#030604)!important}
+.doom-boot-logo{width:112px!important;height:112px!important;animation:dsPulse 2.8s ease-in-out infinite!important}
+@keyframes dsPulse{0%,100%{box-shadow:0 0 0 5px #28d98216,0 0 28px #28d98222}50%{box-shadow:0 0 0 9px #28d98210,0 0 54px #28d98255}}
+.ai-view,.spirit-ai-view,.memories{background:transparent!important}
+@media(max-width:1050px){.members{background:#0b1510!important}.channel-header,.main-header{padding:0 18px!important}}
+@media(max-width:760px){.nav{grid-template-columns:58px minmax(0,1fr)!important}.nav-brand{height:62px!important;padding:0 12px!important}.nav-brand img{width:38px!important;height:38px!important;min-width:38px!important}.channel-header,.main-header{min-height:60px!important;padding:0 14px!important}.center-screen .card{padding:25px!important}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
