@@ -1,8 +1,8 @@
 {
   "id": "/Spirit/",
-  "name": "Spirited Workspace",
-  "short_name": "Spirited",
-  "description": "Your semester's shared space for notes, conversations, and memories.",
+  "name": "Doom Space",
+  "short_name": "Doom Space",
+  "description": "Your command center for learning, collaboration, conversations and ideas.",
   "lang": "en",
   "dir": "ltr",
   "start_url": "/Spirit/",
@@ -21,26 +21,14 @@
       "navigate-existing"
     ]
   },
-  "background_color": "#101116",
-  "theme_color": "#101116",
+  "background_color": "#07100c",
+  "theme_color": "#07100c",
   "icons": [
     {
-      "src": "/Spirit/assets/icons/icon-192.png",
-      "sizes": "192x192",
-      "type": "image/png",
-      "purpose": "any"
-    },
-    {
-      "src": "/Spirit/assets/icons/icon-512.png",
+      "src": "assets/doom-space-logo.webp",
       "sizes": "512x512",
-      "type": "image/png",
-      "purpose": "any"
-    },
-    {
-      "src": "/Spirit/assets/icons/icon-512-maskable.png",
-      "sizes": "512x512",
-      "type": "image/png",
-      "purpose": "maskable"
+      "type": "image/webp",
+      "purpose": "any maskable"
     }
   ]
 }
