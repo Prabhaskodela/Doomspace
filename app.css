@@ -1332,6 +1332,9 @@ a,.link{color:#a7ddcb}
 .spirit-ai-link.is-active>span{border-color:#b17fff70;background:#b17fff25;color:#dfcaff}
 .spirit-ai-link:focus-visible{outline:2px solid var(--violet);outline-offset:2px}
 .spirit-ai-free-label{display:inline-flex;align-items:center;padding:3px 8px;border:1px solid #b17fff38;border-radius:99px;background:#b17fff0d;color:#c9b4eb;font-size:10px;font-weight:700;white-space:nowrap}
+/* Spirit AI uses a compact workspace header instead of the channel tab bar. */
+.main:has(#spirit-ai-view:not([hidden])) .channel-header{height:64px;min-height:64px;grid-template-rows:1fr;align-content:center;padding:0 22px}
+.main:has(#spirit-ai-view:not([hidden])) .channel-header .tabs{display:none}
 .spirit-ai-view{background:linear-gradient(180deg,#b17fff08,transparent 28%);min-height:0}
 .spirit-ai-top{flex:0 0 auto;align-items:center;padding:9px 16px 7px;border-bottom:1px solid #ffffff12}
 .spirit-ai-top h3{color:var(--text);font-size:16px}
