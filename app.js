@@ -875,6 +875,8 @@ function renderSidebar() {
   const count = state.members.size;
   $("ws-name").textContent = workspace?.name || "Doom Space";
   $("ws-sub").textContent = workspace ? `${count} member${count === 1 ? "" : "s"}` : "";
+  const headerLogo = $("ws-header-logo");
+  if (headerLogo) headerLogo.replaceChildren(workspaceIcon(workspace));
   const channelRow = (channel, subjectNumber) => {
     const isUnsemesteredChitChat = !channel.semester_id && String(channel.name || "").trim().toLocaleLowerCase() === "chit chat";
     const unread = state.channelUnread.get(channel.id)?.count || 0;
@@ -948,7 +950,7 @@ function renderHeader() {
         onclick: openSpiritAiSettings,
       }, "⚙");
     }
-    channelTitle.prepend(spiritSettingsButton);
+    channelTitle.append(spiritSettingsButton);
   } else {
     spiritSettingsButton?.remove();
   }
