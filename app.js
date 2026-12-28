@@ -2033,13 +2033,20 @@ function workspaceIcon(workspace) {
 // The workspace's background shows faintly behind its chats.
 function renderBackground() {
   const path = state.workspace?.background_path;
+  const main = document.querySelector(".main");
   const view = $("chat-view");
   view.classList.toggle("has-background", Boolean(path));
+  main?.style.removeProperty("--workspace-wallpaper");
   view.style.removeProperty("--chat-background");
   if (!path) return;
   loadPhoto(path).then((url) => {
-    if (state.workspace?.background_path === path) view.style.setProperty("--chat-background", `url("${url}")`);
-  }).catch(() => view.classList.remove("has-background"));
+    if (state.workspace?.background_path !== path) return;
+    main?.style.setProperty("--workspace-wallpaper", `url("${url}")`);
+    view.style.setProperty("--chat-background", `url("${url}")`);
+  }).catch(() => {
+    view.classList.remove("has-background");
+    main?.style.removeProperty("--workspace-wallpaper");
+  });
 }
 
 // A dialog row that shows the current photo and lets you choose another or remove it.
