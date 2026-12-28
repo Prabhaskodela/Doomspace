@@ -1138,3 +1138,38 @@ html,body{
 }
 a{color:#9fd6ed!important}
 :focus-visible{outline-color:#91cce7!important}
+
+
+/* Unified cool workspace palette — visual-only overrides; keep the existing layout and controls. */
+:root{
+  --bg:#0b1020;--rail:#080d19;--side:#111a2b;--main:#101a2b;--raised:#1a2740;
+  --line:#9eb8dc20;--text:#edf4ff;--muted:#a6b6ce;--subtle:#7789a5;
+  --pink:#8de6df;--violet:#9d9bff;--mint:#8de6df;--amber:#e8c58d;
+  --danger:#ff9cae;--shadow:0 22px 64px #02061199;
+}
+body{background:var(--bg);color:var(--text)}
+.rail{background:linear-gradient(180deg,#080d19,#0c1424)}
+.sidebar{background:linear-gradient(180deg,#111a2b,#101827)}
+.main{background:linear-gradient(145deg,#101a2b,#0d1727 62%,#101b2b)}
+.channel-header{background:#111a2b;border-bottom-color:#a9c5e51b}
+.rail-btn:hover,.rail-btn.is-active{background:linear-gradient(135deg,#77dcd6,#a19aff);color:#10172a}
+.btn.primary,.send{background:linear-gradient(125deg,#75dcd5,#a39bff);color:#10172a}
+.btn.primary:hover,.send:hover{filter:brightness(1.08)}
+.memories-link.is-active{border-color:#78dcd477;background:#78dcd41b;color:#dffffb;box-shadow:inset 3px 0 #78dcd4}
+.spirit-ai-link{border-color:#a39bff48;background:#a39bff0d;color:#dedcff}
+.spirit-ai-link>span{border-color:#a39bff55;background:#a39bff16;color:#c8c4ff}
+.spirit-ai-link:hover,.spirit-ai-link.is-active{border-color:#a39bff99;background:#a39bff20;color:#f2f0ff}
+.input,.select,.text-input{border-color:#9eb8dc2b;background:#0c1525;color:#edf4ff}
+.input:focus,.select:focus,.text-input:focus{border-color:#8de6df;box-shadow:0 0 0 3px #8de6df1b}
+.ws-menu,.modal,.menu-popover{background:#111b2d;border-color:#9eb8dc2b}
+.file-card,.tile,.notification,.memory,.admin-card{border-color:#9eb8dc20;background:linear-gradient(145deg,#1b2940,#172338 70%,#142a31)}
+.file-card:hover,.tile:hover,.notification:hover,.memory:hover,.admin-card:hover{border-color:#8de6df55;background:linear-gradient(145deg,#22344d,#1b3040)}
+/* Reuse the exact loaded workspace wallpaper in all three chat-like surfaces. */
+#chat-view.has-background{background:linear-gradient(#101a2bd1,#101a2bf0),var(--chat-background,none) center/cover no-repeat}
+#spirit-ai-view{background:linear-gradient(#101a2bd1,#101a2bf0),var(--workspace-chat-background,none) center/cover no-repeat}
+#memories-view{background:linear-gradient(#101a2bd1,#101a2bf0),var(--workspace-chat-background,none) center/cover no-repeat}
+#spirit-ai-view .spirit-ai-thread,#memories-view .memory-grid{background:transparent}
+@media(max-width:760px){
+  .main{background:#101a2b}
+  #chat-view.has-background,#spirit-ai-view,#memories-view{background-position:center;background-size:cover}
+}
