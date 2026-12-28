@@ -1653,3 +1653,8 @@ input:focus,textarea:focus,select:focus,.input:focus{outline:0!important;border-
 .rail-btn.active,.rail-btn[aria-current="page"]{background:#17432b!important;border-color:#4bd98d!important;box-shadow:0 0 0 3px #32df8818!important}
 @media(max-width:1100px){.app{grid-template-columns:64px 244px minmax(0,1fr)!important}.members{display:none!important}}
 @media(max-width:760px){.app{grid-template-columns:58px minmax(0,1fr)!important}.sidebar{grid-column:2!important}.main{grid-column:2!important}}
+
+/* Doom portrait is shared by the Spirit AI navigation and page identity. */
+.spirit-ai-nav-logo,.doom-channel-logo{display:block;width:23px;height:23px;min-width:23px;object-fit:cover;object-position:50% 38%;border-radius:50%;border:1px solid #5be99d;box-shadow:0 0 0 2px #32df881c}
+.channel-hash .doom-channel-logo{width:30px;height:30px;min-width:30px}
+.channel-hash:has(.doom-channel-logo){display:grid;place-items:center;border-radius:50%;overflow:hidden;background:#10251a}
