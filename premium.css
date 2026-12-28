@@ -1297,3 +1297,81 @@ html,body{background:#101218!important;color:#f4f3f8!important}
 .input,.select,.text-input,textarea,select{background:#111722!important;border-color:#ffffff20!important;color:#f4f3f8!important}
 a,.spirit-ai-answer a{color:#8de7dc!important}
 :focus-visible{outline-color:#65d6c8!important}
+
+
+/* PRISM POLISH — finish the palette across overlooked controls and reactions. */
+:root{
+ --accent:#65d6c8!important;--accent-2:#b69cff!important;
+ --border:#ffffff20!important;--surface:#202532!important;
+}
+button,.btn,.icon-btn,.tab,.subject-action,.channel-link,.reaction,.msg-actions button{
+ transition:background-color .18s ease,border-color .18s ease,color .18s ease,box-shadow .18s ease,transform .18s ease!important;
+}
+/* Semester subject shortcuts: the whole tile fills on hover, not only its label. */
+.subject-action{
+ position:relative!important;overflow:hidden!important;
+ background:#202532!important;border:1px solid #ffffff1b!important;
+ color:#f4f3f8!important;border-radius:13px!important;
+}
+.subject-action:hover,.subject-action:focus-visible{
+ background:linear-gradient(135deg,#65d6c8,#b69cff)!important;
+ border-color:transparent!important;color:#11151d!important;
+ box-shadow:0 8px 22px #65d6c833!important;transform:translateY(-2px)!important;
+}
+.subject-action:hover strong,.subject-action:hover small,
+.subject-action:focus-visible strong,.subject-action:focus-visible small{color:#11151d!important}
+.subject-action.is-active{
+ background:linear-gradient(135deg,#263b42,#302943)!important;
+ border-color:#65d6c8!important;box-shadow:inset 0 0 0 1px #65d6c833!important;
+}
+.subject-action.is-active .subject-action-icon{background:#65d6c8!important;color:#11151d!important}
+.subject-action-icon{background:#2b3040!important;color:#b69cff!important;border-radius:9px!important}
+.subject-action-copy strong{color:#f4f3f8!important}
+.subject-action-copy small{color:#a9a8b8!important}
+/* Round member portraits and presence indicators. */
+.member-avatar-wrap,.member-avatar-wrap .avatar,.presence-avatar-wrap,.presence-avatar-wrap .avatar,
+.member-avatar-wrap img,.presence-avatar-wrap img{
+ border-radius:50%!important;overflow:hidden!important;
+}
+.member-avatar-wrap,.presence-avatar-wrap{
+ width:38px!important;height:38px!important;flex-basis:38px!important;
+ border:2px solid #65d6c855!important;box-shadow:0 0 0 3px #65d6c811!important;
+}
+.member-avatar-wrap .avatar,.presence-avatar-wrap .avatar{object-fit:cover!important}
+.member-avatar-wrap .presence-dot,.presence-avatar-wrap .presence-dot{border-color:#171a24!important}
+/* Remove remaining brown styling from message reactions, action menus and reply UI. */
+.reactions{display:flex!important;flex-wrap:wrap!important;gap:6px!important}
+.reaction,.msg-actions,.msg-menu>.msg-actions{
+ background:#252b39!important;border:1px solid #ffffff20!important;
+ color:#e9e8f1!important;box-shadow:0 6px 18px #0003!important;
+}
+.reaction:hover,.msg-actions button:hover,.msg-menu>.msg-actions button:hover{
+ background:#34434a!important;border-color:#65d6c8!important;color:#baf8ef!important;
+}
+.reaction.mine{
+ background:#25413f!important;border-color:#65d6c8!important;color:#dffffa!important;
+}
+.reply-bar{background:#202a34!important;border-left-color:#65d6c8!important;color:#dfeaf0!important}
+.msg-menu>.msg-actions button{color:#d6d5e0!important}
+.msg-menu>.msg-actions button.danger-text{color:#ff9aa8!important}
+.msg-menu>.msg-actions button.danger-text:hover{background:#512b38!important;color:#ffdce1!important}
+/* Recolour secondary controls, badges, popovers and hover states that inherited legacy brown. */
+.attach,.tool,.icon-btn,.btn,.input,.select,.text-input,textarea,select,
+.file-icon,.file-thumb,.mention-option,.mention-special-icon,.profile-action,
+.photo-choose,.photo-preview,.toast,.reply-preview,.channel-unread,.badge{
+ background-color:#202532!important;border-color:#ffffff20!important;color:#e7e6ef!important;
+}
+.attach:hover,.tool:hover,.icon-btn:hover,.btn:hover,.profile-action:hover,
+.photo-choose:hover,.mention-option:hover{
+ background-color:#303b4a!important;border-color:#65d6c8!important;color:#f8ffff!important;
+}
+.input:focus,.select:focus,.text-input:focus,textarea:focus,select:focus{
+ border-color:#65d6c8!important;box-shadow:0 0 0 3px #65d6c81c!important;
+}
+.toast{background:#202b39!important;border-color:#65d6c855!important}
+.reply-bar,.reply-preview{border-color:#65d6c855!important}
+.channel-unread{background:#65d6c8!important;color:#10151b!important}
+.badge{background:#2b3040!important;color:#c8baff!important}
+::-webkit-scrollbar-track{background:#12151e!important}
+::-webkit-scrollbar-thumb{background:#657084!important;border:2px solid #12151e!important}
+::selection{background:#65d6c866!important;color:#10151b!important}
