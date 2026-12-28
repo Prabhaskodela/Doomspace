@@ -1709,3 +1709,30 @@ html,body,.app{background:#101113!important;color:#f4f4f5!important}
 #storage-fill{background:linear-gradient(90deg,#718a6d,#c4d5bd)!important}
 :focus-visible{outline-color:#b5c6a9!important}
 ::selection{background:#91a88e66!important;color:#fff!important}
+
+
+/* Spirit AI and Memories use a clean focused header without channel tabs. */
+.channel-header .tabs[hidden]{display:none!important}
+.channel-header .channel-title{display:flex!important;align-items:center!important;gap:10px!important}
+.spirit-ai-header-settings{
+  display:inline-grid!important;place-items:center!important;
+  width:34px!important;height:34px!important;min-width:34px!important;
+  margin-right:2px!important;border:1px solid #91a88e55!important;
+  border-radius:10px!important;background:#292a2e!important;
+  color:#c4d5bd!important;font-size:17px!important;
+}
+.spirit-ai-header-settings:hover{background:#343a34!important;border-color:#b5c6a9!important;color:#fff!important}
+.doom-channel-logo{
+  display:block!important;width:23px!important;height:23px!important;
+  max-width:23px!important;max-height:23px!important;object-fit:contain!important;
+  border-radius:50%!important;opacity:1!important;visibility:visible!important;
+}
+.doom-logo-fallback{
+  display:grid!important;place-items:center!important;width:24px!important;height:24px!important;
+  border-radius:50%!important;background:#343a34!important;color:#c4d5bd!important;
+  font-size:17px!important;line-height:1!important;
+}
+.spirit-ai-doom-logo{background:#292a2e!important;object-fit:contain!important}
+.spirit-ai-settings-actions{display:flex!important;justify-content:flex-start!important;margin-top:12px!important;padding-top:12px!important;border-top:1px solid #ffffff18!important}
+.spirit-ai-settings-actions .danger-text{color:#d7aaa5!important}
+.spirit-ai-settings-actions .danger-text:hover{background:#4a2929!important;border-color:#a66b65!important;color:#fff!important}
