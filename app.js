@@ -3691,26 +3691,31 @@ function closePanels() {
   $("members-toggle").setAttribute("aria-expanded", "false");
 }
 
-function toggleMenu(open = $("ws-menu").hidden) {
+function toggleMenu(open) {
+  const menu = $("ws-menu");
+  if (!menu) return;
+  if (open === undefined) open = menu.hidden;
   if (open && !state.workspace) return;
-  $("ws-menu").hidden = !open;
+  menu.hidden = !open;
   const menuButton = $("ws-menu-btn");
   if (menuButton) menuButton.setAttribute("aria-expanded", String(open));
-  if (!open) return;
+  if (!open || !state.workspace) return;
   const admin = state.role === "admin";
   const owner = state.workspace.created_by === state.user.id;
   const hiddenFor = { invite: false, settings: !admin, admin: !admin, semester: !admin, channel: !admin, leave: owner, delete: !owner };
-  $("ws-menu").querySelectorAll("button").forEach((button) => { button.hidden = hiddenFor[button.dataset.ws]; });
+  menu.querySelectorAll("button").forEach((button) => { button.hidden = hiddenFor[button.dataset.ws]; });
 }
 
-$("ws-menu").addEventListener("click", (event) => {
+const workspaceMenu = $("ws-menu");
+if (workspaceMenu) workspaceMenu.addEventListener("click", (event) => {
   const action = event.target.closest("button")?.dataset.ws;
   if (!action) return;
   toggleMenu(false);
-  ({ invite: showInvite, settings: editWorkspace, admin: openAdmin, semester: addSemester, channel: () => addChannel(null), leave: leaveWorkspace, delete: deleteWorkspace })[action]();
+  ({ invite: showInvite, settings: editWorkspace, admin: openAdmin, semester: addSemester, channel: () => addChannel(null), leave: leaveWorkspace, delete: deleteWorkspace })[action]?.();
 });
 document.addEventListener("click", (event) => {
-  if (!$("ws-menu").hidden && !event.target.closest("#ws-menu")) toggleMenu(false);
+  const menu = $("ws-menu");
+  if (menu && !menu.hidden && !event.target.closest("#ws-menu")) toggleMenu(false);
   if (!$("account-settings").hidden && !event.target.closest(".me")) {
     $("account-settings").hidden = true;
     $("account-settings-toggle").setAttribute("aria-expanded", "false");
