@@ -964,3 +964,38 @@ body{background-image:radial-gradient(ellipse 72% 32% at 51% -9%,#60483868 0%,tr
 .nav-brand-copy{gap:0}
 #storage-label,#storage-meter,#backup-status{display:none!important}
 .storage{gap:0;padding:0;border:0}
+
+
+/* Prevent the Doom artwork from bleeding over navigation and action buttons.
+   Keep it confined to its dedicated logo image elements only. */
+button,
+button::before,
+button::after,
+.rail-btn,
+.channel-link,
+.spirit-ai-link,
+.memories-link,
+.tab,
+.btn,
+.icon-btn,
+.composer button{
+ background-image:none!important;
+}
+.spirit-ai-link .spirit-ai-doom-logo,
+.nav-brand>img{
+ display:block!important;
+ position:static!important;
+ inset:auto!important;
+ width:26px!important;height:26px!important;
+ max-width:26px!important;max-height:26px!important;
+ flex:0 0 26px!important;
+ object-fit:cover!important;
+ border-radius:50%!important;
+ opacity:1!important;
+ pointer-events:none!important;
+}
+.nav-brand>img{
+ width:42px!important;height:42px!important;
+ max-width:42px!important;max-height:42px!important;
+ flex-basis:42px!important;
+}
