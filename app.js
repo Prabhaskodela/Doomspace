@@ -897,7 +897,7 @@ function renderSidebar() {
   const tree = [];
   if (workspace) {
     tree.push(el("button", { class: `spirit-ai-link${state.view === "spirit-ai" ? " is-active" : ""}`, type: "button", onclick: openSpiritAi },
-      el("span", { "aria-hidden": "true", text: "✦" }), "Spirit AI"));
+      el("img", { class: "spirit-ai-nav-logo", src: "assets/doom-space-logo.webp", alt: "" }), "Spirit AI"));
     tree.push(el("button", { class: `memories-link${state.view === "memories" ? " is-active" : ""}`, type: "button", onclick: openMemories },
       el("span", { class: "memories-mark", "aria-hidden": "true" }, memoriesIcon()), "Memories"));
   }
@@ -917,7 +917,7 @@ function renderSidebar() {
 
 function renderHeader() {
   const channel = state.channel;
-  const special = state.workspace && { "spirit-ai": ["✦", "Spirit AI"], memories: ["camera", "Memories"], admin: ["🛠", "Admin panel"] }[state.view];
+  const special = state.workspace && { "spirit-ai": ["doom", "Spirit AI"], memories: ["camera", "Memories"], admin: ["🛠", "Admin panel"] }[state.view];
   document.querySelector(".channel-title").hidden = !channel && !special;
   document.querySelector(".tabs").hidden = !channel;
   const channelMark = $("channel-hash");
@@ -927,6 +927,7 @@ function renderHeader() {
     : 0;
   channelMark.classList.toggle("team-logo", isUnsemesteredChitChat);
   if (special?.[0] === "camera") channelMark.replaceChildren(memoriesIcon());
+  else if (special?.[0] === "doom") channelMark.replaceChildren(el("img", { class: "doom-channel-logo", src: "assets/doom-space-logo.webp", alt: "" }));
   else if (special) channelMark.textContent = special[0];
   else if (isUnsemesteredChitChat) channelMark.replaceChildren(workspaceIcon(state.workspace));
   else if (channel) channelMark.textContent = String(channelNumber).padStart(2, "0");
