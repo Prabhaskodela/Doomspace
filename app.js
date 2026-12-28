@@ -2030,16 +2030,24 @@ function workspaceIcon(workspace) {
   return image;
 }
 
-// The workspace's background shows faintly behind its chats.
+// Share one workspace wallpaper across channel chat, Spirit AI, and Memories.
 function renderBackground() {
   const path = state.workspace?.background_path;
   const view = $("chat-view");
+  const main = document.querySelector(".main");
   view.classList.toggle("has-background", Boolean(path));
   view.style.removeProperty("--chat-background");
+  main?.style.removeProperty("--workspace-chat-background");
   if (!path) return;
   loadPhoto(path).then((url) => {
-    if (state.workspace?.background_path === path) view.style.setProperty("--chat-background", `url("${url}")`);
-  }).catch(() => view.classList.remove("has-background"));
+    if (state.workspace?.background_path !== path) return;
+    const image = `url("${url}")`;
+    view.style.setProperty("--chat-background", image);
+    main?.style.setProperty("--workspace-chat-background", image);
+  }).catch(() => {
+    view.classList.remove("has-background");
+    main?.style.removeProperty("--workspace-chat-background");
+  });
 }
 
 // A dialog row that shows the current photo and lets you choose another or remove it.
