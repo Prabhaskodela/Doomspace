@@ -859,13 +859,14 @@ function rowActions(actions) {
 }
 
 function memoriesIcon() {
-  return el("svg", {
-    viewBox: "0 0 24 24", class: "sidebar-feature-icon", "aria-hidden": "true",
-    fill: "none", stroke: "currentColor", "stroke-width": "1.7", "stroke-linecap": "round", "stroke-linejoin": "round",
-  },
-    el("path", { d: "M5 7.5h3l1.3-2h5.4l1.3 2h3A1.5 1.5 0 0 1 20.5 9v9a1.5 1.5 0 0 1-1.5 1.5H5A1.5 1.5 0 0 1 3.5 18V9A1.5 1.5 0 0 1 5 7.5Z" }),
-    el("circle", { cx: "12", cy: "13.5", r: "3.2" }),
-  );
+  const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+  for (const [key, value] of Object.entries({ viewBox:"0 0 24 24", class:"sidebar-feature-icon", "aria-hidden":"true", fill:"none", stroke:"currentColor", "stroke-width":"1.8", "stroke-linecap":"round", "stroke-linejoin":"round" })) svg.setAttribute(key, value);
+  const body = document.createElementNS("http://www.w3.org/2000/svg", "path");
+  body.setAttribute("d", "M4 8.5h3l1.5-2h7l1.5 2h3A1.5 1.5 0 0 1 21.5 10v8A1.5 1.5 0 0 1 20 19.5H4A1.5 1.5 0 0 1 2.5 18v-8A1.5 1.5 0 0 1 4 8.5Z");
+  const lens = document.createElementNS("http://www.w3.org/2000/svg", "circle");
+  lens.setAttribute("cx", "12"); lens.setAttribute("cy", "14"); lens.setAttribute("r", "3.2");
+  svg.append(body, lens);
+  return svg;
 }
 
 function renderSidebar() {
