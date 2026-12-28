@@ -105,17 +105,29 @@ if ($haveModel) {
   Ok "Model ready"
 }
 
+# Check the same cross-origin preflight the browser sends before JSON POST requests.
+$originAllowed = $false
+$headersAllowed = $false
 try {
-  $check = Invoke-WebRequest "$Api/api/version" -Headers @{ Origin = $Site } -UseBasicParsing
-  $allowed = $check.Headers["Access-Control-Allow-Origin"]
+  $preflight = Invoke-WebRequest "$Api/api/show" -Method Options -Headers @{
+    Origin = $Site
+    "Access-Control-Request-Method" = "POST"
+    "Access-Control-Request-Headers" = "content-type"
+  } -UseBasicParsing
+  $allowedOrigin = $preflight.Headers["Access-Control-Allow-Origin"]
+  $allowedHeaders = $preflight.Headers["Access-Control-Allow-Headers"]
+  $originAllowed = ($allowedOrigin -eq $Site -or $allowedOrigin -eq "*")
+  $headersAllowed = ([string]$allowedHeaders -match "(?i)content-type")
 } catch {
-  $allowed = $null
+  Write-Host "  Browser permission check: $($_.Exception.Message)" -ForegroundColor Yellow
 }
-if ($allowed -eq $Site -or $allowed -eq "*") {
-  Ok "Spirited Workspace can reach your AI"
+if ($originAllowed -and $headersAllowed) {
+  Ok "Browser access verified for $Site"
+} elseif ($originAllowed) {
+  Write-Host "  ! Ollama recognizes this website but did not confirm JSON request headers. Restart Ollama once, then test from Workspace settings." -ForegroundColor Yellow
 } else {
-  Write-Host "  !   Ollama isn't allowing Spirited Workspace yet. Quit Ollama from the taskbar tray, open it again, then press Test connection." -ForegroundColor Yellow
+  Write-Host "  ! Browser access is not confirmed yet. Check OLLAMA_ORIGINS and restart Ollama from the Start menu." -ForegroundColor Yellow
 }
 
 Write-Host ""
-Write-Host "All set! In Spiri
+Write-Host "All set! Open Spirited Workspace > Settings > Local AI settings, keep the address at $Api, and press Test connection." -ForegroundColor Green
