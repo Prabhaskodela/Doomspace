@@ -897,7 +897,7 @@ function renderSidebar() {
   const tree = [];
   if (workspace) {
     tree.push(el("button", { class: `spirit-ai-link${state.view === "spirit-ai" ? " is-active" : ""}`, type: "button", onclick: openSpiritAi },
-      el("img", { class: "spirit-ai-doom-logo", src: "assets/doom-space-logo.webp", alt: "" }), "Spirit AI"));
+      el("img", { class: "spirit-ai-doom-logo", src: new URL("./assets/doom-space-logo.webp", import.meta.url).href, alt: "", onerror: (event) => { event.currentTarget.replaceWith(el("span", { class: "doom-logo-fallback", text: "✦", "aria-hidden": "true" })); } }), "Spirit AI"));
     tree.push(el("button", { class: `memories-link${state.view === "memories" ? " is-active" : ""}`, type: "button", onclick: openMemories },
       el("span", { class: "memories-mark", "aria-hidden": "true" }, memoriesIcon()), "Memories"));
   }
