@@ -2,7 +2,7 @@
 const PDFJS = "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/4.10.38/pdf.min.mjs";
 const PDFJS_WORKER = "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/4.10.38/pdf.worker.min.mjs";
 const SETTINGS_KEY = "spirithub-hub:ai";
-export const AI_DEFAULTS = { url: "http://localhost:11434", model: "qwen3.5:4b" };
+export const AI_DEFAULTS = { url: "http://127.0.0.1:11434", model: "qwen3.5:4b" };
 const MAX_IMAGE_EDGE = 1280; // keeps one image to roughly 1.5k vision tokens
 const MAX_SCANNED_PAGES = 4;
 const MAX_PARTS = 8;
@@ -45,24 +45,49 @@ export const aiSettings = {
 
 // Ollama answers only pages it trusts, so a blocked origin looks the same as Ollama not running.
 export async function checkAi({ url, model }) {
-  const base = url.replace(/\/+$/, "");
+  let parsed;
+  try { parsed = new URL(url || AI_DEFAULTS.url); } catch { return { ok: false, reason: "bad-url" }; }
+  if (!["http:", "https:"].includes(parsed.protocol) || !parsed.hostname || !model?.trim()) {
+    return { ok: false, reason: "bad-url" };
+  }
+  const base = parsed.href.replace(/\/+$/, "");
+  const timeout = () => AbortSignal.timeout(8000);
   try {
-    const { version } = await (await fetch(`${base}/api/version`)).json();
-    const show = await fetch(`${base}/api/show`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ model }) });
-    if (show.status === 404) return { ok: false, reason: "missing-model", model };
-    if (!show.ok) return { ok: false, reason: "error", message: `Ollama answered ${show.status}.` };
+    const versionResponse = await fetch(`${base}/api/version`, { signal: timeout() });
+    if (!versionResponse.ok) return { ok: false, reason: "http-error", message: `Ollama server answered HTTP ${versionResponse.status} at ${base}.` };
+    const versionData = await versionResponse.json();
+    if (!versionData.version) return { ok: false, reason: "http-error", message: "The address responded, but it doesn't look like an Ollama server." };
+
+    const tagsResponse = await fetch(`${base}/api/tags`, { signal: timeout() });
+    if (!tagsResponse.ok) return { ok: false, reason: "http-error", message: `Ollama answered HTTP ${tagsResponse.status} while checking installed models.` };
+    const tagsData = await tagsResponse.json();
+    const installed = (tagsData.models || []).map((item) => item.name).filter(Boolean);
+    const normalized = (name) => name.includes(":") ? name : `${name}:latest`;
+    if (!installed.some((name) => name === model || normalized(name) === normalized(model))) {
+      return { ok: false, reason: "missing-model", model, installed };
+    }
+
+    const show = await fetch(`${base}/api/show`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ model }),
+      signal: timeout(),
+    });
+    if (!show.ok) return { ok: false, reason: show.status === 404 ? "missing-model" : "http-error", model, message: `Ollama answered HTTP ${show.status} while checking ${model}.` };
     const capabilities = (await show.json()).capabilities || [];
-    const ps = await fetch(`${base}/api/ps`).then((response) => response.json()).catch(() => ({}));
-    const loaded = ps.models?.find((entry) => entry.name === model || entry.model === model);
+    const ps = await fetch(`${base}/api/ps`, { signal: timeout() }).then((response) => response.ok ? response.json() : ({})).catch(() => ({}));
+    const loaded = ps.models?.find((entry) => entry.name === model || entry.model === model || normalized(entry.name || "") === normalized(model));
     return {
       ok: true,
-      version,
+      version: versionData.version,
       model,
       vision: capabilities.includes("vision"),
       thinking: capabilities.includes("thinking"),
       contextLength: loaded?.context_length || 4096,
+      installed,
     };
-  } catch {
+  } catch (error) {
+    if (error?.name === "TimeoutError" || error?.name === "AbortError") return { ok: false, reason: "timeout" };
     return { ok: false, reason: "unreachable" };
   }
 }
