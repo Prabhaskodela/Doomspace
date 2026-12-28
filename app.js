@@ -3506,7 +3506,7 @@ function setupCommands() {
 }
 
 async function openAiSettings() {
-  const url = el("input", { class: "input", type: "url", inputmode: "url", autocomplete: "url", class: "input", value: state.ai.settings.url, placeholder: AI_DEFAULTS.url, spellcheck: "false" });
+  const url = el("input", { class: "input", type: "url", inputmode: "url", autocomplete: "url", value: state.ai.settings.url, placeholder: AI_DEFAULTS.url, spellcheck: "false" });
   const model = el("input", { class: "input", value: state.ai.settings.model, placeholder: AI_DEFAULTS.model, spellcheck: "false" });
   const check = el("div", { class: "ai-check muted", role: "status", "aria-live": "polite" },
     el("strong", { text: "Private, on-device AI" }),
