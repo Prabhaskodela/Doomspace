@@ -1,3 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1307 735">
-  <image href="assets/doom-space-logo.webp" width="1307" height="735" preserveAspectRatio="xMidYMid meet"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <defs><clipPath id="doom-circle"><circle cx="128" cy="128" r="122"/></clipPath></defs>
+  <circle cx="128" cy="128" r="126" fill="#08110b"/>
+  <image href="assets/doom-space-logo.webp" x="0" y="0" width="256" height="256" preserveAspectRatio="xMidYMid slice" clip-path="url(#doom-circle)"/>
+  <circle cx="128" cy="128" r="122" fill="none" stroke="#8fffc0" stroke-width="5"/>
 </svg>
