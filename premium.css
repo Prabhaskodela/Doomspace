@@ -1461,3 +1461,14 @@ body{width:100%;min-width:320px;height:100%;min-height:0;margin:0;overflow:hidde
  .spirit-boot{gap:14px!important}
  .doom-boot-logo{width:112px!important;height:112px!important}
 }
+
+
+/* Keep the original first Doom boot presentation: full landscape artwork, never a tiny circle. */
+.spirit-boot{display:grid!important;place-items:center!important;padding:clamp(16px,3vw,42px)!important;overflow:hidden!important;background:radial-gradient(ellipse at 50% 48%,rgba(53,225,132,.18),transparent 36%),radial-gradient(ellipse at 16% 84%,rgba(175,48,62,.12),transparent 32%),linear-gradient(135deg,#080d0a,#142219 52%,#090e0b)!important}
+.spirit-boot::before{content:"";position:absolute;inset:-24%;z-index:0;pointer-events:none;background:repeating-linear-gradient(125deg,transparent 0 112px,rgba(143,255,192,.035) 113px,transparent 114px 224px),radial-gradient(ellipse at center,transparent 0 30%,rgba(143,255,192,.07) 30.2%,transparent 31% 48%,rgba(143,255,192,.035) 48.2%,transparent 49%);animation:doomOriginalAtmosphere 36s linear infinite}
+.spirit-boot::after{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;background:radial-gradient(ellipse at center,transparent 38%,rgba(2,7,4,.32) 100%)}
+.doom-boot-logo{position:relative!important;z-index:1!important;display:block!important;width:min(78vw,1040px)!important;height:auto!important;aspect-ratio:1307/735!important;min-width:0!important;min-height:0!important;max-width:100%!important;max-height:78dvh!important;object-fit:contain!important;object-position:center!important;border-radius:0!important;filter:none!important;opacity:1!important;border:0!important;box-shadow:0 24px 90px rgba(0,0,0,.48)!important;animation:doomOriginalReveal .9s cubic-bezier(.2,.8,.2,1) both!important}
+@keyframes doomOriginalAtmosphere{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+@keyframes doomOriginalReveal{from{opacity:0;transform:translateY(10px) scale(.99)}to{opacity:1;transform:translateY(0) scale(1)}}
+@media(max-width:700px){.spirit-boot{padding:14px!important}.doom-boot-logo{width:min(94vw,760px)!important;max-height:74dvh!important}}
+@media(prefers-reduced-motion:reduce){.spirit-boot::before,.doom-boot-logo{animation:none!important}}
