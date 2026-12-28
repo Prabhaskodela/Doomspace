@@ -874,7 +874,7 @@ function renderSidebar() {
   const workspace = state.workspace;
   const count = state.members.size;
   $("ws-name").textContent = workspace?.name || "Doom Space";
-  $("ws-sub").textContent = workspace ? [workspace.academic_year, `${count} member${count === 1 ? "" : "s"}`].filter(Boolean).join(" · ") : "";
+  $("ws-sub").textContent = workspace ? `${count} member${count === 1 ? "" : "s"}` : "";
   const channelRow = (channel, subjectNumber) => {
     const isUnsemesteredChitChat = !channel.semester_id && String(channel.name || "").trim().toLocaleLowerCase() === "chit chat";
     const unread = state.channelUnread.get(channel.id)?.count || 0;
