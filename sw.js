@@ -1,5 +1,5 @@
-// SpiritHUB Workspaces service worker.
-const CACHE_NAME = "spirithub-shell-v8";
+// Doom Space service worker.
+const CACHE_NAME = "doom-space-shell-v1";
 const APP_SHELL = new URL("./", self.location.href).href;
 
 self.addEventListener("install", (event) => {
