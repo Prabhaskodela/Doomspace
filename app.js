@@ -1,4 +1,4 @@
-// Spirited Workspace workspaces: Discord-style class spaces (workspace → semesters → subject channels) on Supabase.
+// Doom Space workspaces: Discord-style class spaces (workspace → semesters → subject channels) on Supabase.
 // Supabase is loaded from this site's own origin by index.html. A remote module import here could
 // leave the entire app waiting forever when a CDN is blocked or slow.
 const createClient = window.supabase?.createClient || null;
@@ -258,7 +258,7 @@ function friendlyAuthError(error) {
   }
   if (/already (been )?registered/i.test(message)) return "That email already has an account. Sign in instead.";
   if (/email not confirmed/i.test(message)) return "This account isn't confirmed yet. Check your email, or ask your admin to turn off email confirmation in Supabase.";
-  if (/signups? (are )?(not allowed|disabled)/i.test(message)) return "New accounts are turned off for this Spirited Workspace.";
+  if (/signups? (are )?(not allowed|disabled)/i.test(message)) return "New accounts are turned off for this Doom Space.";
   if (/rate limit|too many/i.test(message)) return "Too many attempts. Wait a minute and try again.";
   if (/failed to fetch|network/i.test(message)) return "Can't reach the server. Check your internet connection.";
   return message;
@@ -873,7 +873,7 @@ function renderSidebar() {
   const admin = state.role === "admin";
   const workspace = state.workspace;
   const count = state.members.size;
-  $("ws-name").textContent = workspace?.name || "Spirited Workspace";
+  $("ws-name").textContent = workspace?.name || "Doom Space";
   $("ws-sub").textContent = workspace ? [workspace.academic_year, `${count} member${count === 1 ? "" : "s"}`].filter(Boolean).join(" · ") : "";
   const channelRow = (channel, subjectNumber) => {
     const isUnsemesteredChitChat = !channel.semester_id && String(channel.name || "").trim().toLocaleLowerCase() === "chit chat";
@@ -1951,13 +1951,13 @@ async function openBackup() {
   const record = await backup.syncRecord(workspace.id).catch(() => null);
   const persisted = await navigator.storage?.persisted?.().catch(() => false);
   const body = el("div", { class: "backup-info" },
-    el("p", { text: `Spirited Workspace keeps a copy of ${workspace.name} in this browser. On this phone, tap the backup button when you want to save messages, files and Memories photos. Files an admin moves off the online storage still open from here.` }),
+    el("p", { text: `Doom Space keeps a copy of ${workspace.name} in this browser. On this phone, tap the backup button when you want to save messages, files and Memories photos. Files an admin moves off the online storage still open from here.` }),
     el("p", { class: "muted", text: record?.synced_at
       ? `${countOf(record.messages, "message")}, ${countOf(record.files, "file")} and ${countOf(record.photos, "photo")} (${record.bytes ? formatSize(record.bytes) : "0 MB"}) · updated ${timeLabel(record.synced_at)}`
       : "The first backup is still running." }),
     el("p", { class: "muted small", text: persisted
       ? "This browser keeps it even when the device runs low on space."
-      : "Browsers may clear it when a device runs low on space, and Safari clears it after a week without opening Spirited Workspace. Adding Spirited Workspace to your home screen keeps it safer." }));
+      : "Browsers may clear it when a device runs low on space, and Safari clears it after a week without opening Doom Space. Adding Doom Space to your home screen keeps it safer." }));
   await ask({ title: "Backup on this device", body, okLabel: "Close", cancelLabel: null });
 }
 
@@ -2622,7 +2622,7 @@ function scheduleChannelUnreadRefresh(workspaceId) {
   }, 180);
 }
 
-// Coming back to Spirited Workspace counts as reading the channel that's open.
+// Coming back to Doom Space counts as reading the channel that's open.
 function readOpenChannel() {
   updateSeenPresence();
   if (state.unread && state.channel && document.visibilityState === "visible") markChannelRead(state.channel.id);
@@ -2665,11 +2665,11 @@ async function markChannelRead(channelId) {
 
 function browserNotificationControl() {
   if (!("Notification" in window)) return null;
-  if (Notification.permission === "granted") return el("span", { class: "muted small", text: "Browser notifications are on while Spirited Workspace is open." });
+  if (Notification.permission === "granted") return el("span", { class: "muted small", text: "Browser notifications are on while Doom Space is open." });
   if (Notification.permission === "denied") return el("span", { class: "muted small", text: "Browser notifications are blocked in this browser's settings." });
   return el("button", { class: "btn small", type: "button", onclick: async (event) => {
     const permission = await Notification.requestPermission();
-    event.target.replaceWith(el("span", { class: "muted small", text: permission === "granted" ? "Browser notifications are on while Spirited Workspace is open." : "Browser notifications stay off." }));
+    event.target.replaceWith(el("span", { class: "muted small", text: permission === "granted" ? "Browser notifications are on while Doom Space is open." : "Browser notifications stay off." }));
   } }, "Turn on browser notifications");
 }
 
@@ -2693,7 +2693,7 @@ async function openNotifications() {
   await ask({ title: "Notifications", body, okLabel: "Close", cancelLabel: null });
 }
 
-// Like the original app: when you open Spirited Workspace on a classmate's birthday, you get a reminder for each shared workspace.
+// Like the original app: when you open Doom Space on a classmate's birthday, you get a reminder for each shared workspace.
 async function checkBirthdays() {
   const ids = state.workspaces.map((workspace) => workspace.id);
   if (!ids.length) return;
@@ -2717,7 +2717,7 @@ async function checkBirthdays() {
 
 /* ---------- Ask AI: chat with the model on your laptop about a channel's files ---------- */
 
-const ASK_SYSTEM = "You are Spirited Workspace's study assistant for Kalvium students, running on the student's own laptop. Answer directly and concisely in Markdown, with no title or preamble. Use the channel's files when they are relevant. You also help with coding: explain code, find bugs, and give small, correct fixes.";
+const ASK_SYSTEM = "You are Doom Space's study assistant for Kalvium students, running on the student's own laptop. Answer directly and concisely in Markdown, with no title or preamble. Use the channel's files when they are relevant. You also help with coding: explain code, find bugs, and give small, correct fixes.";
 const MAX_PICKED = 2; // a small model can only read so much at once
 const aiKey = (channelId) => `spirithub-hub:ai-chat:${state.user.id}:${channelId}`;
 let aiPet = null; // the Menagerie animal on the Ask AI stage (pet.js), made once and kept across renders
@@ -3020,14 +3020,14 @@ function freeUpSection(live) {
     const files = picked();
     go.disabled = !files.length;
     go.textContent = files.length ? `Free up ${formatSize(sizeOf(files))}` : "Free up space";
-    summary.textContent = files.length ? `${countOf(files.length, "file")} will move off Spirited Workspace's online storage.` : "No files that old.";
+    summary.textContent = files.length ? `${countOf(files.length, "file")} will move off Doom Space's online storage.` : "No files that old.";
   };
   age.addEventListener("change", update);
   go.addEventListener("click", () => freeUpSpace(picked()));
   update();
   return el("section", { id: "free-up" },
     el("h4", { text: "Free up space" }),
-    el("p", { class: "muted small", text: "Moves files off Spirited Workspace's online storage. They're saved on this device first, they stay on classmates' devices that backed them up, and their names and AI summaries stay in the chat." }),
+    el("p", { class: "muted small", text: "Moves files off Doom Space's online storage. They're saved on this device first, they stay on classmates' devices that backed them up, and their names and AI summaries stay in the chat." }),
     el("div", { class: "free-controls" }, age, go),
     summary);
 }
@@ -3037,7 +3037,7 @@ async function freeUpSpace(files) {
   if (!(await hasArchiveColumn())) return toast("Ask the Supabase project owner to run update 004 (supabase/updates/004-free-up-space-and-mentions.sql) first.");
   const total = formatSize(sizeOf(files));
   const one = files.length === 1;
-  const body = `${countOf(files.length, "file")} will be saved on this device, then removed from Spirited Workspace's online storage. ${one
+  const body = `${countOf(files.length, "file")} will be saved on this device, then removed from Doom Space's online storage. ${one
     ? "It stays in the chat as an archived file, with its AI summary, and opens on devices that backed it up."
     : "They stay in the chat as archived files, with their AI summaries, and open on devices that backed them up."}`;
   if (!(await ask({ title: `Free up ${total}?`, body, okLabel: `Free up ${total}`, danger: true }))) return;
