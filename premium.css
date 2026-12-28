@@ -1472,3 +1472,23 @@ body{width:100%;min-width:320px;height:100%;min-height:0;margin:0;overflow:hidde
 @keyframes doomOriginalReveal{from{opacity:0;transform:translateY(10px) scale(.99)}to{opacity:1;transform:translateY(0) scale(1)}}
 @media(max-width:700px){.spirit-boot{padding:14px!important}.doom-boot-logo{width:min(94vw,760px)!important;max-height:74dvh!important}}
 @media(prefers-reduced-motion:reduce){.spirit-boot::before,.doom-boot-logo{animation:none!important}}
+
+
+/* Doom emblem: full central Doom portrait presented as a clean circular mark. */
+.doom-boot-logo{
+ width:min(62vw,520px)!important;
+ height:auto!important;
+ aspect-ratio:1/1!important;
+ max-width:78vw!important;
+ max-height:72dvh!important;
+ object-fit:cover!important;
+ object-position:center 42%!important;
+ border-radius:50%!important;
+ overflow:hidden!important;
+ border:2px solid rgba(143,255,192,.72)!important;
+ box-shadow:0 0 0 8px rgba(143,255,192,.07),0 24px 80px rgba(0,0,0,.58),0 0 58px rgba(54,220,129,.2)!important;
+ filter:none!important;
+}
+@media(max-width:700px){
+ .doom-boot-logo{width:min(72vw,360px)!important;max-height:60dvh!important;border-radius:50%!important}
+}
