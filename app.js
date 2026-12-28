@@ -3,7 +3,7 @@
 // leave the entire app waiting forever when a CDN is blocked or slow.
 const createClient = window.supabase?.createClient || null;
 import { SUPABASE_URL, SUPABASE_ANON_KEY } from "./config.js?v=20261102-startup-repair";
-import { AI_DEFAULTS, aiSettings, askLocalAi, checkAi, markdown, readForAi, summarizeFile, textBudget } from "./ai.js?v=20261102-startup-repair";
+import { AI_DEFAULTS, aiSettings, askLocalAi, checkAi, markdown, readForAi, summarizeFile, textBudget } from "./ai.js?v=20261229-local-ai-diagnostics";
 import * as backup from "./backup.js?v=20261102-startup-repair";
 import { createPet } from "./pet.js?v=20261103-ask-ai-pets-1";
 import { SPIRIT_AI_MAX_FILE_BYTES, spiritAiMimeType, askSpiritAi as requestSpiritAi, getSpiritAiSettings, saveSpiritAiSettings, removeSpiritAiKey } from "./spirit-ai.js?v=20261226-spirit-ai-settings";
