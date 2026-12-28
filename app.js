@@ -935,6 +935,23 @@ function renderHeader() {
     }, el("span", { class: "subject-action-icon", "aria-hidden": "true", text: String(number).padStart(2, "0") }),
     el("span", { class: "subject-action-copy" }, el("strong", { text: channelDisplayName(subject.name) }), el("small", { text: semester })))));
   }
+  const channelTitle = document.querySelector(".channel-title");
+  let spiritSettingsButton = $("spirit-ai-header-settings");
+  if (state.view === "spirit-ai") {
+    if (!spiritSettingsButton) {
+      spiritSettingsButton = el("button", {
+        id: "spirit-ai-header-settings",
+        class: "icon-btn spirit-ai-header-settings",
+        type: "button",
+        title: "Spirit AI settings",
+        "aria-label": "Spirit AI settings",
+        onclick: openSpiritAiSettings,
+      }, "⚙");
+    }
+    channelTitle.prepend(spiritSettingsButton);
+  } else {
+    spiritSettingsButton?.remove();
+  }
   const channelMark = $("channel-hash");
   const isUnsemesteredChitChat = Boolean(channel && !channel.semester_id && String(channel.name || "").trim().toLocaleLowerCase() === "chit chat");
   const channelNumber = channel
@@ -942,7 +959,7 @@ function renderHeader() {
     : 0;
   channelMark.classList.toggle("team-logo", isUnsemesteredChitChat);
   if (special?.[0] === "camera") channelMark.replaceChildren(memoriesIcon());
-  else if (special?.[0] === "doom") channelMark.replaceChildren(el("img", { class: "doom-channel-logo", src: "assets/doom-space-logo.webp", alt: "" }));
+  else if (special?.[0] === "doom") channelMark.replaceChildren(el("img", { class: "doom-channel-logo", src: new URL("./assets/doom-space-logo.webp", import.meta.url).href, alt: "Spirit AI", onerror: (event) => { event.currentTarget.replaceWith(el("span", { class: "doom-logo-fallback", text: "✦", "aria-hidden": "true" })); } }));
   else if (special) channelMark.textContent = special[0];
   else if (isUnsemesteredChitChat) channelMark.replaceChildren(workspaceIcon(state.workspace));
   else if (channel) channelMark.textContent = String(channelNumber).padStart(2, "0");
@@ -3271,6 +3288,15 @@ async function openSpiritAiSettings() {
     },
   }, "Remove saved key");
   body.append(remove);
+  const clearChat = el("button", {
+    class: "btn small ghost danger-text",
+    type: "button",
+    onclick: () => {
+      clearSpiritAiThread(state.workspace.id);
+      toast("Spirit AI chat cleared");
+    },
+  }, "Clear chat");
+  body.append(el("div", { class: "spirit-ai-settings-actions" }, clearChat));
   const accepted = await ask({ title: "Spirit AI settings", body, okLabel: "Save key" });
   if (!accepted) return;
   const apiKey = keyInput.value.trim();
@@ -3377,13 +3403,6 @@ function renderSpiritAiView() {
     "aria-label": "Ask Spirit AI",
   }, "↗"));
   $("spirit-ai-view").replaceChildren(
-    el("div", { class: "ai-top spirit-ai-top" },
-      el("div", {},
-        el("h3", { text: "Spirit AI" }),
-      ),
-      el("div", { class: "ai-top-actions" },
-        el("button", { class: "btn small ghost", type: "button", onclick: openSpiritAiSettings }, "⚙ Settings"),
-        el("button", { class: "btn small ghost", type: "button", onclick: () => clearSpiritAiThread(workspace.id) }, "Clear chat"))),
     el("p", { class: "spirit-ai-disclosure", text: "Prompts and attachments are sent to Google Gemini. Avoid sharing sensitive information." }),
     el("div", { class: "ai-thread spirit-ai-thread", id: "spirit-ai-thread" }),
     el("div", { class: "spirit-ai-composer-wrap" }, fileRow, form));
