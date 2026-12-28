@@ -845,13 +845,19 @@ function upsertFile(row) {
 /* ---------- Rendering ---------- */
 
 function renderRail() {
-  $("rail-list").replaceChildren(...state.workspaces.map((workspace) => el("button", {
-    class: `rail-btn${workspace.id === state.workspace?.id ? " is-active" : ""}${workspace.icon_path ? " has-photo" : ""}`,
-    type: "button",
-    title: workspace.name,
-    "aria-label": workspace.name,
-    onclick: () => openWorkspace(workspace.id),
-  }, workspaceIcon(workspace))));
+  $("rail-list").replaceChildren(...state.workspaces.map((workspace) => {
+    const active = workspace.id === state.workspace?.id;
+    return el("button", {
+      id: active ? "ws-menu-btn" : undefined,
+      class: `rail-btn${active ? " is-active" : ""}${workspace.icon_path ? " has-photo" : ""}`,
+      type: "button",
+      title: active ? `${workspace.name} · Workspace options` : workspace.name,
+      "aria-label": active ? `${workspace.name} workspace options` : workspace.name,
+      "aria-haspopup": active ? "menu" : undefined,
+      "aria-expanded": active ? String(!$("ws-menu").hidden) : undefined,
+      onclick: () => active ? toggleMenu() : openWorkspace(workspace.id),
+    }, workspaceIcon(workspace));
+  }));
 }
 
 function rowActions(actions) {
@@ -875,8 +881,6 @@ function renderSidebar() {
   const count = state.members.size;
   $("ws-name").textContent = workspace?.name || "Doom Space";
   $("ws-sub").textContent = workspace ? `${count} member${count === 1 ? "" : "s"}` : "";
-  const headerLogo = $("ws-header-logo");
-  if (headerLogo) headerLogo.replaceChildren(workspaceIcon(workspace));
   const channelRow = (channel, subjectNumber) => {
     const isUnsemesteredChitChat = !channel.semester_id && String(channel.name || "").trim().toLocaleLowerCase() === "chit chat";
     const unread = state.channelUnread.get(channel.id)?.count || 0;
@@ -3690,7 +3694,8 @@ function closePanels() {
 function toggleMenu(open = $("ws-menu").hidden) {
   if (open && !state.workspace) return;
   $("ws-menu").hidden = !open;
-  $("ws-menu-btn").setAttribute("aria-expanded", String(open));
+  const menuButton = $("ws-menu-btn");
+  if (menuButton) menuButton.setAttribute("aria-expanded", String(open));
   if (!open) return;
   const admin = state.role === "admin";
   const owner = state.workspace.created_by === state.user.id;
@@ -3698,10 +3703,6 @@ function toggleMenu(open = $("ws-menu").hidden) {
   $("ws-menu").querySelectorAll("button").forEach((button) => { button.hidden = hiddenFor[button.dataset.ws]; });
 }
 
-$("ws-menu-btn").addEventListener("click", (event) => {
-  event.stopPropagation();
-  toggleMenu();
-});
 $("ws-menu").addEventListener("click", (event) => {
   const action = event.target.closest("button")?.dataset.ws;
   if (!action) return;
