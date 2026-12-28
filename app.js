@@ -3419,12 +3419,16 @@ async function sendSpiritAi(prompt, file) {
     answer.pending = false;
     state.spiritAiBusy = false;
     local.set(spiritAiKey(workspace.id), thread.slice(-40));
-    const saved = await supabase.from("spirit_ai_messages").insert([
+
+    // Never make the visible answer wait for the optional cloud-history write.
+    if (state.workspace?.id === workspace.id && state.view === "spirit-ai") renderSpiritAiThread();
+
+    void supabase.from("spirit_ai_messages").insert([
       { user_id: state.user.id, workspace_id: workspace.id, role: "user", content: prompt, attachment_name: file?.name || null },
       { user_id: state.user.id, workspace_id: workspace.id, role: "model", content: answer.text.slice(0, 30000) },
-    ]);
-    if (saved.error) console.warn("Spirit AI history could not be synced:", saved.error.message);
-    if (state.workspace?.id === workspace.id && state.view === "spirit-ai") renderSpiritAiThread();
+    ]).then(({ error }) => {
+      if (error) console.warn("Spirit AI history could not be synced:", error.message);
+    });
   }
 }
 
