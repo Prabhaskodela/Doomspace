@@ -2967,7 +2967,7 @@ function relevantAiHistory(thread, prompt, limit) {
   const clean = thread.filter((message) => !message.pending && !message.failed);
   const lastUser = [...clean].reverse().find((message) => message.role === "user");
   if (!lastUser) return [];
-  const followUp = /^(why|how|what about|and|also|then|continue|explain that|show me|give me an example|make it|do that)\\b/i.test(prompt.trim())
+  const followUp = /^(why|how|what about|and|also|then|continue|explain that|show me|give me an example|make it|do that)\b/i.test(prompt.trim())
     || aiTopicTokens(prompt).size <= 3;
   const current = aiTopicTokens(prompt);
   const previous = aiTopicTokens(lastUser.text);
@@ -2980,7 +2980,7 @@ function relevantApprovedMemories(memories, prompt) {
   const current = aiTopicTokens(prompt);
   return memories.filter((memory) => {
     const value = String(memory || "");
-    if (/\\b(prefer|preference|like|want|beginner|simple|concise|detailed|tone|language|explain)\\b/i.test(value)) return true;
+    if (/\b(prefer|preference|beginner|simple|concise|detailed|tone|language|explain|answer|response)\b/i.test(value)) return true;
     const tokens = aiTopicTokens(value);
     return [...tokens].some((token) => current.has(token));
   }).slice(0, 8);
