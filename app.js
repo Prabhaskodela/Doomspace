@@ -221,6 +221,7 @@ $("dialog-cancel").addEventListener("click", () => $("dialog").close("cancel"));
 
 let recoveryStage = "email";
 let recoveryEmail = "";
+let passwordRecoveryInProgress = false;
 
 function showRecoveryError(message, ok = false) {
   const node = $("recovery-error");
@@ -295,8 +296,9 @@ $("recovery-action").addEventListener("click", async () => {
     } else if (recoveryStage === "otp") {
       const token = $("recovery-otp").value.trim();
       if (!/^\d{6}$/.test(token)) throw new Error("Enter the 6-digit code from your email.");
+      passwordRecoveryInProgress = true;
       const { error } = await supabase.auth.verifyOtp({ email: recoveryEmail, token, type: "recovery" });
-      if (error) throw error;
+      if (error) { passwordRecoveryInProgress = false; throw error; }
       setRecoveryStage("password");
     } else {
       const password = $("recovery-password").value;
@@ -305,9 +307,12 @@ $("recovery-action").addEventListener("click", async () => {
       if (password !== confirmation) throw new Error("The passwords don't match.");
       const { error } = await supabase.auth.updateUser({ password });
       if (error) throw error;
+      passwordRecoveryInProgress = false;
+      await supabase.auth.signOut();
       closeRecovery();
+      showAuth();
       $("auth-password").value = "";
-      authMessage("Password updated. Sign in with your new password.", true);
+      authMessage("Password updated successfully. Sign in with your new password.", true);
     }
   } catch (error) {
     showRecoveryError(friendlyAuthError(error));
@@ -3938,6 +3943,7 @@ if (!configured) {
   let sessionQueue = Promise.resolve();
   let queuedSessionId;
   const queueSession = (current) => {
+    if (passwordRecoveryInProgress) return;
     const user = current?.user || null;
     const userId = user?.id || null;
     if (userId === queuedSessionId) return;
@@ -3947,7 +3953,13 @@ if (!configured) {
       sessionQueue = sessionQueue.then(() => handleSession(user));
     }, 0);
   };
-  supabase.auth.onAuthStateChange((_event, current) => queueSession(current));
+  supabase.auth.onAuthStateChange((event, current) => {
+    if (event === "PASSWORD_RECOVERY") {
+      passwordRecoveryInProgress = true;
+      return;
+    }
+    queueSession(current);
+  });
   // Explicitly read the saved session as a fallback in case INITIAL_SESSION is delayed or missed.
   void supabase.auth.getSession().then(({ data, error }) => {
     if (error) throw error;
