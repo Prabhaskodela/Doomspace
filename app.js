@@ -2502,9 +2502,14 @@ async function toggleReaction(message, emoji) {
 
 function togglePicker(which) {
   for (const name of ["emoji", "sticker"]) {
-    const open = name === which && $(`${name}-picker`).hidden;
-    $(`${name}-picker`).hidden = !open;
-    $(`${name}-button`).setAttribute("aria-expanded", String(open));
+    const picker = $(`${name}-picker`);
+    const button = $(`${name}-button`);
+    // Optional composer tools may be removed from the UI; never let a missing
+    // picker or trigger prevent the workspace from starting.
+    if (!picker || !button) continue;
+    const open = name === which && picker.hidden;
+    picker.hidden = !open;
+    button.setAttribute("aria-expanded", String(open));
   }
 }
 
