@@ -2806,7 +2806,7 @@ function renderAiView() {
     el("div", { class: "ai-top" },
       el("div", {},
         el("h3", { text: `Ask about ${channelDisplayName(channel.name)}` }),
-        el("p", { class: "muted small", text: `Answers are powered by ${state.ai.provider === "groq" ? "Groq" : "Google Gemini"}${configured ? " and ready to use" : " · connect your provider key in Spirit AI settings"}. Your workspace chat stays private to you.` })),
+        el("p", { class: "muted small", text: `Answers use ${state.ai.provider === "auto" ? "Smart Auto (Groq first, Gemini fallback)" : state.ai.provider === "groq" ? "Groq" : "Google Gemini"}${configured ? " and are ready" : " · connect a provider key in Spirit AI settings"}. Your workspace chat stays private to you.` })),
       el("div", { class: "ai-top-actions" },
         configured ? null : el("button", { class: "btn small primary", type: "button", onclick: openSpiritAiSettings }, "Connect AI provider"),
         el("button", { class: "btn small ghost", type: "button", onclick: clearAiThread }, "Clear chat"))),
@@ -3332,7 +3332,7 @@ async function openSpiritAiSettings() {
     state.ai.provider = result.provider || selectedProvider;
     state.ai.geminiConfigured = Boolean(result.geminiConfigured ?? state.ai.geminiConfigured);
     state.ai.groqConfigured = Boolean(result.groqConfigured ?? state.ai.groqConfigured);
-    configured = state.ai.provider === "groq" ? state.ai.groqConfigured : state.ai.geminiConfigured;
+    configured = state.ai.groqConfigured || state.ai.geminiConfigured;
     state.spiritAiConfigured = configured;
     state.ai.configured = configured;
     if (state.tab === "ai" && state.channel) renderAiView();
