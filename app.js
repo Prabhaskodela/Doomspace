@@ -2806,9 +2806,9 @@ function renderAiView() {
     el("div", { class: "ai-top" },
       el("div", {},
         el("h3", { text: `Ask about ${channelDisplayName(channel.name)}` }),
-        el("p", { class: "muted small", text: `Answers are powered by Google Gemini${configured ? " and ready to use" : " · connect your Gemini key in Spirit AI settings"}. Your workspace chat stays private to you.` })),
+        el("p", { class: "muted small", text: `Answers are powered by ${state.ai.provider === "groq" ? "Groq" : "Google Gemini"}${configured ? " and ready to use" : " · connect your provider key in Spirit AI settings"}. Your workspace chat stays private to you.` })),
       el("div", { class: "ai-top-actions" },
-        configured ? null : el("button", { class: "btn small primary", type: "button", onclick: openSpiritAiSettings }, "Connect Gemini"),
+        configured ? null : el("button", { class: "btn small primary", type: "button", onclick: openSpiritAiSettings }, "Connect AI provider"),
         el("button", { class: "btn small ghost", type: "button", onclick: clearAiThread }, "Clear chat"))),
     readable.length
       ? el("div", { class: "file-chips" }, el("span", { class: "muted small", text: "Read in full:" }), ...readable.map(fileChip))
@@ -3224,7 +3224,7 @@ async function openSpiritAiSettings() {
       el("p", { class: "muted small", text: "Gemini supports text, images and scanned PDFs. Groq supports fast text chat and text-based PDF summaries." })),
     el("div", { class: "spirit-ai-setting-card" },
       el("strong", { text: "Privacy" }),
-      el("p", { class: "muted small", text: "Your prompts and attached files are sent to Google Gemini to generate answers. Do not submit confidential material unless you are comfortable sharing it with Google." })),
+      el("p", { class: "muted small", text: "Your prompts and supported attachments are sent to the provider you select (Google Gemini or Groq). Avoid sharing confidential material unless you are comfortable sharing it with that provider." })),
     status);
   let configured = false;
   try {
@@ -3506,7 +3506,7 @@ async function refreshAi() {
 
 async function summarize(file) {
   if (state.ai.configured === null) await refreshAi();
-  if (!state.ai.configured) { toast("Connect your Gemini API key in Spirit AI settings first."); return openSpiritAiSettings(); }
+  if (!state.ai.configured) { toast("Connect an AI provider in Spirit AI settings first."); return openSpiritAiSettings(); }
   const channel = state.channel; if (!channel || !state.workspace) return;
   const status = el("p", { class: "muted small", text: "Preparing your study material…" });
   const output = el("div", { class: "md summary-output" });
@@ -3523,7 +3523,7 @@ async function summarize(file) {
   if (!(await closed) || !text) return;
   const result = await supabase.from("hub_files").update({ summary: text }).eq("id", file.id).select().single();
   if (result.error) return toast(result.error.message);
-  state.openSummaries.add(file.id); upsertFile(result.data); toast("Gemini summary saved for everyone in the channel");
+  state.openSummaries.add(file.id); upsertFile(result.data); toast("AI summary saved for everyone in the channel");
 }
 /* ---------- Wiring ---------- */
 
