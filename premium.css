@@ -3047,3 +3047,42 @@ html,body,.app{background:#101113!important;color:#f4f4f5!important}
   stroke:none!important;
   filter:none!important;
 }
+
+
+/* Center the Google sign-in button in its own full-width row. */
+.auth-card .google-auth-wrap{
+  display:flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  width:100%!important;
+  min-width:0!important;
+  margin:0 auto!important;
+  padding:0!important;
+  text-align:center!important;
+}
+.auth-card .google-auth-wrap > #google-sign-in{
+  display:grid!important;
+  place-items:center!important;
+  flex:0 0 46px!important;
+  width:46px!important;
+  min-width:46px!important;
+  max-width:46px!important;
+  height:46px!important;
+  min-height:46px!important;
+  max-height:46px!important;
+  margin:0!important;
+  padding:0!important;
+  border-radius:50%!important;
+  aspect-ratio:1/1!important;
+  line-height:0!important;
+}
+.auth-card .google-auth-wrap > #google-sign-in > .google-mark{
+  display:block!important;
+  width:20px!important;
+  height:20px!important;
+  margin:0!important;
+  padding:0!important;
+  background:transparent!important;
+  border:0!important;
+  box-shadow:none!important;
+}
