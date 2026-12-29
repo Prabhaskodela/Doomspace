@@ -2488,3 +2488,88 @@ html,body,.app{background:#101113!important;color:#f4f4f5!important}
 .auth-card .auth-recovery-back{display:block;margin:12px auto 0}
 .auth-card .auth-recovery [hidden],.auth-card [hidden]{display:none!important}
 .auth-card .auth-recovery .form-error.ok{border-color:#b9d28b40;background:#b9d28b0d;color:#d7e8bb}
+
+
+/* Doom Space — distinctive auth panel finish (keeps the existing hero/layout intact). */
+.auth-card{
+  position:relative;
+  isolation:isolate;
+  overflow:hidden;
+  width:100%;
+  max-width:474px;
+  padding:clamp(30px,3.8vw,46px);
+  border:1px solid #c8dba13b;
+  border-radius:30px;
+  background:
+    radial-gradient(ellipse at 92% 0%,#c8dba11c,transparent 42%),
+    radial-gradient(ellipse at 0% 100%,#c0782812,transparent 38%),
+    linear-gradient(150deg,#202c25 0%,#151e19 48%,#101713 100%);
+  box-shadow:0 36px 100px #0009,0 0 0 6px #c8dba108,inset 0 1px 0 #ffffff12;
+  backdrop-filter:blur(28px);
+}
+.auth-card::before{
+  content:"";
+  position:absolute;
+  z-index:-1;
+  top:0;left:11%;right:11%;height:1px;
+  background:linear-gradient(90deg,transparent,#d5e6aeaa,#d5e6ae22,transparent);
+}
+.auth-card::after{
+  content:"";
+  position:absolute;
+  z-index:-1;
+  width:190px;height:190px;right:-105px;top:105px;
+  border:1px solid #c8dba10c;border-radius:50%;
+  box-shadow:0 0 0 22px #c8dba106,0 0 0 45px #c8dba104;
+  pointer-events:none;
+}
+.auth-card .brand-wordmark{width:176px;max-width:62%;filter:drop-shadow(0 8px 24px #0008)}
+.auth-card h1{margin-top:30px;font-size:clamp(30px,3.1vw,36px);line-height:1.08;letter-spacing:-.055em}
+.auth-card>.muted{max-width:320px;margin-top:9px;color:#aebdb0;font-size:13px;line-height:1.7}
+.auth-card .field{position:relative;z-index:1;margin-top:21px;gap:9px}
+.auth-card .field>span{color:#dce7dc;font-size:11px;font-weight:750;letter-spacing:.075em;text-transform:uppercase}
+.auth-card .input{
+  height:54px;padding:0 16px;
+  border:1px solid #dce8dc24;border-radius:15px;
+  background:linear-gradient(110deg,#0c1410eF,#121c16eF);
+  color:#f5f8f1;font-size:14px;
+  box-shadow:inset 0 1px 0 #ffffff06,0 7px 18px #0002;
+  transition:border-color .2s,background .2s,box-shadow .2s,transform .2s;
+}
+.auth-card .input:hover{border-color:#c8dba148;background:#111c15}
+.auth-card .input:focus{border-color:#c8dba1c9;background:#142018;box-shadow:0 0 0 4px #c8dba11b,0 10px 24px #0003;outline:0}
+.auth-card .input::placeholder{color:#718174}
+.auth-card .auth-forgot-row{position:relative;z-index:1;margin:10px 1px 0}
+.auth-card .auth-forgot-row .link,.auth-card .auth-recovery-back{color:#d0e2a4;font-size:12px;font-weight:750}
+.auth-card .btn.primary.wide{
+  position:relative;z-index:1;display:flex;align-items:center;justify-content:center;
+  height:55px;margin-top:25px;border:1px solid #e1edbb66;border-radius:15px;
+  background:linear-gradient(115deg,#d6e8ae 0%,#b9d28b 48%,#a7c77a 100%);
+  color:#172116;font-size:14px;font-weight:850;letter-spacing:.005em;
+  box-shadow:0 13px 30px #a8c77a26,inset 0 1px 0 #ffffff85;
+  transition:transform .2s,filter .2s,box-shadow .2s;
+}
+.auth-card .btn.primary.wide:hover{transform:translateY(-2px);filter:brightness(1.06);box-shadow:0 17px 36px #a8c77a35,inset 0 1px 0 #ffffff90}
+.auth-card .btn.primary.wide:active{transform:translateY(0)}
+.auth-card .google-auth{
+  position:relative;z-index:1;height:53px;margin-top:13px;
+  border:1px solid #dce8dc2b;border-radius:15px;
+  background:linear-gradient(120deg,#ffffff0b,#ffffff04);
+  color:#edf4e9;font-size:13px;font-weight:700;
+  transition:background .2s,border-color .2s,transform .2s;
+}
+.auth-card .google-auth:hover{transform:translateY(-1px);border-color:#c8dba16b;background:#c8dba110}
+.auth-card .auth-divider{color:#809083}
+.auth-card .auth-switch{position:relative;z-index:1;margin-top:23px;color:#9eafa1;font-size:12px}
+.auth-card .auth-switch .link,.auth-card #auth-switch{color:#d2e6a6;font-weight:800}
+.auth-card .auth-secure-note{position:relative;z-index:1;margin-top:25px;padding-top:17px;border-top:1px solid #dce8dc18;color:#819083;font-size:10px;letter-spacing:.025em}
+.auth-card .auth-secure-note span{color:#c8dba1}
+.auth-card .form-error:not([hidden]){position:relative;z-index:1;border-radius:13px}
+.auth-card .invite-note{position:relative;z-index:1;border-radius:13px}
+.auth-card .auth-recovery{position:relative;z-index:1;border-radius:18px;background:linear-gradient(145deg,#c8dba112,#ffffff04);border-color:#c8dba13d}
+@media(max-width:700px){
+  .auth-card{max-width:none;padding:29px 23px;border-radius:25px}
+  .auth-card h1{margin-top:24px;font-size:30px}
+  .auth-card .field{margin-top:18px}
+}
+@media(max-width:390px){.auth-card{padding:25px 19px}}
