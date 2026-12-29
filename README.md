@@ -18,15 +18,14 @@ A shared digital workspace for class communities to chat, organize subjects, sha
 - **Channels:** Organize conversations by semester and subject, with general chat.
 - **Real-time chat:** Messages, replies, reactions, GIFs, typing indicators, and presence.
 - **Files and Memories:** Share PDFs and images, and keep a shared photo gallery.
-- **Ask AI:** Optional local study assistant powered by Ollama.
-- **Spirit AI:** Optional Gemini assistant for study, coding, and writing, integrated into the workspace.
+- **Ask AI and Spirit AI:** One shared Gemini engine for study help, coding, conversation, and file summaries.
 - **PWA and Android:** Installable web app and a Capacitor-based Android app.
 
 ## Technology
 
 - HTML, CSS, and JavaScript (ES modules)
 - Supabase Auth, PostgreSQL, Storage, Realtime, and Row Level Security
-- Ollama for local AI; Gemini through a Supabase Edge Function for Spirit AI
+- Gemini API through a secure Supabase Edge Function for every AI feature
 - Capacitor 8 for Android
 
 ## Run locally
@@ -48,29 +47,19 @@ python -m http.server 8790
 
 Open http://localhost:8790.
 
-## Optional AI setup
+## Gemini AI setup
 
-### Ask AI (Ollama)
+Ask AI, Spirit AI, and file summarisation all use the same Gemini connection.
 
-Install Ollama, then pull the default model:
+1. Open **Doom Space → Spirit AI → Settings**.
+2. Create a Gemini API key in [Google AI Studio](https://aistudio.google.com/app/apikey) and paste it into the settings.
+3. Save the key. It is encrypted server-side and reused by all AI features.
 
-```bash
-ollama pull qwen3.5:4b
-```
+The Supabase `spirit-ai` Edge Function requires `SUPABASE_URL`, `SUPABASE_ANON_KEY` (or `SUPABASE_PUBLISHABLE_KEY`), `SUPABASE_SERVICE_ROLE_KEY`, and `SPIRIT_AI_ENCRYPTION_KEY` secrets. The existing `spirit_ai_settings` table stores each user's encrypted key; no new database migration is needed.
 
-Keep Ollama running locally and configure its URL and model in the app's AI settings.
+Gemini usage follows the quota and billing terms of the Google account that owns the API key. File attachments sent directly to Gemini are limited to 4 MB; text-based PDFs are extracted in the browser and summarised in sections.
 
-### Spirit AI (Gemini)
-
-Spirit AI needs the `supabase/functions/spirit-ai/` Edge Function and the database update `supabase/updates/006-spirit-ai-settings.sql`. Configure the function secrets:
-
-- `SUPABASE_URL`
-- `SUPABASE_ANON_KEY` (or `SUPABASE_PUBLISHABLE_KEY`)
-- `SUPABASE_SERVICE_ROLE_KEY` (server-side only)
-- `SPIRIT_AI_ENCRYPTION_KEY` (base64-encoded random 32-byte key)
-
-Each user adds their own Gemini API key in **Spirit AI → Settings**. Never commit API keys or server secrets. See the development guide for deployment details.
-
+Never commit API keys or server secrets. See the development guide for deployment details.
 ## Android
 
 The Capacitor Android project is in `mobile/`. For requirements and setup, see [mobile/README.md](mobile/README.md).
