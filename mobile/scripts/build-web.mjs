@@ -38,8 +38,8 @@ for (const density of ["drawable", "drawable-land-hdpi", "drawable-land-mdpi", "
 
 const htmlPath = resolve(webDir, "index.html");
 let html = await readFile(htmlPath, "utf8");
-if (!html.includes("<title>Spirited Workspace</title>") || !html.includes('src="app.js?')) {
-  throw new Error("The Android package must be built from Spirited Workspace at the repository root.");
+if (!html.includes("<title>Doom Space</title>") || !html.includes('src="app.js?')) {
+  throw new Error("The Android package must be built from Doom Space at the repository root.");
 }
 html = html
   .replace('<link rel="manifest" href="./manifest.json">', "")
@@ -70,4 +70,4 @@ for (const name of ["app.js", "gemini.js", "backup.js", "spirit-ai.js", "pet.js"
 }
 if (missing.size) throw new Error("The Android package is missing files the app loads: " + [...missing].join(", "));
 
-console.log("Prepared Spirited Workspace at the repository root for Android.");
+console.log("Prepared Doom Space at the repository root for Android.");
