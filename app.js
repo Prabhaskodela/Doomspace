@@ -948,7 +948,7 @@ function renderHeader() {
         onclick: openSpiritAiSettings,
       }, "⚙");
     }
-    channelTitle.append(spiritSettingsButton);
+    channelTitle.insertBefore(spiritSettingsButton, channelTitle.firstChild);
   } else {
     spiritSettingsButton?.remove();
   }
