@@ -1922,3 +1922,39 @@ html,body,.app{background:#101113!important;color:#f4f4f5!important}
   .nav-brand{gap:9px!important;padding:9px 10px!important}
   .workspace-channel-settings{max-width:145px;min-height:32px;padding:0 7px;font-size:9px;gap:5px}
 }
+
+
+/* Compact masthead settings icon and refined Doom Space wordmark. */
+.nav-brand-copy strong{
+  font-family:"DM Sans",sans-serif!important;
+  font-size:18px!important;font-weight:750!important;line-height:1!important;
+  letter-spacing:.012em!important;white-space:nowrap!important;
+  color:#f4f5f3!important;
+}
+.workspace-channel-settings{
+  flex:0 0 38px!important;width:38px!important;height:38px!important;
+  min-height:38px!important;max-width:38px!important;padding:0!important;
+  border-radius:12px!important;margin-left:auto!important;
+  background:linear-gradient(145deg,#303a31,#242a26)!important;
+}
+.workspace-channel-settings svg{
+  width:19px!important;height:19px!important;display:block!important;
+  fill:none!important;stroke:currentColor!important;stroke-width:1.65!important;
+  stroke-linecap:round!important;stroke-linejoin:round!important;
+}
+.workspace-channel-settings:hover{
+  background:linear-gradient(145deg,#3b493c,#2d382f)!important;
+}
+#members-toggle,.members-toggle{
+  width:40px!important;min-width:40px!important;height:40px!important;
+  min-height:40px!important;padding:0!important;border-radius:12px!important;
+}
+#members-toggle>span,.members-toggle>span{display:none!important}
+#members-toggle .header-icon,.members-toggle .header-icon{
+  width:20px!important;height:20px!important;fill:none!important;
+  stroke:currentColor!important;stroke-width:1.7!important;
+  stroke-linecap:round!important;stroke-linejoin:round!important;
+}
+@media(max-width:760px){
+  .workspace-channel-settings{flex-basis:36px!important;width:36px!important;height:36px!important;min-height:36px!important}
+}
