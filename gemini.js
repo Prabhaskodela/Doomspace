@@ -168,7 +168,7 @@ export async function summarizeFile(file, options) {
     if (!result.text?.trim()) throw new Error("Gemini returned an empty summary. Try again."); return result.text.trim();
   }
   const parts = splitText(parsed.text);
-  if (parts.length === 1) return generate(client, workspaceId, "Summarise " + file.name + " using **In short:** (2–3 sentences), #### Key points (4–8 bullets), and #### Worth remembering (definitions, rules, commands or code patterns).\n\n" + parts[0], signal);
+  if (parts.length === 1) return generate(client, workspaceId, "Summarise " + file.name + " using **In short:** (2–3 sentences), #### Key points (4–8 bullets), and #### Worth remembering (definitions, rules, commands or code patterns).\n\n" + parts[0], signal, provider);
   const notes = [];
   for (let i = 0; i < Math.min(parts.length, 8); i += 1) {
     options.onStatus?.("Summarising section " + (i + 1) + " of " + parts.length + "…");
