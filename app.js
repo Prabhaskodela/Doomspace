@@ -2759,8 +2759,8 @@ async function checkBirthdays() {
 
 /* ---------- Ask AI: chat with the model on your laptop about a channel's files ---------- */
 
-const ASK_SYSTEM = "You are Doom Space's study assistant for Kalvium students, running on the student's own laptop. Answer directly and concisely in Markdown, with no title or preamble. Use the channel's files when they are relevant. You also help with coding: explain code, find bugs, and give small, correct fixes.";
-const MAX_PICKED = 2; // a small model can only read so much at once
+const ASK_SYSTEM = "You are Doom Space's study assistant for Kalvium students, powered by the shared Gemini service. Answer directly and concisely in Markdown, with no title or preamble. Use the channel's files when they are relevant. You also help with coding: explain code, find bugs, and give small, correct fixes.";
+const MAX_PICKED = 2; // keep selected file context focused and within request limits
 const aiKey = (channelId) => `spirithub-hub:ai-chat:${state.user.id}:${channelId}`;
 let aiPet = null; // the Menagerie animal on the Ask AI stage (pet.js), made once and kept across renders
 
