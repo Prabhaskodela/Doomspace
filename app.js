@@ -2797,10 +2797,6 @@ function renderAiView() {
     ? (bothKeys ? "Smart Auto · Groq + Gemini" : state.ai.groqConfigured ? "Smart Auto · Groq (add Gemini for fallback)" : state.ai.geminiConfigured ? "Smart Auto · Gemini" : "Set up AI")
     : state.ai.provider === "groq" ? "Groq · manual" : "Gemini · manual";
   const toolbar = el("div", { class: "ask-ai-toolbar" },
-    el("div", { class: "ask-ai-intro" },
-      el("span", { class: "ask-ai-eyebrow", text: "DOOM SPACE · AI" }),
-      el("h2", { text: "Ask AI" }),
-      el("p", { text: "A little help with lessons, coding, ideas or whatever you’re working on. Ask your first question below." })),
     el("button", { class: "btn small ghost ask-ai-provider", type: "button", onclick: openSpiritAiSettings, title: "Change AI provider" },
       el("span", { class: "ask-ai-provider-dot" }), providerLabel, " · Settings"));
   const form = el("form", { class: "composer", onsubmit: (event) => {
@@ -3170,7 +3166,7 @@ async function openSpiritAiSettings() {
     el("option", { value: "gemini" }, "Gemini API key"));
   const keyState = el("p", { class: "muted small", text: "" });
   const providerSelect = el("select", { class: "input", "aria-label": "Choose AI provider" },
-    el("option", { value: "auto" }, "Smart Auto · Groq first, Gemini fallback"), el("option", { value: "groq" }, "Groq · manual"), el("option", { value: "gemini" }, "Gemini · manual"));
+    el("option", { value: "auto" }, "Smart Auto · Groq primary, Gemini fallback"), el("option", { value: "groq" }, "Groq · manual"), el("option", { value: "gemini" }, "Gemini · manual"));
   const memoryStatus = el("p", { class: "muted small", text: "Loading approved memories…" });
   const memoryInput = el("textarea", {
     class: "input",
@@ -3233,22 +3229,26 @@ async function openSpiritAiSettings() {
     el("a", { href: "https://console.groq.com/keys", target: "_blank", rel: "noopener noreferrer" }, "Groq Console"),
     ". You can save both and switch anytime.");
   const body = el("div", { class: "ai-form spirit-ai-settings" },
-    el("div", { class: "spirit-ai-setting-card" },
-      el("strong", { text: "AI provider" }),
-      el("p", { class: "muted small", text: "Choose how answers are routed. In Smart Auto, Groq handles text first and Gemini takes over when Groq is unavailable. Both saved keys are needed for the full fallback setup." }),
+    el("section", { class: "spirit-ai-setting-card provider-card" },
+      el("div", { class: "spirit-ai-card-heading" },
+        el("div", {}, el("strong", { text: "Provider & routing" }), el("p", { class: "muted small", text: "Groq is the primary engine. Gemini is the backup in Smart Auto and handles image or scanned-PDF requests." })),
+        el("span", { class: "spirit-ai-primary-tag", text: "GROQ PRIMARY" })),
       el("label", { class: "field" }, el("span", { text: "Provider mode" }), providerSelect),
-      el("label", { class: "field" }, el("span", { text: "API key to add or replace" }), keyProviderSelect),
-      keyInput, keyState, help),
-    el("div", { class: "spirit-ai-setting-card" },
+      el("div", { class: "spirit-ai-routing-note", text: "Smart Auto · Groq first → Gemini fallback when available" })),
+    el("section", { class: "spirit-ai-setting-card keys-card" },
+      el("div", { class: "spirit-ai-card-heading" },
+        el("div", {}, el("strong", { text: "API keys" }), el("p", { class: "muted small", text: "Add or replace a provider key without changing your routing mode." }))),
+      el("label", { class: "field" }, el("span", { text: "Key to manage" }), keyProviderSelect),
+      keyInput,
+      el("div", { class: "spirit-ai-key-status" }, keyState, remove),
+      help),
+    el("section", { class: "spirit-ai-setting-card memory-card" },
       el("strong", { text: "Approved memories" }),
-      el("p", { class: "muted small", text: "Add only details you want Spirit AI to remember. Nothing is saved automatically." }),
+      el("p", { class: "muted small", text: "Only details you add here are included in Spirit AI chats. Nothing is saved automatically." }),
       memoryInput, addMemoryButton, memoryStatus, memoryList),
-    el("div", { class: "spirit-ai-setting-card" },
-      el("strong", { text: "Smart Auto" }),
-      el("p", { class: "muted small", text: "Gemini supports text, images and scanned PDFs. Groq supports fast text chat and text-based PDF summaries." })),
-    el("div", { class: "spirit-ai-setting-card" },
-      el("strong", { text: "Privacy" }),
-      el("p", { class: "muted small", text: "Your prompts and supported attachments are sent to the provider you select (Google Gemini or Groq). Avoid sharing confidential material unless you are comfortable sharing it with that provider." })),
+    el("section", { class: "spirit-ai-setting-card privacy-card" },
+      el("strong", { text: "Privacy & capabilities" }),
+      el("p", { class: "muted small", text: "Groq provides fast text chat. Gemini supports images and scanned PDFs. Your prompts and attachments are sent to the selected provider; avoid sharing confidential material." })),
     status);
   let configured = false;
   try {
@@ -3318,7 +3318,7 @@ async function openSpiritAiSettings() {
   providerSelect.addEventListener("change", () => {
     const selected = providerSelect.value;
     status.textContent = selected === "auto"
-      ? "Smart Auto: Groq first for text, Gemini fallback. Add both keys to enable the complete setup."
+      ? "Smart Auto: Groq is primary; Gemini is the fallback and handles images or scanned PDFs."
       : (selected === "groq" ? "Manual mode: always use Groq for supported text requests." : "Manual mode: always use Gemini.");
   });
   const accepted = await ask({ title: "Spirit AI settings", body, okLabel: "Save settings" });
