@@ -3183,3 +3183,56 @@ html,body,.app{background:#101113!important;color:#f4f4f5!important}
     radial-gradient(ellipse at 50% 0%,#34343b55 0,transparent 42%),
     linear-gradient(145deg,#090a0d 0%,#111216 55%,#090a0c 100%)!important}
 }
+
+
+/* Login visibility polish: restore the Doom mark and readable heading. */
+.auth-screen{
+  background:
+    radial-gradient(ellipse 58% 48% at 13% 14%,rgba(91,78,125,.30),transparent 72%),
+    radial-gradient(ellipse 48% 55% at 88% 78%,rgba(44,104,119,.23),transparent 72%),
+    radial-gradient(ellipse 35% 32% at 54% 48%,rgba(104,91,119,.12),transparent 75%),
+    linear-gradient(135deg,#08090d 0%,#11131a 48%,#090b10 100%)!important;
+}
+.auth-screen::before{
+  opacity:.42!important;
+  background:
+    radial-gradient(circle at 1px 1px,rgba(210,211,226,.12) 1px,transparent 1.4px)!important;
+  background-size:34px 34px!important;
+  mask-image:radial-gradient(ellipse at center,#000 8%,transparent 82%)!important;
+}
+.auth-card::before{
+  content:""!important;
+  display:block!important;
+  position:absolute!important;
+  top:24px!important;left:50%!important;right:auto!important;
+  width:52px!important;height:52px!important;
+  transform:translateX(-50%)!important;
+  border:1px solid rgba(220,213,235,.22)!important;
+  border-radius:16px!important;
+  background-color:#292832!important;
+  background-image:url("./assets/doom-space-logo.webp")!important;
+  background-repeat:no-repeat!important;
+  background-position:center!important;
+  background-size:contain!important;
+  box-shadow:0 8px 26px rgba(0,0,0,.38),0 0 28px rgba(174,158,199,.12)!important;
+  z-index:2!important;
+}
+.auth-card .auth-card-heading h1,
+.auth-card h1#auth-title{
+  display:block!important;
+  visibility:visible!important;
+  opacity:1!important;
+  color:#f7f5f8!important;
+  font-size:25px!important;
+  line-height:1.25!important;
+  font-weight:650!important;
+  text-shadow:0 2px 18px rgba(0,0,0,.32)!important;
+}
+.auth-card .auth-card-heading{
+  visibility:visible!important;
+  opacity:1!important;
+}
+@media(max-width:520px){
+  .auth-card .auth-card-heading h1,
+  .auth-card h1#auth-title{font-size:23px!important}
+}
