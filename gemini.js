@@ -1,7 +1,6 @@
 const PDFJS = "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/4.10.38/pdf.min.mjs";
 const PDFJS_WORKER = "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/4.10.38/pdf.worker.min.mjs";
 const MAX_SCANNED_PAGES = 4;
-let pdfjsPromise;
 /* ---------- Markdown (model output is escaped before any formatting is applied) ---------- */
 
 const escapeHtml = (text) => text.replace(/[&<>"']/g, (char) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[char]);
@@ -70,47 +69,6 @@ export function markdown(source) {
   return html.join("");
 }
 
-/* ---------- Talking to Ollama ---------- */
-
-async function chat({ settings, caps, signal, onText }, messages, maxTokens) {
-  const response = await fetch(`${settings.url}/api/chat`, {
-    method: "POST",
-    signal,
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({
-      model: settings.model,
-      messages,
-      stream: true,
-      keep_alive: "30m",
-      ...(caps.thinking ? { think: false } : {}),
-      options: { temperature: 0.7, top_p: 0.8, num_predict: maxTokens },
-    }),
-  });
-  if (!response.ok) throw new Error(`Ollama answered ${response.status}: ${(await response.text()).slice(0, 200)}`);
-  const reader = response.body.pipeThrough(new TextDecoderStream()).getReader();
-  let buffer = "";
-  let text = "";
-  const take = (line) => {
-    if (!line.trim()) return;
-    const event = JSON.parse(line);
-    if (event.error) throw new Error(event.error);
-    if (event.message?.content) {
-      text += event.message.content;
-      onText?.(text);
-    }
-  };
-  for (;;) {
-    const { value, done } = await reader.read();
-    if (done) break;
-    buffer += value;
-    const lines = buffer.split("\n");
-    buffer = lines.pop();
-    lines.forEach(take);
-  }
-  take(buffer);
-  if (!text.trim()) throw new Error("The model returned an empty answer. Try again.");
-  return text.trim();
-}
 
 /* ---------- Reading files ---------- */
 
@@ -167,110 +125,26 @@ async function readImage(file) {
   return { images: [image] };
 }
 
-/* ---------- Summaries ---------- */
-
-function splitText(text, size) {
-  const parts = [];
-  let rest = text.trim();
-  while (rest.length > size) {
-    let cut = rest.lastIndexOf("\n", size);
-    if (cut < size * 0.6) cut = rest.lastIndexOf(" ", size);
-    if (cut < size * 0.6) cut = size;
-    parts.push(rest.slice(0, cut).trim());
-    rest = rest.slice(cut).trim();
-  }
-  if (rest) parts.push(rest);
-  return parts;
-}
-
-const userMessage = (content, images) => ({ role: "user", content, ...(images?.length ? { images } : {}) });
-// How much text fits in one request, from the model's context window (~3.2 characters per token, with room for the answer).
-export const textBudget = (caps) => Math.max(4000, Math.floor(((caps.contextLength || 4096) - 1300) * 3.2));
-
-// A file's text (or, for images and scanned PDFs, its pictures) for the Ask AI chat.
-export function readForAi(file) {
-  return file.type === "application/pdf" ? readPdf(file) : readImage(file);
-}
-
-// A free-form question with whatever context the caller put in messages. options: { settings, caps, signal, onText }
-export function askLocalAi(options, messages) {
-  return chat(options, messages, 900);
-}
-
-async function notesThenMerge(name, inputs, describe, options) {
-  const notes = [];
-  for (const [index, input] of inputs.entries()) {
-    options.onStatus(`${describe} ${index + 1} of ${inputs.length}…`);
-    notes.push(await chat({ ...options, onText: null }, [{ role: "system", content: SYSTEM }, input], 250));
-  }
-  options.onStatus("Combining the notes…");
-  const merged = notes.map((note, index) => `Part ${index + 1}:\n${note}`).join("\n\n");
-  return chat(options, [{ role: "system", content: SYSTEM }, userMessage(`Here are notes from each part of "${name}", in order:\n\n${merged}\n\nCombine them into one summary of the whole document.\n\n${SUMMARY_FORMAT}`)], 700);
-}
-
-// options: { settings, caps, signal, onStatus(text), onText(markdownSoFar) }
-export async function summarizeFile(file, options) {
-  options.onStatus("Reading the file…");
-  const content = file.type === "application/pdf" ? await readPdf(file) : await readImage(file);
-  options.onStatus("Summarizing…");
-  if (content.text) {
-    const parts = splitText(content.text, textBudget(options.caps));
-    if (parts.length === 1) {
-      return chat(options, [{ role: "system", content: SYSTEM }, userMessage(`Summarize this study material from "${file.name}".\n\n${SUMMARY_FORMAT}\n\nMaterial:\n"""\n${parts[0]}\n"""`)], 700);
-    }
-    const used = parts.slice(0, MAX_PARTS);
-    const inputs = used.map((part, index) => userMessage(`Part ${index + 1} of ${used.length} of "${file.name}":\n"""\n${part}\n"""\n\nWrite 3–6 short bullet notes on the key ideas, definitions and code in this part. No intro.`));
-    const summary = await notesThenMerge(file.name, inputs, "Reading part", options);
-    return parts.length > MAX_PARTS ? `${summary}\n\n*This covers the first ${MAX_PARTS} of ${parts.length} parts of the PDF.*` : summary;
-  }
-  if (!options.caps.vision) throw new Error(`${options.settings.model} can't read images. Use a vision model such as qwen3.5:4b.`);
-  if (content.images.length === 1) {
-    const what = file.type === "application/pdf" ? `a scanned page from "${file.name}"` : `a screenshot a student shared ("${file.name}")`;
-    return chat(options, [
-      { role: "system", content: SYSTEM },
-      userMessage(`This is ${what}. Summarize what it shows.\n\n${IMAGE_FORMAT}`, [content.images[0]]),
-    ], 700);
-  }
-  const used = content.images.slice(0, MAX_PARTS);
-  const inputs = used.map((image, index) => userMessage(
-    `This is page ${index + 1} of ${used.length} from "${file.name}". Summarize the important text, ideas or instructions on this page in 3–6 short bullet notes. Mention any code and what it does.`,
-    [image],
-  ));
-  const summary = await notesThenMerge(file.name, inputs, "Reading page", options);
-  return content.images.length > MAX_PARTS
-    ? `${summary}\n\n*This covers the first ${MAX_PARTS} of ${content.images.length} pages.*`
-    : summary;
-}
 
 import { spiritAiRequest } from "./spirit-ai.js?v=20261229-gemini-engine";
 
-export async function readForAi(file) {
-  return file.type === "application/pdf" ? readPdf(file) : readImage(file);
-}
+export async function readForAi(file) { return file.type === "application/pdf" ? readPdf(file) : readImage(file); }
 
 function splitText(text, size = 14000) {
   const parts = []; let rest = text.trim();
-  while (rest.length > size) {
-    let cut = rest.lastIndexOf("\n", size);
-    if (cut < size * 0.6) cut = rest.lastIndexOf(" ", size);
-    if (cut < size * 0.6) cut = size;
-    parts.push(rest.slice(0, cut).trim()); rest = rest.slice(cut).trim();
-  }
-  if (rest) parts.push(rest);
-  return parts;
+  while (rest.length > size) { let cut = rest.lastIndexOf("\n", size); if (cut < size * 0.6) cut = rest.lastIndexOf(" ", size); if (cut < size * 0.6) cut = size; parts.push(rest.slice(0, cut).trim()); rest = rest.slice(cut).trim(); }
+  if (rest) parts.push(rest); return parts;
 }
 
 async function generate(client, workspaceId, prompt, signal) {
   const result = await spiritAiRequest(client, { action: "workspace:summarize", workspaceId, prompt }, { signal });
-  if (typeof result.text !== "string" || !result.text.trim()) throw new Error("Gemini returned an empty summary. Try again.");
-  return result.text.trim();
+  if (!result.text?.trim()) throw new Error("Gemini returned an empty summary. Try again."); return result.text.trim();
 }
 
 export async function askGemini(client, options) {
   const history = (options.history || []).map((item) => ({ role: item.role === "assistant" ? "model" : item.role, text: item.text }));
   const result = await spiritAiRequest(client, { action: "workspace:chat", workspaceId: options.workspaceId, prompt: options.prompt, history, file: options.file || null });
-  if (typeof result.text !== "string" || !result.text.trim()) throw new Error("Gemini returned an empty answer. Please try again.");
-  return result.text.trim();
+  if (!result.text?.trim()) throw new Error("Gemini returned an empty answer. Please try again."); return result.text.trim();
 }
 
 export async function summarizeFile(file, options) {
@@ -286,16 +160,15 @@ export async function summarizeFile(file, options) {
     if (file.size > 4 * 1024 * 1024) throw new Error("This scanned PDF is over Gemini’s 4 MB attachment limit. Compress it or upload a smaller copy.");
     options.onStatus?.("Reading scanned PDF with Gemini…");
     const result = await spiritAiRequest(client, { action: "workspace:summarize", workspaceId, prompt: "Read this scanned PDF named " + file.name + " and create clear study notes with an In short section, 4–8 key points, and important definitions or code.", file }, { signal });
-    if (!result.text?.trim()) throw new Error("Gemini returned an empty summary. Try again.");
-    return result.text.trim();
+    if (!result.text?.trim()) throw new Error("Gemini returned an empty summary. Try again."); return result.text.trim();
   }
-  const parts = splitText(parsed.text), notes = [];
-  for (let i = 0; i < parts.length; i += 1) {
-    options.onStatus?.(parts.length === 1 ? "Summarising with Gemini…" : "Summarising section " + (i + 1) + " of " + parts.length + "…");
+  const parts = splitText(parsed.text);
+  if (parts.length === 1) return generate(client, workspaceId, "Summarise " + file.name + " using **In short:** (2–3 sentences), #### Key points (4–8 bullets), and #### Worth remembering (definitions, rules, commands or code patterns).\n\n" + parts[0], signal);
+  const notes = [];
+  for (let i = 0; i < Math.min(parts.length, 8); i += 1) {
+    options.onStatus?.("Summarising section " + (i + 1) + " of " + parts.length + "…");
     notes.push(await generate(client, workspaceId, "Create accurate study notes for part " + (i + 1) + " of " + parts.length + " of " + file.name + ". Preserve order; include key ideas, definitions, rules and code. Do not invent details.\n\n" + parts[i], signal));
   }
-  if (notes.length === 1) return generate(client, workspaceId, "Summarise " + file.name + " using **In short:** (2–3 sentences), #### Key points (4–8 bullets), and #### Worth remembering (definitions, rules, commands or code patterns).\n\n" + parts[0], signal);
   options.onStatus?.("Combining all sections into one summary…");
-  const combined = await generate(client, workspaceId, "Combine these notes into one coherent summary of " + file.name + ". Remove repetition and preserve key facts and original order. Use **In short:**, #### Key points and #### Worth remembering.\n\n" + notes.map((note, i) => "Section " + (i + 1) + ":\n" + note).join("\n\n"), signal);
-  return parts.length > 8 ? combined + "\n\n*This summary covers the first 8 sections of " + parts.length + ".*" : combined;
+  return generate(client, workspaceId, "Combine these notes into one coherent summary of " + file.name + ". Remove repetition and preserve key facts and original order. Use **In short:**, #### Key points and #### Worth remembering.\n\n" + notes.map((note, i) => "Section " + (i + 1) + ":\n" + note).join("\n\n"), signal) + (parts.length > 8 ? "\n\n*This summary covers the first 8 sections of " + parts.length + ".*" : "");
 }
