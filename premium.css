@@ -2135,7 +2135,7 @@ html,body,.app{background:#101113!important;color:#f4f4f5!important}
 
 
 /* Align all special-view header actions in the top-right corner. */
-.channel-header:has(.channel-title #channel-name):has(.channel-title:not([hidden])) #notifications-btn{
+.channel-header.special-view-header #notifications-btn{
   margin-left:auto!important;
 }
 .channel-header #spirit-ai-header-settings{
