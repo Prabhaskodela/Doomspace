@@ -3271,10 +3271,11 @@ function openSpiritAi() {
   void loadSpiritAiThread(state.workspace.id);
 }
 
-function openStudyHub() {
+async function openStudyHub() {
   if (!state.workspace || !state.user) return;
   unsubscribe();
   clearReply();
+  const workspaceId = state.workspace.id;
   Object.assign(state, { view: "study-hub", channel: null, messages: [], files: [], reactions: [] });
   closePanels();
   for (const id of ["empty-main", "chat-view", "files-view", "ai-view", "spirit-ai-view", "memories-view", "admin-view"]) $(id).hidden = true;
@@ -3283,12 +3284,50 @@ function openStudyHub() {
   renderSidebar();
   renderHeader();
   refreshStorage();
-  panel.replaceChildren(renderStudyHub({
-    workspace: state.workspace,
-    user: state.user,
-    channels: orderedChannels(),
-    onOpenChannel: (id) => { void openChannel(id); },
-  }));
+  const channels = orderedChannels();
+  const renderHub = (activity = [], resources = []) => {
+    if (state.workspace?.id !== workspaceId || state.view !== "study-hub") return;
+    panel.replaceChildren(renderStudyHub({
+      workspace: state.workspace,
+      user: state.user,
+      channels,
+      activity,
+      resources,
+      onOpenChannel: (id) => { void openChannel(id); },
+    }));
+  };
+  renderHub();
+  const ids = channels.map((channel) => channel.id);
+  if (!ids.length) return;
+  try {
+    const [messages, files] = await Promise.all([
+      supabase.from("hub_messages").select("id,channel_id,user_id,content,created_at").in("channel_id", ids).order("created_at", { ascending: false }).limit(30),
+      supabase.from("hub_files").select("id,channel_id,name,created_at,archived_at").in("channel_id", ids).is("archived_at", null).order("created_at", { ascending: false }).limit(60),
+    ]);
+    if (state.workspace?.id !== workspaceId || state.view !== "study-hub") return;
+    if (messages.error) throw messages.error;
+    if (files.error) throw files.error;
+    const channelById = new Map(channels.map((channel) => [channel.id, channel]));
+    const activity = (messages.data || []).map((message) => ({
+      id: message.id,
+      channelId: message.channel_id,
+      channelName: channelById.get(message.channel_id)?.name || "Class channel",
+      author: nameOf(message.user_id),
+      content: String(message.content || "").slice(0, 220),
+      createdAt: message.created_at,
+    }));
+    const resources = (files.data || []).map((file) => ({
+      id: file.id,
+      channelId: file.channel_id,
+      channelName: channelById.get(file.channel_id)?.name || "Subject",
+      name: file.name,
+      createdAt: file.created_at,
+    }));
+    renderHub(activity, resources);
+  } catch (error) {
+    console.warn("Study Hub shared activity could not load:", error);
+    // Keep the personal planner and notes available even if optional shared data fails.
+  }
 }
 
 async function openSpiritAiSettings() {
