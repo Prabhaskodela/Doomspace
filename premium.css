@@ -4023,3 +4023,81 @@ html,body{
 @media(hover:none){
   #chat-view .message .msg-menu-trigger{opacity:1!important;visibility:visible!important}
 }
+
+
+/* Desktop shell correction: restore the full workspace navigator and keep
+   Members as an overlay drawer so it never steals the chat canvas width. */
+#app.app{
+  display:grid!important;
+  grid-template-columns:348px minmax(0,1fr)!important;
+  grid-template-rows:minmax(0,1fr)!important;
+  width:100%!important;height:100vh!important;height:100dvh!important;
+  min-width:0!important;min-height:0!important;overflow:hidden!important;
+}
+#app>#nav{
+  grid-column:1!important;grid-row:1!important;
+  position:relative!important;display:flex!important;flex-direction:column!important;
+  width:348px!important;height:100%!important;min-width:0!important;min-height:0!important;
+  overflow:hidden!important;background:#11151b!important;
+}
+#app #nav>.nav-brand{
+  position:absolute!important;top:0!important;left:68px!important;right:0!important;
+  display:flex!important;width:280px!important;height:68px!important;min-height:68px!important;
+  flex:0 0 68px!important;box-sizing:border-box!important;
+}
+#app #nav>.rail{
+  position:absolute!important;inset:0 auto 0 0!important;z-index:2!important;
+  display:flex!important;flex:0 0 68px!important;flex-direction:column!important;
+  align-items:center!important;width:68px!important;height:100%!important;
+  padding:14px 8px!important;overflow-x:hidden!important;overflow-y:auto!important;
+  border-right:1px solid #ffffff10!important;border-bottom:0!important;
+}
+#app #nav>.rail .rail-list{display:flex!important;flex-direction:column!important;align-items:center!important;min-width:0!important}
+#app #nav>.sidebar{
+  display:flex!important;flex:1 1 auto!important;flex-direction:column!important;
+  width:280px!important;min-width:0!important;height:100%!important;min-height:0!important;
+  margin-left:68px!important;padding-top:68px!important;box-sizing:border-box!important;
+  overflow:hidden!important;border-right:0!important;
+}
+#app>.main{
+  grid-column:2!important;grid-row:1!important;
+  display:flex!important;flex-direction:column!important;
+  width:100%!important;height:100%!important;min-width:0!important;min-height:0!important;
+  max-height:100%!important;margin:0!important;padding:0!important;overflow:hidden!important;
+}
+#app>.members{
+  position:fixed!important;inset:0 0 0 auto!important;z-index:50!important;
+  width:min(290px,90vw)!important;height:100dvh!important;min-height:0!important;
+  transform:translateX(102%)!important;transition:transform .24s cubic-bezier(.2,.75,.25,1)!important;
+  box-shadow:none!important;
+}
+#app.members-open>.members{transform:translateX(0)!important;box-shadow:var(--shadow)!important}
+#app.members-open>.scrim{position:fixed!important;inset:0!important;z-index:45!important;display:block!important}
+@media(min-width:761px) and (max-width:1100px){
+  #app.app{grid-template-columns:348px minmax(0,1fr)!important}
+}
+@media(max-width:760px){
+  #app.app{grid-template-columns:minmax(0,1fr)!important;grid-template-rows:minmax(0,1fr)!important}
+  #app>#nav{
+    position:fixed!important;inset:0 auto 0 0!important;z-index:60!important;
+    display:flex!important;flex-direction:column!important;width:min(348px,92vw)!important;
+    height:100dvh!important;transform:translateX(-100%)!important;
+  }
+  #app.app.nav-open>#nav{transform:translateX(0)!important;box-shadow:var(--shadow)!important}
+  #app #nav>.nav-brand{
+    position:relative!important;inset:auto!important;display:flex!important;
+    width:100%!important;height:62px!important;min-height:62px!important;flex-basis:62px!important;
+  }
+  #app #nav>.rail{
+    position:relative!important;inset:auto!important;display:flex!important;
+    flex:0 0 58px!important;flex-direction:row!important;align-items:center!important;
+    width:100%!important;height:58px!important;padding:9px 12px!important;
+    overflow-x:auto!important;overflow-y:hidden!important;border-right:0!important;border-bottom:1px solid #ffffff10!important;
+  }
+  #app #nav>.rail .rail-list{flex-direction:row!important;min-width:max-content!important}
+  #app #nav>.sidebar{
+    display:flex!important;flex:1 1 auto!important;width:100%!important;height:auto!important;
+    min-height:0!important;margin:0!important;padding-top:0!important;
+  }
+  #app>.main{grid-column:1!important;grid-row:1!important;width:100%!important;height:100%!important}
+}
