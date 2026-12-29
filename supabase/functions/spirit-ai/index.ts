@@ -211,7 +211,7 @@ Deno.serve(async (req) => {
   const parts = [];
   const attachment = body.attachment;
   if (attachment !== null && attachment !== undefined) {
-    if (provider === "groq") return response(req, { error: "Groq currently supports text only here. Switch to Gemini to analyze image or scanned-PDF attachments." }, 415);
+    if (provider === "groq") return response(req, { error: "Groq currently supports text only here. Switch to Gemini or Smart Auto to analyze image or scanned-PDF attachments." }, 415);
     if (!attachment || !allowedMimeTypes.has(attachment.mime) || !validBase64(attachment.data)) return response(req, { error: "Attach a PDF, PNG, JPEG, or WebP file up to 4 MB." }, 400);
     const fileBytes = Math.floor(attachment.data.length * 3 / 4) - (attachment.data.endsWith("==") ? 2 : attachment.data.endsWith("=") ? 1 : 0);
     if (fileBytes < 1 || fileBytes > maxFileBytes) return response(req, { error: "Spirit AI accepts files up to 4 MB for now." }, 413);
@@ -278,14 +278,14 @@ Deno.serve(async (req) => {
   if (aiResponse.status === 429) return response(req, { error: provider + " usage limit reached for your API key. Check your provider quota." }, 429);
   if (!aiResponse.ok) {
     const providerError = await aiResponse.json().catch(() => null);
-    console.error(provider + " generation failed:", aiResponse.status, providerError?.error?.message || "unknown provider error");
+    console.error(answeredBy + " generation failed:", aiResponse.status, providerError?.error?.message || "unknown provider error");
     if ([400, 401, 403].includes(aiResponse.status)) return response(req, { error: provider + " rejected this request or API key. Check your key and model access." }, 502);
     return response(req, { error: provider + " couldn't process that request (HTTP " + aiResponse.status + "). Try again." }, 502);
   }
   const result = await aiResponse.json().catch(() => null);
-  const answerText = provider === "groq"
+  const answerText = answeredBy === "groq"
     ? result?.choices?.[0]?.message?.content?.trim()
     : result?.candidates?.[0]?.content?.parts?.map((part) => part.text || "").join("").trim();
-  if (!answerText) return response(req, { error: provider + " returned an empty answer. Try again." }, 502);
+  if (!answerText) return response(req, { error: answeredBy + " returned an empty answer. Try again." }, 502);
   return response(req, { text: answerText, provider: answeredBy, fallbackFrom });
 });
