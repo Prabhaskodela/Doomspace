@@ -2683,3 +2683,196 @@ html,body,.app{background:#101113!important;color:#f4f4f5!important}
   .auth-card .auth-card-heading{margin-bottom:17px!important;padding:11px 13px 12px!important}
   .auth-card .auth-card-heading h1{font-size:23px!important}
 }
+
+
+/* Doom Space auth — Dribbble-inspired centered glass sign-in over a cinematic 4K nightscape. */
+.auth-screen{
+  position:relative!important;
+  isolation:isolate!important;
+  display:flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  min-height:100svh!important;
+  padding:34px 18px!important;
+  overflow:auto!important;
+  background-color:#080d14!important;
+  background-image:
+    linear-gradient(180deg,rgba(3,7,13,.38) 0%,rgba(3,7,13,.48) 48%,rgba(3,7,13,.72) 100%),
+    linear-gradient(90deg,rgba(3,7,13,.3),transparent 48%,rgba(3,7,13,.24)),
+    url("https://images.wallpaperscraft.com/image/single/mountains_snow_stars_211585_3840x2160.jpg")!important;
+  background-position:center!important;
+  background-size:cover!important;
+  background-repeat:no-repeat!important;
+  background-attachment:fixed!important;
+}
+.auth-screen::before{
+  content:""!important;
+  position:fixed!important;
+  z-index:-1!important;
+  inset:0!important;
+  pointer-events:none!important;
+  background:radial-gradient(ellipse at 50% 44%,transparent 0%,rgba(2,6,12,.16) 58%,rgba(2,6,12,.56) 100%)!important;
+  mask-image:none!important;
+}
+.auth-screen::after{display:none!important}
+.auth-layout{
+  display:flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  width:min(100%,440px)!important;
+  max-width:440px!important;
+  margin:auto!important;
+}
+.auth-showcase{display:none!important}
+.auth-card{
+  position:relative!important;
+  isolation:isolate!important;
+  overflow:hidden!important;
+  width:100%!important;
+  max-width:430px!important;
+  margin:0!important;
+  padding:78px 36px 32px!important;
+  border:1px solid rgba(232,243,255,.32)!important;
+  border-radius:25px!important;
+  background:linear-gradient(145deg,rgba(232,243,255,.19),rgba(17,27,43,.48) 54%,rgba(8,15,27,.58))!important;
+  box-shadow:0 28px 90px rgba(0,0,0,.42),inset 0 1px 0 rgba(255,255,255,.22)!important;
+  -webkit-backdrop-filter:blur(25px) saturate(145%)!important;
+  backdrop-filter:blur(25px) saturate(145%)!important;
+}
+.auth-card::before{
+  content:"DOOM SPACE"!important;
+  position:absolute!important;
+  z-index:3!important;
+  top:19px!important;
+  left:0!important;
+  right:0!important;
+  height:45px!important;
+  display:block!important;
+  padding-top:31px!important;
+  box-sizing:border-box!important;
+  border:0!important;
+  background-image:url("./assets/doom-space-logo.webp")!important;
+  background-repeat:no-repeat!important;
+  background-position:center top!important;
+  background-size:27px 27px!important;
+  color:rgba(244,248,255,.88)!important;
+  text-align:center!important;
+  font:800 8px/12px "DM Sans",sans-serif!important;
+  letter-spacing:.22em!important;
+}
+.auth-card::after{display:none!important}
+.auth-card .auth-card-heading{
+  display:flex!important;
+  flex-direction:column!important;
+  align-items:center!important;
+  margin:0 0 22px!important;
+  padding:0!important;
+  border:0!important;
+  border-radius:0!important;
+  background:transparent!important;
+  box-shadow:none!important;
+  text-align:center!important;
+}
+.auth-card .auth-card-kicker{display:none!important}
+.auth-card .auth-card-heading h1{
+  margin:0!important;
+  color:#f7f9ff!important;
+  font:650 27px/1.18 "DM Sans",sans-serif!important;
+  letter-spacing:-.045em!important;
+}
+.auth-card .auth-card-heading>p{
+  max-width:280px!important;
+  margin:8px 0 0!important;
+  color:rgba(231,239,250,.72)!important;
+  font-size:11px!important;
+  line-height:1.55!important;
+}
+.auth-card .field{margin-top:15px!important;gap:7px!important}
+.auth-card .field>span{
+  color:rgba(241,246,255,.88)!important;
+  font-size:10px!important;
+  font-weight:650!important;
+  letter-spacing:.01em!important;
+  text-transform:none!important;
+}
+.auth-card .input{
+  height:47px!important;
+  padding:0 14px!important;
+  border:1px solid rgba(229,240,255,.2)!important;
+  border-radius:10px!important;
+  background:rgba(12,21,35,.35)!important;
+  color:#f6f8ff!important;
+  font-size:12px!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.035)!important;
+}
+.auth-card .input::placeholder{color:rgba(225,235,248,.48)!important}
+.auth-card .input:focus{
+  border-color:rgba(193,222,255,.72)!important;
+  background:rgba(12,21,35,.52)!important;
+  box-shadow:0 0 0 3px rgba(173,211,255,.13)!important;
+}
+.auth-card .auth-password-toggle{color:#e5efff!important}
+.auth-card .auth-forgot-row{margin:8px 1px 0!important}
+.auth-card .auth-forgot-row .link,.auth-card .auth-recovery-back{
+  color:#e0edff!important;
+  font-size:10px!important;
+}
+.auth-card .btn.primary.wide{
+  height:48px!important;
+  margin-top:19px!important;
+  border:1px solid rgba(255,255,255,.15)!important;
+  border-radius:10px!important;
+  background:linear-gradient(180deg,#20232c,#0c0f17)!important;
+  color:#fff!important;
+  font-size:12px!important;
+  font-weight:750!important;
+  letter-spacing:.015em!important;
+  box-shadow:0 9px 22px rgba(0,0,0,.28),inset 0 1px 0 rgba(255,255,255,.13)!important;
+}
+.auth-card .btn.primary.wide:hover{filter:brightness(1.18)!important;transform:translateY(-1px)!important}
+.auth-card .auth-divider{margin:17px 0!important;color:rgba(230,239,251,.6)!important;font-size:8px!important}
+.auth-card .auth-divider::before,.auth-card .auth-divider::after{background:rgba(229,240,255,.2)!important}
+.auth-card .google-auth{
+  height:44px!important;
+  margin-top:0!important;
+  border:1px solid rgba(229,240,255,.2)!important;
+  border-radius:10px!important;
+  background:rgba(255,255,255,.08)!important;
+  color:#f4f7ff!important;
+  font-size:11px!important;
+}
+.auth-card .google-auth:hover{background:rgba(255,255,255,.14)!important;border-color:rgba(229,240,255,.4)!important}
+.auth-card .auth-switch{margin-top:19px!important;color:rgba(231,239,250,.72)!important;font-size:10px!important}
+.auth-card .auth-switch .link,.auth-card #auth-switch{color:#fff!important;font-weight:750!important}
+.auth-card .auth-secure-note{
+  margin-top:20px!important;
+  padding-top:14px!important;
+  border-top:1px solid rgba(229,240,255,.15)!important;
+  color:rgba(225,235,248,.58)!important;
+  font-size:9px!important;
+}
+.auth-card .auth-secure-note span{color:#dceaff!important}
+.auth-card .auth-recovery{
+  border-color:rgba(229,240,255,.2)!important;
+  background:rgba(9,17,30,.32)!important;
+}
+.auth-card .auth-recovery-heading h2{color:#f7f9ff!important}
+.auth-card .auth-recovery-heading p{color:rgba(231,239,250,.72)!important}
+.auth-card .form-error:not([hidden]){
+  border-color:rgba(255,145,145,.38)!important;
+  background:rgba(120,25,35,.22)!important;
+  color:#ffd6d6!important;
+}
+.auth-card .invite-note{
+  border-color:rgba(229,240,255,.24)!important;
+  background:rgba(255,255,255,.08)!important;
+  color:#f0f5ff!important;
+}
+@media(max-width:520px){
+  .auth-screen{padding:20px 14px!important;background-attachment:scroll!important}
+  .auth-card{padding:74px 23px 26px!important;border-radius:21px!important}
+  .auth-card .auth-card-heading h1{font-size:25px!important}
+}
+@media(prefers-reduced-motion:reduce){
+  .auth-card *{transition:none!important}
+}
