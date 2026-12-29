@@ -153,7 +153,9 @@ export async function summarizeFile(file, options) {
   if (file.type !== "application/pdf") {
     if (!["image/png", "image/jpeg", "image/webp"].includes(file.type)) throw new Error("Gemini supports PDF, PNG, JPEG and WebP files.");
     options.onStatus?.("Sending image to Gemini…");
-    return generate(client, workspaceId, "Summarise this study image named " + file.name + ". Use **In short:**, then #### Key points and #### Worth remembering. Explain visible code when present; do not guess unreadable content.", signal);
+    const result = await spiritAiRequest(client, { action: "workspace:summarize", workspaceId, prompt: "Summarise this study image named " + file.name + ". Use an In short section, key points and important definitions or code. Explain visible code when present; do not guess unreadable content.", file }, { signal });
+    if (!result.text?.trim()) throw new Error("Gemini returned an empty summary. Try again.");
+    return result.text.trim();
   }
   const parsed = await readPdf(file);
   if (!parsed.text) {
