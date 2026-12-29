@@ -2807,7 +2807,7 @@ function renderAiView() {
         el("h3", { text: `Ask about ${channelDisplayName(channel.name)}` }),
         el("p", { class: "muted small", text: `Answers use ${state.ai.provider === "auto" ? "Smart Auto (Groq first, Gemini fallback)" : state.ai.provider === "groq" ? "Groq" : "Google Gemini"}${configured ? " and are ready" : " · connect a provider key in Spirit AI settings"}. Your workspace chat stays private to you.` })),
       el("div", { class: "ai-top-actions" },
-        configured ? null : el("button", { class: "btn small primary", type: "button", onclick: openSpiritAiSettings }, "Connect AI provider"),
+        el("button", { class: "btn small ghost", type: "button", onclick: openSpiritAiSettings }, "AI settings"),
         el("button", { class: "btn small ghost", type: "button", onclick: clearAiThread }, "Clear chat"))),
     readable.length
       ? el("div", { class: "file-chips" }, el("span", { class: "muted small", text: "Read in full:" }), ...readable.map(fileChip))
