@@ -2791,9 +2791,7 @@ function fileChip(file) {
 function renderAiView() {
   const channel = state.channel;
   if (!channel) return;
-  const configured = state.ai.configured;
-  const readable = state.files.filter((file) => !file.archived_at);
-  const input = el("input", { id: "ai-input", autocomplete: "off", maxlength: 4000, placeholder: `Ask about ${channelDisplayName(channel.name)}, or anything else…`, "aria-label": "Your question", oninput: () => aiPet.wake() });
+  const input = el("input", { id: "ai-input", autocomplete: "off", maxlength: 4000, placeholder: "Message AI…", "aria-label": "Your question" });
   const form = el("form", { class: "composer", onsubmit: (event) => {
     event.preventDefault();
     const question = input.value.trim();
@@ -2801,19 +2799,7 @@ function renderAiView() {
     input.value = "";
     askAi(question);
   } }, input, el("button", { class: "send", type: "submit", "aria-label": "Ask" }, "↗"));
-  $("ai-view").replaceChildren(
-    el("div", { class: "ai-top" },
-      el("div", {},
-        el("h3", { text: `Ask about ${channelDisplayName(channel.name)}` }),
-        el("p", { class: "muted small", text: `Answers use ${state.ai.provider === "auto" ? "Smart Auto (Groq first, Gemini fallback)" : state.ai.provider === "groq" ? "Groq" : "Google Gemini"}${configured ? " and are ready" : " · connect a provider key in Spirit AI settings"}. Your workspace chat stays private to you.` })),
-      el("div", { class: "ai-top-actions" },
-        el("button", { class: "btn small ghost", type: "button", onclick: openSpiritAiSettings }, "AI settings"),
-        el("button", { class: "btn small ghost", type: "button", onclick: clearAiThread }, "Clear chat"))),
-    readable.length
-      ? el("div", { class: "file-chips" }, el("span", { class: "muted small", text: "Read in full:" }), ...readable.map(fileChip))
-      : el("p", { class: "file-chips muted small", text: state.files.length ? "This channel's files are archived. The AI still uses their saved summaries." : "No files in this channel yet. You can still ask anything." }),
-    el("div", { class: "ai-thread", id: "ai-thread" }),
-    form);
+  $("ai-view").replaceChildren(el("div", { class: "ai-thread", id: "ai-thread" }), form);
   renderAiThread();
 }
 
@@ -2821,11 +2807,7 @@ function renderAiThread() {
   const box = $("ai-thread");
   if (!box || !state.channel) return;
   const thread = threadFor(state.channel.id);
-  if (!thread.length) {
-    box.replaceChildren(el("p", { class: "ai-empty" }, el("span", { "aria-hidden": "true", text: "✦" }),
-      `Ask about this channel's notes and code. Files with a saved summary are included automatically; tap a file above to have the AI read all of it. For example: "Explain the main idea of the PDF" or "Why does my code print 0?"`));
-    return;
-  }
+  if (!thread.length) { box.replaceChildren(); return; }
   box.replaceChildren(...thread.map((message, index) => {
     if (message.role === "user") return el("div", { class: "ask-msg own", text: message.text });
     const node = el("div", { class: `ask-msg md${message.pending && message.text ? " is-streaming" : ""}`, html: message.text ? markdown(message.text) : '<span class="busy-dot"></span>' });
