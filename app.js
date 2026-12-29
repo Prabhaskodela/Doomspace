@@ -3281,25 +3281,33 @@ async function openSpiritAiSettings() {
   });
   const accepted = await ask({ title: "Spirit AI settings", body, okLabel: "Save settings" });
   if (!accepted) return;
+  const selectedProvider = providerSelect.value;
   const apiKey = keyInput.value.trim();
-  if (!apiKey) {
-    if (!configured) toast("Add a Gemini API key to enable Spirit AI.");
-    return;
-  }
   try {
-    status.textContent = "Encrypting and saving your key securely…";
-    const result = await saveSpiritAiSettings(supabase, apiKey);
-    configured = Boolean(result.configured);
+    let result;
+    if (apiKey) {
+      status.textContent = "Verifying and saving your " + selectedProvider + " key securely…";
+      result = await saveSpiritAiSettings(supabase, selectedProvider, apiKey);
+    } else if (selectedProvider === "groq" ? state.ai.groqConfigured : state.ai.geminiConfigured) {
+      result = await setSpiritAiProvider(supabase, selectedProvider);
+    } else {
+      toast("Add a " + selectedProvider + " API key before selecting it.");
+      return openSpiritAiSettings();
+    }
+    state.ai.provider = result.provider || selectedProvider;
+    state.ai.geminiConfigured = Boolean(result.geminiConfigured ?? state.ai.geminiConfigured);
+    state.ai.groqConfigured = Boolean(result.groqConfigured ?? state.ai.groqConfigured);
+    configured = state.ai.provider === "groq" ? state.ai.groqConfigured : state.ai.geminiConfigured;
     state.spiritAiConfigured = configured;
     state.ai.configured = configured;
     if (state.tab === "ai" && state.channel) renderAiView();
     keyInput.value = "";
-    keyState.textContent = "Your Gemini key is saved securely for this account.";
-    status.textContent = "Saved. You can now chat with Spirit AI.";
-    toast("Spirit AI settings saved");
+    keyState.textContent = "Gemini: " + (state.ai.geminiConfigured ? "connected" : "not connected") + " · Groq: " + (state.ai.groqConfigured ? "connected" : "not connected");
+    status.textContent = "Saved. " + state.ai.provider + " now powers shared AI features.";
+    toast("AI provider settings saved");
   } catch (error) {
     status.className = "bad small";
-    status.textContent = error.message || "Couldn't save your Gemini key.";
+    status.textContent = error.message || "Couldn't save your AI provider key.";
     toast(status.textContent);
   }
 }
