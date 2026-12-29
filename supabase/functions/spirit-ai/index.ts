@@ -230,19 +230,41 @@ Deno.serve(async (req) => {
       : systemInstruction;
   let aiResponse;
   try {
-    aiResponse = await fetch("https://generativelanguage.googleapis.com/v1beta/models/" + model + ":generateContent", {
-      method: "POST", headers: { "Content-Type": "application/json", "x-goog-api-key": geminiKey },
-      body: JSON.stringify({
-        systemInstruction: { parts: [{ text: selectedInstruction }] }, contents,
-        generationConfig: { temperature: 0.35, maxOutputTokens: 4096 },
-      }),
-    });
-  } catch { return response(req, { error: "Spirit AI can't reach Gemini right now. Try again shortly." }, 503); }
-  if (aiResponse.status === 429) return response(req, { error: "Gemini usage limit reached for your API key. Check your Google AI Studio quota." }, 429);
-  if (aiResponse.status === 400 || aiResponse.status === 403) return response(req, { error: "Gemini rejected this API key or request. Check your key and Google AI Studio access." }, 502);
-  if (!aiResponse.ok) return response(req, { error: "Gemini couldn't process that request. Try again." }, 502);
+    if (provider === "groq") {
+      const messages = [{ role: "system", content: selectedInstruction }];
+      for (const item of contents.slice(0, -1)) {
+        const oldText = item.parts?.map((part) => part.text || "").join("\n").trim();
+        if (oldText) messages.push({ role: item.role === "model" ? "assistant" : "user", content: oldText });
+      }
+      const latest = contents[contents.length - 1];
+      const latestText = latest?.parts?.map((part) => part.text || "").join("\n").trim() || prompt;
+      messages.push({ role: "user", content: latestText });
+      aiResponse = await fetch("https://api.groq.com/openai/v1/chat/completions", {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Authorization: "Bearer " + apiKey },
+        body: JSON.stringify({ model: "openai/gpt-oss-20b", messages, temperature: 0.35, max_tokens: 4096 }),
+      });
+    } else {
+      aiResponse = await fetch("https://generativelanguage.googleapis.com/v1beta/models/" + model + ":generateContent", {
+        method: "POST", headers: { "Content-Type": "application/json", "x-goog-api-key": apiKey },
+        body: JSON.stringify({
+          systemInstruction: { parts: [{ text: selectedInstruction }] }, contents,
+          generationConfig: { temperature: 0.35, maxOutputTokens: 4096 },
+        }),
+      });
+    }
+  } catch { return response(req, { error: "Spirit AI can't reach " + provider + " right now. Try again shortly." }, 503); }
+  if (aiResponse.status === 429) return response(req, { error: provider + " usage limit reached for your API key. Check your provider quota." }, 429);
+  if (!aiResponse.ok) {
+    const providerError = await aiResponse.json().catch(() => null);
+    console.error(provider + " generation failed:", aiResponse.status, providerError?.error?.message || "unknown provider error");
+    if ([400, 401, 403].includes(aiResponse.status)) return response(req, { error: provider + " rejected this request or API key. Check your key and model access." }, 502);
+    return response(req, { error: provider + " couldn't process that request (HTTP " + aiResponse.status + "). Try again." }, 502);
+  }
   const result = await aiResponse.json().catch(() => null);
-  const text = result?.candidates?.[0]?.content?.parts?.map((part) => part.text || "").join("").trim();
-  if (!text) return response(req, { error: "Gemini returned an empty answer. Try again." }, 502);
-  return response(req, { text });
+  const answerText = provider === "groq"
+    ? result?.choices?.[0]?.message?.content?.trim()
+    : result?.candidates?.[0]?.content?.parts?.map((part) => part.text || "").join("").trim();
+  if (!answerText) return response(req, { error: provider + " returned an empty answer. Try again." }, 502);
+  return response(req, { text: answerText, provider });
 });
