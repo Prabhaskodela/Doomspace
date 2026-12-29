@@ -268,6 +268,7 @@ Deno.serve(async (req) => {
   } catch {
     if (autoMode && provider === "groq" && savedSettings?.gemini_key_ciphertext) {
       fallbackFrom = "groq";
+      answeredBy = "gemini";
       const geminiKey = await decryptSecret(savedSettings, user.id, "gemini");
       try {
         aiResponse = await fetch("https://generativelanguage.googleapis.com/v1beta/models/" + model + ":generateContent", {
@@ -278,7 +279,7 @@ Deno.serve(async (req) => {
       } catch { return response(req, { error: "Groq and Gemini are temporarily unreachable. Try again shortly." }, 503); }
     } else return response(req, { error: "Spirit AI cannot reach " + provider + " right now. Try again shortly." }, 503);
   }
-  if (autoMode && provider === "groq" && (aiResponse.status === 429 || aiResponse.status >= 500) && savedSettings?.gemini_key_ciphertext) {
+  if (autoMode && provider === "groq" && !fallbackFrom && (aiResponse.status === 429 || aiResponse.status >= 500) && savedSettings?.gemini_key_ciphertext) {
     fallbackFrom = "groq";
     const geminiKey = await decryptSecret(savedSettings, user.id, "gemini");
     try {
@@ -289,11 +290,11 @@ Deno.serve(async (req) => {
       if (aiResponse.ok) answeredBy = "gemini";
     } catch { return response(req, { error: "Groq and Gemini are temporarily unreachable. Try again shortly." }, 503); }
   }
-  if (aiResponse.status === 429) return response(req, { error: provider + " usage limit reached for your API key. Check your provider quota." }, 429);
+  if (aiResponse.status === 429) return response(req, { error: answeredBy + " usage limit reached for your API key. Check your provider quota." }, 429);
   if (!aiResponse.ok) {
     const providerError = await aiResponse.json().catch(() => null);
     console.error(answeredBy + " generation failed:", aiResponse.status, providerError?.error?.message || "unknown provider error");
-    if ([400, 401, 403].includes(aiResponse.status)) return response(req, { error: provider + " rejected this request or API key. Check your key and model access." }, 502);
+    if ([400, 401, 403].includes(aiResponse.status)) return response(req, { error: answeredBy + " rejected this request or API key. Check your key and model access." }, 502);
     return response(req, { error: provider + " couldn't process that request (HTTP " + aiResponse.status + "). Try again." }, 502);
   }
   const result = await aiResponse.json().catch(() => null);
