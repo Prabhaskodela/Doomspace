@@ -3,10 +3,10 @@
 // leave the entire app waiting forever when a CDN is blocked or slow.
 const createClient = window.supabase?.createClient || null;
 import { SUPABASE_URL, SUPABASE_ANON_KEY } from "./config.js?v=20261102-startup-repair";
-import { markdown, readForAi, summarizeFile, askGemini } from "./gemini.js?v=20261229-gemini-groq-choice";
+import { markdown, readForAi, summarizeFile, askGemini } from "./gemini.js?v=20261229-gemini-groq-provider-final";
 import * as backup from "./backup.js?v=20261102-startup-repair";
 import { createPet } from "./pet.js?v=20261103-ask-ai-pets-1";
-import { SPIRIT_AI_MAX_FILE_BYTES, spiritAiMimeType, askSpiritAi as requestSpiritAi, getSpiritAiSettings, saveSpiritAiSettings, setSpiritAiProvider, removeSpiritAiKey } from "./spirit-ai.js?v=20261229-groq-provider";
+import { SPIRIT_AI_MAX_FILE_BYTES, spiritAiMimeType, askSpiritAi as requestSpiritAi, getSpiritAiSettings, saveSpiritAiSettings, setSpiritAiProvider, removeSpiritAiKey } from "./spirit-ai.js?v=20261229-groq-provider-final";
 
 const BUCKET = "hub-files";
 const FILE_TYPES = ["application/pdf", "image/png", "image/jpeg", "image/webp", "image/gif"];
