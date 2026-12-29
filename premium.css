@@ -4273,3 +4273,36 @@ html,body{
 .study-hub-feed-item{display:grid;grid-template-columns:1fr auto;gap:5px 12px;padding:12px 0;border-bottom:1px solid var(--line,rgba(255,255,255,.08))}.study-hub-feed-item:last-child{border-bottom:0}.study-hub-feed-item strong{font-size:13px;color:var(--text,#f4f5f3)}.study-hub-feed-item p{grid-column:1/-1;margin:0;color:var(--muted,#a2aaa4);font-size:13px;overflow-wrap:anywhere}.study-hub-feed-item small{font-size:11px;color:var(--muted,#9aa39c)}.study-hub-activity-item[role=button]{cursor:pointer;display:grid;grid-template-columns:30px 1fr auto;gap:5px 10px;align-items:center;width:100%;text-align:left;background:transparent;color:inherit;border:0;border-bottom:1px solid var(--line,rgba(255,255,255,.08));padding:13px 4px}.study-hub-activity-item[role=button]:hover{background:rgba(130,170,140,.08)}.study-hub-activity-item[role=button] p{grid-column:2/-1;margin:0;color:var(--muted,#a2aaa4);font-size:13px;overflow-wrap:anywhere}.spirit-ai-study-modes{display:flex;align-items:center;gap:7px;flex-wrap:wrap;padding:2px 0 10px}.spirit-ai-modes-label{font-size:10px;letter-spacing:.12em;font-weight:750;color:var(--muted,#a2aaa4);margin-right:4px}.spirit-ai-mode-button{border:1px solid rgba(142,185,151,.24);background:rgba(107,151,116,.10);color:var(--text,#e9eee9);border-radius:999px;padding:7px 12px;font:inherit;font-size:12px;cursor:pointer;transition:background .18s,border-color .18s,transform .18s}.spirit-ai-mode-button:hover{background:rgba(107,151,116,.2);border-color:rgba(142,185,151,.48);transform:translateY(-1px)}.spirit-ai-mode-button:disabled{opacity:.55;cursor:not-allowed}
 
 .spirit-ai-subject-select{min-width:150px;max-width:220px;border:1px solid rgba(142,185,151,.28);background:#202722;color:#e9eee9;border-radius:999px;padding:7px 11px;font:inherit;font-size:12px;outline:none}.spirit-ai-subject-select:focus-visible{border-color:#91b99a;box-shadow:0 0 0 3px rgba(145,185,154,.14)}
+
+/* 2026-12-29: make incoming and outgoing AI messages unmistakable in both chat surfaces. */
+#ai-view .ask-msg:not(.own),
+#spirit-ai-view .spirit-ai-answer{
+  display:block!important;align-self:flex-start!important;width:fit-content!important;max-width:min(820px,94%)!important;
+  margin:0 auto 0 0!important;padding:16px 19px!important;
+  border:1px solid rgba(170,207,160,.30)!important;border-left:3px solid #c4f36a!important;
+  border-radius:6px 18px 18px 18px!important;
+  background:linear-gradient(145deg,rgba(37,54,42,.98),rgba(25,38,30,.98))!important;
+  color:#f4f8ef!important;font-size:14px!important;line-height:1.78!important;
+  text-shadow:0 1px 1px rgba(0,0,0,.18)!important;
+  box-shadow:0 8px 26px rgba(0,0,0,.20)!important;overflow-wrap:anywhere!important;
+}
+#ai-view .ask-msg.own,
+#spirit-ai-view .spirit-ai-user{
+  display:block!important;align-self:flex-end!important;width:fit-content!important;max-width:min(760px,88%)!important;
+  margin:0 0 0 auto!important;padding:13px 17px!important;
+  border:1px solid rgba(196,243,106,.38)!important;border-radius:17px 17px 5px 17px!important;
+  background:linear-gradient(145deg,#344536,#29372c)!important;color:#f7faef!important;
+  font-size:14px!important;line-height:1.7!important;overflow-wrap:anywhere!important;
+  box-shadow:0 7px 22px rgba(0,0,0,.16)!important;
+}
+#ai-view .ai-thread,#spirit-ai-view .spirit-ai-thread{align-items:stretch!important;gap:16px!important}
+#ai-view .ask-msg:not(.own) p,#spirit-ai-view .spirit-ai-answer p,
+#ai-view .ask-msg:not(.own) li,#spirit-ai-view .spirit-ai-answer li,
+#ai-view .ask-msg:not(.own) strong,#spirit-ai-view .spirit-ai-answer strong{color:#f4f8ef!important}
+#ai-view .ask-msg:not(.own) h1,#ai-view .ask-msg:not(.own) h2,#ai-view .ask-msg:not(.own) h3,
+#spirit-ai-view .spirit-ai-answer h1,#spirit-ai-view .spirit-ai-answer h2,#spirit-ai-view .spirit-ai-answer h3{color:#d9f2b0!important}
+#ai-view .ask-msg:not(.own) a,#spirit-ai-view .spirit-ai-answer a{color:#d4f58c!important;text-decoration:underline;text-underline-offset:3px}
+#ai-view .ask-msg:not(.own) pre,#spirit-ai-view .spirit-ai-answer pre{background:#101a13!important;border:1px solid rgba(196,243,106,.18)!important;color:#f1f5ec!important}
+#ai-view .ask-msg:not(.own) :not(pre)>code,#spirit-ai-view .spirit-ai-answer :not(pre)>code{background:rgba(196,243,106,.12)!important;color:#e2ffad!important}
+#ai-view .ai-provider-stamp,#spirit-ai-view .ai-provider-stamp{color:#b8c8b4!important;border-top-color:rgba(220,240,210,.15)!important}
+@media(max-width:680px){#ai-view .ask-msg:not(.own),#spirit-ai-view .spirit-ai-answer{max-width:96%!important;padding:13px 14px!important;font-size:13px!important}#ai-view .ask-msg.own,#spirit-ai-view .spirit-ai-user{max-width:92%!important;padding:12px 14px!important}}
