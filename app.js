@@ -3449,9 +3449,7 @@ function renderSpiritAiView() {
     "aria-label": "Ask Spirit AI",
   }, "↗"));
   $("spirit-ai-view").replaceChildren(
-    el("div", { class: "spirit-ai-toolbar" },
-      el("div", { class: "spirit-ai-heading" }, el("h2", { text: "Ask anything" }), el("p", { class: "muted small", text: "Study, coding, explanations and everyday questions." })),
-      el("button", { class: "btn small ghost", type: "button", onclick: openSpiritAiSettings }, (state.ai.provider === "auto" ? (state.ai.groqConfigured && state.ai.geminiConfigured ? "Smart Auto · Groq + Gemini" : "Smart Auto") : state.ai.provider === "groq" ? "Groq selected" : "Gemini selected") + " · Settings")),
+    el("div", { class: "spirit-ai-toolbar", "aria-hidden": "true" }, el("span", { class: "spirit-ai-brand-mark", text: "✦" })),
     el("p", { class: "spirit-ai-disclosure", text: "Your provider choice is remembered. Smart Auto clearly labels any fallback. Avoid sharing sensitive information." }),
     el("div", { class: "ai-thread spirit-ai-thread", id: "spirit-ai-thread" }),
     el("div", { class: "spirit-ai-composer-wrap" }, fileRow, form));
@@ -3560,7 +3558,7 @@ async function refreshAi() {
     state.ai.configured = state.ai.groqConfigured || state.ai.geminiConfigured;
   } catch { state.ai.configured = false; }
   const accountStatus = $("account-ai-status");
-  if (accountStatus) accountStatus.textContent = state.ai.configured ? (state.ai.provider === "auto" ? "Smart Auto · Groq first" : state.ai.provider === "groq" ? "Groq connected" : "Gemini connected") + " · shared by all AI features" : "AI provider key not connected";
+  if (accountStatus) accountStatus.textContent = "Manage Groq and Gemini";
   if (state.tab === "ai" && state.channel) renderAiView();
   return state.ai.configured;
 }
@@ -3700,7 +3698,6 @@ $("account-settings-toggle").addEventListener("click", (event) => {
   menu.hidden = !open;
   $("account-settings-toggle").setAttribute("aria-expanded", String(open));
   if (open) {
-    $("account-ai-status").textContent = state.ai.configured ? "Gemini connected · all AI features" : "Gemini key not connected";
     menu.querySelector("[data-account-action='profile']")?.focus();
   }
 });
