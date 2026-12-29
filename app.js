@@ -921,7 +921,7 @@ function renderHeader() {
   const roomThemes = ["#65d6c8", "#b69cff", "#ff9c72", "#e4c76a", "#78b8ff", "#ef8fbd"];
   document.querySelector(".main")?.style.setProperty("--room-accent", roomThemes[Math.max(0, roomIndex) % roomThemes.length]);
   const special = state.workspace && { "spirit-ai": ["doom", "Spirit AI"], memories: ["camera", "Memories"], admin: ["🛠", "Admin panel"] }[state.view];
-  document.querySelector(".channel-header")?.classList.toggle("special-view-header", state.view === "spirit-ai" || state.view === "memories");
+  document.querySelector(".channel-header")?.classList.toggle("special-view-header", state.view === "spirit-ai" || state.view === "memories" || state.view === "admin");
   document.querySelector(".channel-title").hidden = !channel && !special;
   document.querySelector(".tabs").hidden = !channel;
   const toolbar = $("subject-toolbar");
@@ -2893,17 +2893,27 @@ async function shareAiAnswer(question, answer) {
 /* ---------- Admin panel: everything this workspace keeps in Supabase ---------- */
 
 async function openAdmin() {
-  if (state.role !== "admin") return;
+  if (state.role !== "admin" || !state.workspace) {
+    toast("Only workspace admins can open the admin panel.");
+    return;
+  }
   unsubscribe();
   clearReply();
   Object.assign(state, { view: "admin", channel: null, messages: [], files: [], reactions: [] });
   closePanels();
-  for (const id of ["empty-main", "chat-view", "files-view", "ai-view", "memories-view"]) $(id).hidden = true;
-  $("admin-view").hidden = false;
+  for (const id of ["empty-main", "chat-view", "files-view", "ai-view", "memories-view", "spirit-ai-view"]) $(id).hidden = true;
+  const panel = $("admin-view");
+  panel.hidden = false;
+  panel.scrollTop = 0;
+  panel.setAttribute("aria-busy", "true");
   renderSidebar();
   renderHeader();
-  $("admin-view").replaceChildren(el("p", { class: "loading", text: "Loading everything this workspace stores…" }));
-  await loadAdmin();
+  panel.replaceChildren(el("p", { class: "loading", text: "Loading workspace overview…" }));
+  try {
+    await loadAdmin();
+  } finally {
+    if (state.view === "admin" && state.workspace) panel.setAttribute("aria-busy", "false");
+  }
 }
 
 async function loadAdmin() {
@@ -2918,9 +2928,14 @@ async function loadAdmin() {
     ]);
     if (state.view === "admin" && state.workspace?.id === workspace.id) renderAdmin({ files, memories, messages, members, project });
   } catch (error) {
-    $("admin-view").replaceChildren(el("p", { class: "loading", text: `Couldn't load the admin panel: ${error.message}` }));
+    const panel = $("admin-view");
+    panel.replaceChildren(
+      el("div", { class: "admin-error", role: "alert" },
+        el("h3", { text: "Admin panel couldn't finish loading" }),
+        el("p", { text: error?.message || "Something went wrong while loading workspace data." }),
+        el("button", { class: "btn primary", type: "button", onclick: () => loadAdmin() }, "Try again"))
+    );
   }
-}
 
 function renderAdmin({ files, memories, messages, members, project }) {
   const latest = (rows) => rows.reduce((last, row) => (row.created_at > last ? row.created_at : last), "");
