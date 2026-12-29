@@ -279,7 +279,13 @@ function closeRecovery() {
 }
 
 $("forgot-password-link").addEventListener("click", openRecovery);
-$("recovery-back").addEventListener("click", closeRecovery);
+$("recovery-back").addEventListener("click", async () => {
+  if (passwordRecoveryInProgress) {
+    passwordRecoveryInProgress = false;
+    await supabase.auth.signOut();
+  }
+  closeRecovery();
+});
 
 $("recovery-action").addEventListener("click", async () => {
   const button = $("recovery-action");
