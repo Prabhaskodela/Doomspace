@@ -143,14 +143,14 @@ async function generate(client, workspaceId, prompt, signal, provider = "gemini"
 
 export async function askGemini(client, options) {
   const history = (options.history || []).map((item) => ({ role: item.role === "assistant" ? "model" : item.role, text: item.text }));
-  const result = await spiritAiRequest(client, { action: "workspace:chat", workspaceId: options.workspaceId, prompt: options.prompt, history, file: options.file || null, provider: options.provider || "gemini" });
-  if (!result.text?.trim()) throw new Error("Gemini returned an empty answer. Please try again."); return result.text.trim();
+  const result = await spiritAiRequest(client, { action: "workspace:chat", workspaceId: options.workspaceId, prompt: options.prompt, history, file: options.file || null, provider: options.provider || "groq" });
+  if (!result.text?.trim()) throw new Error("AI returned an empty answer. Please try again."); return result;
 }
 
 export async function summarizeFile(file, options) {
   const client = options.client, workspaceId = options.workspaceId, signal = options.signal;
   options.onStatus?.("Reading the file…");
-  const provider = options.provider || "gemini";
+  const provider = options.provider || "groq";
   if (file.type !== "application/pdf") {
     if (provider === "groq") throw new Error("Groq text models cannot analyze images. Select Gemini for image summaries.");
     if (!["image/png", "image/jpeg", "image/webp"].includes(file.type)) throw new Error("Gemini supports PDF, PNG, JPEG and WebP files.");
