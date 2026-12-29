@@ -1,4 +1,4 @@
-name: Build SpiritHUB Android app
+name: Build Doom Space Android app
 
 on:
   workflow_dispatch:
@@ -8,7 +8,7 @@ on:
       - "app.js"
       - "app.css"
       - "premium.css"
-      - "ai.js"
+      - "gemini.js"
       - "backup.js"
       - "spirit-ai.js"
       - "config.js"
@@ -22,7 +22,7 @@ on:
       - "app.js"
       - "app.css"
       - "premium.css"
-      - "ai.js"
+      - "gemini.js"
       - "backup.js"
       - "spirit-ai.js"
       - "config.js"
@@ -66,5 +66,5 @@ jobs:
       - name: Upload installable debug APK
         uses: actions/upload-artifact@v4
         with:
-          name: spirithub-android-debug-apk
+          name: doomspace-android-debug-apk
           path: mobile/android/app/build/
