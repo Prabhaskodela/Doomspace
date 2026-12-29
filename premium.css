@@ -2150,3 +2150,31 @@ html,body,.app{background:#101113!important;color:#f4f4f5!important}
     flex-basis:36px!important;width:36px!important;height:36px!important;min-width:36px!important;
   }
 }
+
+
+/* Compact right-side actions on Spirit AI and Memories headers. */
+.channel-header.special-view-header #members-toggle,
+.channel-header.special-view-header .members-toggle,
+.channel-header.special-view-header #notifications-btn{
+  width:34px!important;height:34px!important;min-width:34px!important;min-height:34px!important;
+  flex:0 0 34px!important;padding:0!important;border-radius:50%!important;
+}
+.channel-header.special-view-header #members-toggle .header-icon,
+.channel-header.special-view-header .members-toggle .header-icon,
+.channel-header.special-view-header #notifications-btn .header-icon,
+.channel-header.special-view-header #notifications-btn svg{
+  width:17px!important;height:17px!important;max-width:17px!important;max-height:17px!important;
+}
+@media(max-width:760px){
+ .channel-header.special-view-header #members-toggle,
+ .channel-header.special-view-header .members-toggle,
+ .channel-header.special-view-header #notifications-btn{
+  width:32px!important;height:32px!important;min-width:32px!important;min-height:32px!important;flex-basis:32px!important;
+ }
+ .channel-header.special-view-header #members-toggle .header-icon,
+ .channel-header.special-view-header .members-toggle .header-icon,
+ .channel-header.special-view-header #notifications-btn .header-icon,
+ .channel-header.special-view-header #notifications-btn svg{
+  width:16px!important;height:16px!important;max-width:16px!important;max-height:16px!important;
+ }
+}
