@@ -3501,6 +3501,9 @@ async function sendSpiritAi(prompt, file) {
         }
       } : undefined,
     });
+    answer.text = result.text;
+    answer.provider = result.provider;
+    answer.fallbackFrom = result.fallbackFrom || null;
   } catch (error) {
     answer.text = error.message || "Spirit AI couldn't answer right now.";
     answer.failed = true;
