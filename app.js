@@ -2816,7 +2816,6 @@ function renderAiThread() {
   const thread = threadFor(state.channel.id);
   if (!thread.length) {
     box.replaceChildren(el("div", { class: "ai-empty-state" },
-      el("span", { class: "ai-empty-mark", "aria-hidden": "true", text: "✦" }),
       el("h3", { text: "What are you working on?" }),
       el("p", { text: "Start a conversation with Ask AI. You can ask for a simple explanation, help debugging code, study notes or a fresh idea." })));
     return;
@@ -3450,7 +3449,6 @@ function renderSpiritAiView() {
   }, "↗"));
   $("spirit-ai-view").replaceChildren(
     el("div", { class: "spirit-ai-toolbar", "aria-hidden": "true" }, el("span", { class: "spirit-ai-brand-mark", text: "✦" })),
-    el("p", { class: "spirit-ai-disclosure", text: "Your provider choice is remembered. Smart Auto clearly labels any fallback. Avoid sharing sensitive information." }),
     el("div", { class: "ai-thread spirit-ai-thread", id: "spirit-ai-thread" }),
     el("div", { class: "spirit-ai-composer-wrap" }, fileRow, form));
   renderSpiritAiThread();
@@ -3462,9 +3460,8 @@ function renderSpiritAiThread() {
   if (!box || !workspace || state.view !== "spirit-ai") return;
   const thread = spiritAiThreadFor(workspace.id);
   if (!thread.length) {
-    box.replaceChildren(el("p", { class: "ai-empty" },
-      el("span", { "aria-hidden": "true", text: "✦" }),
-      "Ask a question or attach a Python problem screenshot. Spirit AI can explain the steps and write code. This chat is private on this device."));
+    box.replaceChildren(el("div", { class: "spirit-ai-empty-state" },
+      el("p", { text: "Start a conversation with Spirit AI. You can ask for a simple explanation, help debugging code, study notes or a fresh idea." })));
     return;
   }
   box.replaceChildren(...thread.map((message) => {
