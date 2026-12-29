@@ -281,6 +281,7 @@ Deno.serve(async (req) => {
   }
   if (autoMode && provider === "groq" && !fallbackFrom && (aiResponse.status === 429 || aiResponse.status >= 500) && savedSettings?.gemini_key_ciphertext) {
     fallbackFrom = "groq";
+    answeredBy = "gemini";
     const geminiKey = await decryptSecret(savedSettings, user.id, "gemini");
     try {
       aiResponse = await fetch("https://generativelanguage.googleapis.com/v1beta/models/" + model + ":generateContent", {
