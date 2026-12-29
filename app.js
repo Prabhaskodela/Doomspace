@@ -3231,6 +3231,7 @@ async function openSpiritAiSettings() {
     keyState.textContent = configured ? "A Gemini key is saved securely for your account. Enter a new key to replace it." : "No Gemini key is saved yet.";
     status.textContent = configured ? "Spirit AI is ready to use your saved key." : "Add your Gemini API key to enable Spirit AI.";
     state.spiritAiConfigured = configured;
+    state.ai.configured = configured;
   } catch (error) {
     status.className = "bad small";
     status.textContent = error.message || "Couldn't load Spirit AI settings.";
@@ -3245,6 +3246,7 @@ async function openSpiritAiSettings() {
         await removeSpiritAiKey(supabase);
         configured = false;
         state.spiritAiConfigured = false;
+        state.ai.configured = false;
         keyInput.value = "";
         keyState.textContent = "Your saved Gemini key has been removed.";
         status.textContent = "Spirit AI is disconnected.";
@@ -3277,6 +3279,7 @@ async function openSpiritAiSettings() {
     const result = await saveSpiritAiSettings(supabase, apiKey);
     configured = Boolean(result.configured);
     state.spiritAiConfigured = configured;
+    state.ai.configured = configured;
     keyInput.value = "";
     keyState.textContent = "Your Gemini key is saved securely for this account.";
     status.textContent = "Saved. You can now chat with Spirit AI.";
