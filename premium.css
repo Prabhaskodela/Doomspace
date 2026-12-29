@@ -2985,7 +2985,7 @@ html,body,.app{background:#101113!important;color:#f4f4f5!important}
   transform:translateX(-50%)!important;border-radius:12px!important;
   background-color:rgba(255,255,255,.76)!important;
   background-image:url("./assets/doom-space-logo.webp")!important;
-  background-position:center!important;background-size:29px 29px!important;background-repeat:no-repeat!important;
+  background-position:center!important;background-size:46px 46px!important;background-repeat:no-repeat!important;
   box-shadow:0 3px 10px rgba(58,103,128,.10),inset 0 1px 0 rgba(255,255,255,.95)!important;
 }
 .auth-card .google-auth{
