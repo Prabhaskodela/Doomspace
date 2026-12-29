@@ -1,6 +1,7 @@
 const allowedOrigins = new Set([
   "https://prabhaskodela.github.io",
   "https://spiritedworkspace.vercel.app",
+  "https://doomspace.vercel.app",
   "https://localhost",
   "capacitor://localhost",
   "http://localhost:8790",
