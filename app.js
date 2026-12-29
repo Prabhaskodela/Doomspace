@@ -3291,8 +3291,8 @@ async function openStudyHub() {
       workspace: state.workspace,
       user: state.user,
       channels,
-      activity,
-      resources,
+      activityItems: activity,
+      resourceItems: resources,
       onOpenChannel: (id) => { void openChannel(id); },
     }));
   };
