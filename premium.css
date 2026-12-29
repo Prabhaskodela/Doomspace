@@ -4766,3 +4766,158 @@ textarea,select{
   .sidebar,.members{background:#151617!important}
   .card{padding:28px 22px!important}
 }
+
+
+/* 2026-12-29 · monochrome charcoal refinement (no neon/green accents).
+   Spirit AI navigation button is deliberately left untouched. */
+:root{
+ --bg:#0c0d0e!important;--rail:#090a0b!important;--side:#131516!important;
+ --main:#17191a!important;--raised:#222526!important;
+ --line:rgba(225,230,235,.085)!important;
+ --text:#eff1f2!important;--muted:#a4aaae!important;--subtle:#747c81!important;
+ --pink:#c2c8cc!important;--violet:#9da6ac!important;--mint:#c2c8cc!important;
+ --amber:#b7bdc1!important;--danger:#c58f8f!important;
+ --shadow:0 24px 72px rgba(0,0,0,.58)!important;
+}
+html,body,#app{background:#0c0d0e!important;color:#eff1f2!important}
+body{background:radial-gradient(ellipse at 50% -24%,rgba(210,218,224,.045),transparent 48rem),#0c0d0e!important}
+a,.link{color:#c3c9cd!important}
+:focus-visible{outline:2px solid #9da6ac!important;outline-offset:2px}
+::selection{background:#aeb7bd35;color:#fff}
+
+/* Remove green, teal, lime and purple neon from shared controls. */
+.rail,.sidebar,.members{background:#111314!important}
+.main{background:#17191a!important}
+.channel-header,.ws-header,.me{background:#141617!important;border-color:#ffffff10!important}
+.rail-btn:not(.spirit-ai-link){
+ background:#222627!important;border:1px solid #ffffff0e!important;color:#c5cbcf!important;
+}
+.rail-btn:not(.spirit-ai-link):hover,.rail-btn:not(.spirit-ai-link).is-active{
+ background:#3a4044!important;border-color:#697278!important;color:#fff!important;
+}
+.memories-link,.memories-link.is-active{
+ background:#202425!important;border:1px solid #ffffff12!important;
+ color:#d7dcdf!important;box-shadow:none!important;
+}
+.channel.is-active{background:#ffffff0d!important;color:#f2f4f5!important}
+.channel:hover,.member:hover,.ws-name:hover{background:#ffffff08!important}
+.channel-sem,.badge{background:#ffffff0c!important;color:#c6cdd1!important}
+.dot,#ai-status[data-state=ready] .dot,#ai-status[data-state=off] .dot{
+ background:#aab2b7!important;box-shadow:none!important;
+}
+.btn,.tool,.icon-btn,.tab,.attach,.send,
+.account-settings-toggle,.account-settings-item,.add-semester{
+ color:#d9dddf!important;
+}
+.btn:not(.primary):not(.danger),.tool,.icon-btn,.tab,.attach,.add-semester{
+ background:#222627!important;border:1px solid #ffffff12!important;
+}
+.btn:not(.primary):not(.danger):hover,.tool:hover,.icon-btn:hover,.tab:hover,
+.attach:hover,.add-semester:hover{
+ background:#303638!important;border-color:#626b70!important;color:#fff!important;
+}
+.btn.primary,.send{
+ background:linear-gradient(145deg,#c4cbd0,#858f96)!important;
+ border:1px solid #d0d5d8!important;color:#111415!important;
+}
+.btn.primary:hover,.send:hover{background:#d1d6d9!important;filter:none}
+.btn.danger{background:#513737!important;border:1px solid #805858!important;color:#f0dddd!important}
+.input,textarea,select,.input:focus,textarea:focus,select:focus{
+ background:#101213!important;color:#eff1f2!important;border-color:#ffffff20!important;
+}
+.input:focus,textarea:focus,select:focus{
+ border-color:#879197!important;box-shadow:0 0 0 3px #aeb8be12!important;
+}
+.input::placeholder,input::placeholder,textarea::placeholder{color:#737b80!important}
+.field>span{color:#c7cdd0!important}
+.auth-password-toggle{color:#c5cbcf!important}
+.auth-password-toggle:hover{background:#ffffff0d!important;color:#fff!important}
+.center-screen{
+ background:radial-gradient(ellipse at 50% 0%,#b9c2c90b,transparent 35rem),#0c0d0e!important;
+}
+.card,.modal,dialog,.ws-menu,.picker,.account-settings,.settings-panel,.settings-card,.setting-card{
+ background:linear-gradient(145deg,#222627,#151718)!important;
+ border:1px solid #ffffff17!important;
+ box-shadow:0 24px 72px rgba(0,0,0,.6)!important;
+}
+.card{color:#eff1f2!important}
+.brand-script{color:#cbd1d4!important;text-shadow:none!important}
+.brand-hub{color:#cbd1d4!important;border-color:#ffffff35!important}
+.google-auth{background:#f0f1f2!important;color:#17191a!important}
+.auth-divider{color:#858d92!important}
+.invite-note{background:#ffffff08!important;border-color:#ffffff18!important;color:#d0d5d8!important}
+#ai-view,#spirit-ai-view,#memories-view,#study-hub-view,#admin-view{
+ background-color:#17191a!important;background-image:none!important;color:#e9edef!important;
+}
+#ai-view .ask-ai-composer,#spirit-ai-view .spirit-ai-form,
+#spirit-ai-view .spirit-ai-composer-wrap{
+ background:#202425!important;border-color:#ffffff17!important;
+}
+#ai-view .ask-msg:not(.is-user),#spirit-ai-view .spirit-ai-answer{
+ background:#202425!important;border-color:#ffffff10!important;color:#e5e9eb!important;
+}
+#ai-view .ask-msg.is-user,#spirit-ai-view .spirit-ai-user{
+ background:#303638!important;border-color:#ffffff14!important;color:#f0f2f3!important;
+}
+#ai-view .ask-ai-attach,#spirit-ai-view .spirit-ai-attach{
+ background:#303638!important;color:#e0e4e6!important;
+}
+#ai-view .ask-ai-attach:hover,#spirit-ai-view .spirit-ai-attach:hover{background:#41494d!important}
+#ai-view .md,#spirit-ai-view .md{color:#d7dcdf!important}
+#ai-view .md h1,#ai-view .md h2,#ai-view .md h3,
+#spirit-ai-view .md h1,#spirit-ai-view .md h2,#spirit-ai-view .md h3{color:#f1f3f4!important}
+#ai-view .md a,#spirit-ai-view .md a{color:#c6cdd1!important}
+.ai-check,.file-card,.file-summary,.file-icon,.empty-glyph{
+ background:#202425!important;border-color:#ffffff13!important;
+}
+.toast{background:#292e30!important;border-color:#ffffff1c!important;color:#f1f3f4!important}
+.reply-bar{background:#252a2c!important;border-color:#929ba0!important;color:#d5dade!important}
+.modal::backdrop,dialog::backdrop{background:rgba(0,0,0,.82)!important;backdrop-filter:blur(9px)}
+
+/* Account settings popover: detach from the narrow sidebar so it cannot be clipped. */
+.me{position:relative!important;overflow:visible!important}
+.account-settings{
+ position:fixed!important;right:18px!important;bottom:82px!important;left:auto!important;
+ z-index:9999!important;width:min(320px,calc(100vw - 32px))!important;
+ max-width:calc(100vw - 32px)!important;max-height:calc(100dvh - 112px)!important;
+ overflow-x:hidden!important;overflow-y:auto!important;overscroll-behavior:contain!important;
+ box-sizing:border-box!important;transform-origin:bottom right!important;
+}
+.account-settings-item{min-width:0!important}
+.account-settings-item>span:nth-child(2){min-width:0!important}
+.account-settings-item small{white-space:normal!important;overflow-wrap:anywhere!important}
+.account-settings-divider{background:#ffffff14!important}
+.account-settings-icon{
+ background:#ffffff0b!important;border:1px solid #ffffff18!important;color:#c4cbd0!important;
+}
+.account-settings-chevron{stroke:#929ba0!important}
+.account-settings-item.is-danger{color:#d0a1a1!important}
+.account-settings-item.is-danger .account-settings-icon{
+ background:#5a37370c!important;border-color:#8b626226!important;color:#d0a1a1!important;
+}
+@media(max-width:640px){
+ .account-settings{
+  right:12px!important;bottom:calc(76px + env(safe-area-inset-bottom))!important;
+  width:calc(100vw - 24px)!important;max-width:420px!important;
+  max-height:calc(100dvh - 100px - env(safe-area-inset-top))!important;
+ }
+}
+
+/* Settings dialogs stay fully inside the viewport, including long AI settings. */
+dialog,.modal{
+ box-sizing:border-box!important;width:min(520px,calc(100vw - 28px))!important;
+ max-width:calc(100vw - 28px)!important;max-height:calc(100dvh - 32px)!important;
+ margin:auto!important;overflow-x:hidden!important;overflow-y:auto!important;
+}
+dialog .spirit-ai-settings,.modal .spirit-ai-settings{
+ max-height:none!important;overflow:visible!important;
+}
+dialog .dialog-fields,.modal .dialog-fields,
+dialog .spirit-ai-settings,.modal .spirit-ai-settings{
+ min-width:0!important;max-width:100%!important;
+}
+dialog input,dialog textarea,dialog select,
+.modal input,.modal textarea,.modal select{max-width:100%!important;min-width:0!important}
+@media(max-width:480px){
+ dialog,.modal{padding:18px!important;width:calc(100vw - 20px)!important;max-width:calc(100vw - 20px)!important}
+}
