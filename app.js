@@ -948,7 +948,7 @@ function renderHeader() {
         onclick: openSpiritAiSettings,
       }, "⚙");
     }
-    channelTitle.insertBefore(spiritSettingsButton, channelTitle.firstChild);
+    $("members-toggle").before(spiritSettingsButton);
   } else {
     spiritSettingsButton?.remove();
   }
