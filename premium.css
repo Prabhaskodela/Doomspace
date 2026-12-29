@@ -2876,3 +2876,12 @@ html,body,.app{background:#101113!important;color:#f4f4f5!important}
 @media(prefers-reduced-motion:reduce){
   .auth-card *{transition:none!important}
 }
+
+
+/* Critical visibility fix: author styles must never override the HTML hidden state.
+   This keeps the workspace fully hidden until authentication succeeds. */
+#auth[hidden],
+#app[hidden],
+#setup[hidden]{
+  display:none!important;
+}
