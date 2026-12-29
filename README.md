@@ -52,7 +52,7 @@ Open http://localhost:8790.
 Ask AI, Spirit AI, and file summarisation all use the same Gemini connection.
 
 1. Open **Doom Space → Spirit AI → Settings**.
-2. Create a Gemini API key in [Google AI Studio](https://aistudio.google.com/app/apikey) and paste it into the settings.
+2. Create a Gemini or Groq API key in [Google AI Studio](https://aistudio.google.com/app/apikey) and paste it into the settings.
 3. Save the key. It is encrypted server-side and reused by all AI features.
 
 The Supabase `spirit-ai` Edge Function requires `SUPABASE_URL`, `SUPABASE_ANON_KEY` (or `SUPABASE_PUBLISHABLE_KEY`), `SUPABASE_SERVICE_ROLE_KEY`, and `SPIRIT_AI_ENCRYPTION_KEY` secrets. The existing `spirit_ai_settings` table stores each user's encrypted key; no new database migration is needed.
@@ -91,3 +91,7 @@ npm run build:debug
 
 - **Live app:** https://doomspace.vercel.app/
 - **Repository:** https://github.com/Prabhaskodela/Doomspace
+
+
+### AI providers
+Spirit AI, Ask AI and study summaries share one selected provider. Users can save both a Gemini key and a Groq key in **Spirit AI → Settings**, then switch between them. Keys are encrypted server-side in Supabase. Gemini supports image and scanned-PDF understanding; Groq currently handles text chat and text-based PDF summaries.
