@@ -2977,3 +2977,25 @@ html,body,.app{background:#101113!important;color:#f4f4f5!important}
  .auth-card .auth-card-heading h1{font-size:20px!important}
 }
 @media(prefers-reduced-motion:reduce){.auth-card *{transition:none!important}}
+
+
+/* Reference refinements: icon-only Google sign-in, compact logo badge and member icon. */
+.auth-card::before{
+  width:38px!important;height:38px!important;top:24px!important;left:50%!important;right:auto!important;
+  transform:translateX(-50%)!important;border-radius:12px!important;
+  background-color:rgba(255,255,255,.76)!important;
+  background-image:url("./assets/doom-space-logo.webp")!important;
+  background-position:center!important;background-size:29px 29px!important;background-repeat:no-repeat!important;
+  box-shadow:0 3px 10px rgba(58,103,128,.10),inset 0 1px 0 rgba(255,255,255,.95)!important;
+}
+.auth-card .google-auth{
+  display:flex!important;align-items:center!important;justify-content:center!important;
+  width:46px!important;height:46px!important;min-width:46px!important;padding:0!important;
+  margin:0 auto!important;border-radius:50%!important;
+  border:1px solid rgba(215,225,234,.9)!important;background:rgba(255,255,255,.7)!important;
+  box-shadow:0 3px 10px rgba(54,96,120,.07)!important;
+}
+.auth-card .google-auth:hover{background:#fff!important;transform:translateY(-1px)!important}
+.auth-card .google-mark{display:block!important;width:20px!important;height:20px!important;margin:0!important;
+  border-radius:0!important;background:transparent!important;color:inherit!important;font-size:0!important}
+.auth-card .auth-divider{margin:16px 0 13px!important}
