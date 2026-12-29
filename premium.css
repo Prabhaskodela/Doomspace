@@ -2004,3 +2004,56 @@ html,body,.app{background:#101113!important;color:#f4f4f5!important}
  overflow:hidden!important;text-overflow:ellipsis!important;min-width:0!important;
 }
 .ws-menu-workspace small{flex:0 0 auto!important;font-size:10px!important}
+
+/* Final navigation accents: distinct but coordinated with the charcoal + sage palette. */
+.channel-tree>.spirit-ai-link{
+  background:linear-gradient(110deg,#25352b,#202a24)!important;
+  border:1px solid #91b98a55!important;color:#dcebd8!important;
+}
+.channel-tree>.spirit-ai-link>span{
+  background:#344b38!important;border:1px solid #a8c99a66!important;color:#c7e4bd!important;
+}
+.channel-tree>.spirit-ai-link:hover,
+.channel-tree>.spirit-ai-link.is-active{
+  background:linear-gradient(110deg,#304735,#26362b)!important;
+  border-color:#a8c99a!important;color:#f0f8ed!important;
+  box-shadow:inset 3px 0 #a8c99a,0 6px 18px #0004!important;
+}
+.channel-tree>.memories-link{
+  background:linear-gradient(110deg,#26313a,#20272d)!important;
+  border:1px solid #8eabbc55!important;color:#dce8ef!important;
+}
+.channel-tree>.memories-link>span{
+  background:#344653!important;border:1px solid #9bb8c966!important;color:#c8e0ed!important;
+}
+.channel-tree>.memories-link:hover,
+.channel-tree>.memories-link.is-active{
+  background:linear-gradient(110deg,#30424d,#273640)!important;
+  border-color:#a5c4d4!important;color:#f0f8fc!important;
+  box-shadow:inset 3px 0 #a5c4d4,0 6px 18px #0004!important;
+}
+.channel-tree .channel.is-chit-chat{
+  border-color:#8fb9b044!important;
+}
+.channel-tree .channel.is-chit-chat:hover,
+.channel-tree .channel.is-chit-chat.is-active{
+  background:linear-gradient(110deg,#293c3a,#222d2c)!important;
+  border-color:#91c1b6!important;color:#e8f7f2!important;
+  box-shadow:inset 3px 0 #91c1b6,0 6px 18px #0004!important;
+}
+.channel-tree .channel.is-chit-chat .channel-link .hash{
+  color:#a9d3c8!important;
+}
+
+/* Keep the full workspace menu inside the sidebar instead of clipping its left edge. */
+.nav-brand .ws-menu{
+  left:12px!important;right:12px!important;
+  width:auto!important;max-width:none!important;
+  box-sizing:border-box!important;
+}
+@media(max-width:760px){
+  .nav-brand .ws-menu{
+    left:10px!important;right:10px!important;
+    width:auto!important;max-width:none!important;
+  }
+}
