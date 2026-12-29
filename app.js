@@ -3247,6 +3247,7 @@ async function openSpiritAiSettings() {
         configured = false;
         state.spiritAiConfigured = false;
         state.ai.configured = false;
+        if (state.tab === "ai" && state.channel) renderAiView();
         keyInput.value = "";
         keyState.textContent = "Your saved Gemini key has been removed.";
         status.textContent = "Spirit AI is disconnected.";
@@ -3280,6 +3281,7 @@ async function openSpiritAiSettings() {
     configured = Boolean(result.configured);
     state.spiritAiConfigured = configured;
     state.ai.configured = configured;
+    if (state.tab === "ai" && state.channel) renderAiView();
     keyInput.value = "";
     keyState.textContent = "Your Gemini key is saved securely for this account.";
     status.textContent = "Saved. You can now chat with Spirit AI.";
