@@ -2936,6 +2936,7 @@ async function loadAdmin() {
         el("button", { class: "btn primary", type: "button", onclick: () => loadAdmin() }, "Try again"))
     );
   }
+}
 
 function renderAdmin({ files, memories, messages, members, project }) {
   const latest = (rows) => rows.reduce((last, row) => (row.created_at > last ? row.created_at : last), "");
