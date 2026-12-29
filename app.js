@@ -1331,7 +1331,7 @@ function renderMessages(toBottom = false) {
   const hiddenIds = new Set(local.get(hiddenMessagesKey()) || []);
   const visibleMessages = state.messages.filter((message) => !hiddenIds.has(message.id));
   const nodes = [];
-  if (visibleMessages.length < PAGE_SIZE) {
+  if (!state.channel.course_code && visibleMessages.length < PAGE_SIZE) {
     nodes.push(el("div", { class: "channel-intro" },
       el("div", { class: "intro-hash", text: "💬", "aria-hidden": "true" }),
       el("h3", { text: `Welcome to ${channelDisplayName(state.channel.name)}${state.channel.course_code ? ` · ${state.channel.course_code}` : ""}` }),
