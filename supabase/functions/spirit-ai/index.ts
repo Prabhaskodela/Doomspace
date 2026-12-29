@@ -189,14 +189,16 @@ Deno.serve(async (req) => {
   if (!Array.isArray(memberships) || memberships.length === 0) return response(req, { error: "You don't have access to this workspace." }, 403);
 
   let savedSettings;
-  let geminiKey;
+  let provider;
+  let apiKey;
   try {
     savedSettings = await settingsRequest(user.id);
-    if (!savedSettings?.gemini_key_ciphertext) return response(req, { error: "Add your Gemini API key in Spirit AI settings to start chatting." }, 409);
-    geminiKey = await decryptSecret(savedSettings, user.id);
+    provider = body.provider === "groq" || body.provider === "gemini" ? body.provider : savedSettings?.ai_provider || "gemini";
+    if (!savedSettings?.[provider + "_key_ciphertext"]) return response(req, { error: "Add your " + provider + " API key in Spirit AI settings to start chatting." }, 409);
+    apiKey = await decryptSecret(savedSettings, user.id, provider);
   } catch (error) {
     console.error("Spirit AI credential lookup failed:", error instanceof Error ? error.message : "unknown error");
-    return response(req, { error: "Spirit AI couldn't load your securely saved key. Check its server configuration." }, 503);
+    return response(req, { error: "Spirit AI couldn't load your securely saved provider key. Check its server configuration." }, 503);
   }
 
   const history = Array.isArray(body.history) ? body.history.slice(-8) : [];
@@ -209,6 +211,7 @@ Deno.serve(async (req) => {
   const parts = [];
   const attachment = body.attachment;
   if (attachment !== null && attachment !== undefined) {
+    if (provider === "groq") return response(req, { error: "Groq currently supports text only here. Switch to Gemini to analyze image or scanned-PDF attachments." }, 415);
     if (!attachment || !allowedMimeTypes.has(attachment.mime) || !validBase64(attachment.data)) return response(req, { error: "Attach a PDF, PNG, JPEG, or WebP file up to 4 MB." }, 400);
     const fileBytes = Math.floor(attachment.data.length * 3 / 4) - (attachment.data.endsWith("==") ? 2 : attachment.data.endsWith("=") ? 1 : 0);
     if (fileBytes < 1 || fileBytes > maxFileBytes) return response(req, { error: "Spirit AI accepts files up to 4 MB for now." }, 413);
