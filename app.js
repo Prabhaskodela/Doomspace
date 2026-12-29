@@ -3257,7 +3257,7 @@ async function openSpiritAiSettings() {
     state.ai.groqConfigured = Boolean(saved.groqConfigured);
     providerSelect.value = state.ai.provider;
     configured = state.ai.groqConfigured || state.ai.geminiConfigured;
-    keyInput.placeholder = "Paste your " + (state.ai.provider === "groq" ? "Groq" : "Gemini") + " API key";
+    keyInput.placeholder = "Paste your " + (state.ai.provider === "gemini" ? "Gemini" : "Groq") + " API key";
     keyState.textContent = "Gemini: " + (state.ai.geminiConfigured ? "connected" : "not connected") + " · Groq: " + (state.ai.groqConfigured ? "connected" : "not connected");
     status.textContent = configured ? (state.ai.provider === "auto" ? "Smart Auto is ready. Groq is primary; Gemini is fallback." : state.ai.provider + " is ready to use.") : "Add a Groq or Gemini API key to enable AI.";
     state.spiritAiConfigured = configured;
@@ -3305,7 +3305,7 @@ async function openSpiritAiSettings() {
   body.append(el("div", { class: "spirit-ai-settings-actions" }, clearChat));
   providerSelect.addEventListener("change", () => {
     const selected = providerSelect.value;
-    keyInput.placeholder = "Paste your " + (selected === "groq" ? "Groq" : "Gemini") + " API key";
+    keyInput.placeholder = "Paste your " + (selected === "gemini" ? "Gemini" : "Groq") + " API key";
     keyState.textContent = selected === "groq"
       ? (state.ai.groqConfigured ? "A Groq key is saved securely." : "No Groq key saved yet.")
       : (state.ai.geminiConfigured ? "A Gemini key is saved securely." : "No Gemini key saved yet.");
@@ -3337,7 +3337,7 @@ async function openSpiritAiSettings() {
     if (state.tab === "ai" && state.channel) renderAiView();
     keyInput.value = "";
     keyState.textContent = "Gemini: " + (state.ai.geminiConfigured ? "connected" : "not connected") + " · Groq: " + (state.ai.groqConfigured ? "connected" : "not connected");
-    status.textContent = "Saved. " + state.ai.provider + " now powers shared AI features.";
+    status.textContent = "Saved. " + (state.ai.provider === "auto" ? "Smart Auto uses Groq first and Gemini as fallback." : state.ai.provider + " now powers shared AI features.");
     toast("AI provider settings saved");
   } catch (error) {
     status.className = "bad small";
@@ -3545,7 +3545,7 @@ async function refreshAi() {
     state.ai.configured = state.ai.groqConfigured || state.ai.geminiConfigured;
   } catch { state.ai.configured = false; }
   const accountStatus = $("account-ai-status");
-  if (accountStatus) accountStatus.textContent = state.ai.configured ? (state.ai.provider === "groq" ? "Groq" : "Gemini") + " connected · shared by all AI features" : "AI provider key not connected";
+  if (accountStatus) accountStatus.textContent = state.ai.configured ? (state.ai.provider === "auto" ? "Smart Auto · Groq first" : state.ai.provider === "groq" ? "Groq connected" : "Gemini connected") + " · shared by all AI features" : "AI provider key not connected";
   if (state.tab === "ai" && state.channel) renderAiView();
   return state.ai.configured;
 }
