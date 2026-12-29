@@ -2959,6 +2959,33 @@ function renderAiThread() {
   box.scrollTop = box.scrollHeight;
 }
 
+function aiTopicTokens(value) {
+  return new Set(String(value || "").toLowerCase().match(/[a-z0-9]{3,}/g) || []);
+}
+
+function relevantAiHistory(thread, prompt, limit) {
+  const clean = thread.filter((message) => !message.pending && !message.failed);
+  const lastUser = [...clean].reverse().find((message) => message.role === "user");
+  if (!lastUser) return [];
+  const followUp = /^(why|how|what about|and|also|then|continue|explain that|show me|give me an example|make it|do that)\\b/i.test(prompt.trim())
+    || aiTopicTokens(prompt).size <= 3;
+  const current = aiTopicTokens(prompt);
+  const previous = aiTopicTokens(lastUser.text);
+  const overlap = [...current].filter((token) => previous.has(token)).length;
+  if (!followUp && overlap === 0) return [];
+  return clean.slice(-limit).map((message) => ({ role: message.role, text: message.text }));
+}
+
+function relevantApprovedMemories(memories, prompt) {
+  const current = aiTopicTokens(prompt);
+  return memories.filter((memory) => {
+    const value = String(memory || "");
+    if (/\\b(prefer|preference|like|want|beginner|simple|concise|detailed|tone|language|explain)\\b/i.test(value)) return true;
+    const tokens = aiTopicTokens(value);
+    return [...tokens].some((token) => current.has(token));
+  }).slice(0, 8);
+}
+
 async function aiMessages(channel, question) {
   const files = state.channel?.id === channel.id ? state.files : [];
   const reading = files.filter((file) => state.aiPicked.has(file.id) && !file.archived_at);
@@ -2994,7 +3021,7 @@ async function askAi(question) {
   if (state.ai.configured === null) await refreshAi();
   if (!state.ai.configured) { toast("Connect an AI provider in Spirit AI settings first."); return openSpiritAiSettings(); }
   const channel = state.channel, thread = threadFor(channel.id);
-  const history = thread.filter((message) => !message.failed && !message.pending).slice(-4);
+  const history = relevantAiHistory(thread, question, 4);
   const answer = { role: "assistant", text: "", pending: true };
   thread.push({ role: "user", text: question }, answer); state.aiBusy = true; renderAiThread(); aiPet?.setMood("thinking");
   try {
@@ -3685,8 +3712,7 @@ async function sendSpiritAi(prompt, file) {
   const workspace = state.workspace;
   if (!workspace || state.view !== "spirit-ai" || state.spiritAiBusy) return;
   const thread = spiritAiThreadFor(workspace.id);
-  const history = thread.filter((message) => !message.pending && !message.failed).slice(-8)
-    .map((message) => ({ role: message.role, text: message.text }));
+  const history = relevantAiHistory(thread, prompt, 8);
   const userMessage = { role: "user", text: prompt, ...(file ? { attachmentName: file.name } : {}) };
   const answer = { role: "model", text: "", pending: true };
   thread.push(userMessage, answer);
@@ -3699,7 +3725,7 @@ async function sendSpiritAi(prompt, file) {
       history,
       file,
       provider: state.ai.provider || "gemini",
-      approvedMemories: (await supabase.from("spirit_ai_memories").select("memory").eq("user_id", state.user.id).order("created_at", { ascending: false }).limit(20)).data?.map((item) => item.memory) || [],
+      approvedMemories: relevantApprovedMemories((await supabase.from("spirit_ai_memories").select("memory").eq("user_id", state.user.id).order("created_at", { ascending: false }).limit(20)).data?.map((item) => item.memory) || [], prompt),
       onProgress: file ? ({ stage, percent = 0 }) => {
         const progress = Math.floor(percent / 5) * 5;
         const status = stage === "preparing"
