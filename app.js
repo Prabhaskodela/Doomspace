@@ -3557,7 +3557,6 @@ function renderSpiritAiView() {
     "aria-label": "Ask Spirit AI",
   }, "↗"));
   $("spirit-ai-view").replaceChildren(
-    el("div", { class: "spirit-ai-toolbar", "aria-hidden": "true" }, el("span", { class: "spirit-ai-brand-mark", text: "✦" })),
     el("div", { class: "ai-thread spirit-ai-thread", id: "spirit-ai-thread" }),
     el("div", { class: "spirit-ai-composer-wrap" }, fileRow, form));
   renderSpiritAiThread();
