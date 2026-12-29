@@ -3695,7 +3695,7 @@ function toggleMenu(open) {
   if (!open || !state.workspace) return;
   const admin = state.role === "admin";
   const owner = state.workspace.created_by === state.user.id;
-  const hiddenFor = { invite: false, admin: !admin, semester: !admin, channel: !admin, leave: owner, delete: !owner };
+  const hiddenFor = { workspace: false, invite: false, admin: !admin, semester: !admin, channel: !admin, leave: owner, delete: !owner };
   menu.querySelectorAll("button").forEach((button) => { button.hidden = hiddenFor[button.dataset.ws]; });
 }
 
@@ -3710,7 +3710,7 @@ workspaceMenu?.addEventListener("click", (event) => {
   const action = event.target.closest("button")?.dataset.ws;
   if (!action) return;
   toggleMenu(false);
-  ({ invite: showInvite, admin: openAdmin, semester: addSemester, channel: () => addChannel(null), leave: leaveWorkspace, delete: deleteWorkspace })[action]?.();
+  ({ workspace: editWorkspace, invite: showInvite, admin: openAdmin, semester: addSemester, channel: () => addChannel(null), leave: leaveWorkspace, delete: deleteWorkspace })[action]?.();
 });
 document.addEventListener("click", (event) => {
   const menu = $("ws-menu");
