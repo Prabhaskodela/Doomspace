@@ -2057,3 +2057,59 @@ html,body,.app{background:#101113!important;color:#f4f4f5!important}
     width:auto!important;max-width:none!important;
   }
 }
+
+
+/* Workspace settings entry and refined charcoal navigation buttons. */
+.channel-tree>.memories-link,
+.channel-tree>.memories-link>span,
+.channel-tree>.memories-link:hover,
+.channel-tree>.memories-link.is-active,
+.channel-tree .channel.is-chit-chat,
+.channel-tree .channel.is-chit-chat:hover,
+.channel-tree .channel.is-chit-chat.is-active{
+  background:#292a2e!important;border-color:#ffffff25!important;color:#e4e5e7!important;
+  box-shadow:none!important;
+}
+.channel-tree>.memories-link>span{background:#38393e!important;color:#f0f1f2!important}
+.channel-tree>.memories-link:hover,
+.channel-tree>.memories-link.is-active,
+.channel-tree .channel.is-chit-chat:hover,
+.channel-tree .channel.is-chit-chat.is-active{
+  background:#383a3f!important;border-color:#aeb1b8!important;color:#fff!important;
+  box-shadow:inset 3px 0 #aeb1b8!important;
+}
+.channel-tree .channel.is-chit-chat .channel-link .hash{color:#d4d6da!important}
+
+/* Workspace menu rows use consistent icon tiles and spacing. */
+.nav-brand .ws-menu .ws-menu-item{
+  display:flex!important;align-items:center!important;gap:10px!important;
+  min-height:40px!important;padding:7px 10px!important;
+  border:1px solid transparent!important;border-radius:9px!important;
+}
+.ws-action-icon{
+  display:grid!important;place-items:center!important;flex:0 0 28px!important;
+  width:28px!important;height:28px!important;border:1px solid #ffffff16!important;
+  border-radius:8px!important;background:#303236!important;color:#c8cbd0!important;
+}
+.ws-action-icon svg{width:16px!important;height:16px!important;fill:none!important;stroke:currentColor!important;stroke-width:1.65!important;stroke-linecap:round!important;stroke-linejoin:round!important}
+.nav-brand .ws-menu .ws-menu-item:hover .ws-action-icon{background:#414348!important;border-color:#ffffff30!important}
+.nav-brand .ws-menu .ws-menu-item.danger{color:#e5a4a7!important}
+.nav-brand .ws-menu .ws-menu-item.danger .ws-action-icon{color:#e5a4a7!important;background:#3a292c!important;border-color:#8d4e5540!important}
+
+/* Keep both popovers fully inside their own sidebar, with no clipped left edge. */
+.me{overflow:visible!important;z-index:80!important}
+.account-settings{
+  left:0!important;right:auto!important;
+  width:min(280px,calc(100vw - 32px))!important;
+  max-width:calc(100% + 180px)!important;
+  box-sizing:border-box!important;
+  transform-origin:bottom left!important;
+}
+.account-settings-item{grid-template-columns:38px minmax(0,1fr) 16px!important;gap:10px!important;min-height:54px!important}
+.account-settings-icon{width:34px!important;height:34px!important;border-radius:11px!important;background:#292d31!important;border-color:#ffffff20!important;color:#d4d8dc!important}
+.account-settings-icon svg{width:19px!important;height:19px!important;stroke-width:1.65!important}
+.account-settings-item:hover .account-settings-icon{background:#383c41!important;border-color:#ffffff38!important;color:#fff!important}
+.account-settings-item.is-danger .account-settings-icon{background:#39292c!important;border-color:#8d4e5540!important;color:#e5a4a7!important}
+@media(max-width:640px){
+  .account-settings{left:0!important;right:auto!important;width:min(280px,calc(100vw - 28px))!important;max-width:calc(100vw - 28px)!important}
+}
