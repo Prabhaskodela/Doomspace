@@ -3973,3 +3973,53 @@ html,body{
   #app .main>.channel-header{flex-basis:76px!important;min-height:76px!important;height:76px!important;padding:7px 10px!important}
   #app #chat-view>.composer{width:calc(100% - 16px)!important;margin:0 auto max(9px,env(safe-area-inset-bottom))!important}
 }
+
+/* Refined message interactions: hover the message content, not the full row. */
+#chat-view .messages>.message,
+#chat-view .messages>.message:hover,
+#chat-view .messages>.message.is-selected{
+  background:transparent!important;
+  border-color:transparent!important;
+  box-shadow:none!important;
+}
+#chat-view .message .msg-content-row{
+  border-radius:15px;
+  transition:background-color .16s ease,transform .16s ease;
+}
+#chat-view .message:not(.own) .msg-content-row{
+  padding:1px 5px 1px 0;
+}
+#chat-view .message .msg-body,
+#chat-view .message .file-card,
+#chat-view .message .quote{
+  transition:border-color .16s ease,background-color .16s ease,box-shadow .16s ease,transform .16s ease;
+}
+#chat-view .message:not(.own):hover .msg-body,
+#chat-view .message:not(.own):focus-within .msg-body{
+  border-color:#b9c8b04d!important;
+  box-shadow:0 5px 18px #00000020!important;
+}
+#chat-view .message.own:hover .msg-body,
+#chat-view .message.own:focus-within .msg-body{
+  border-color:#c8b7e8a0!important;
+  box-shadow:0 5px 18px #00000024!important;
+}
+#chat-view .message:hover .msg-menu-trigger,
+#chat-view .message:focus-within .msg-menu-trigger{
+  opacity:1!important;visibility:visible!important;
+}
+#chat-view .message .msg-menu-trigger{
+  transition:opacity .14s ease,background-color .14s ease,transform .14s ease!important;
+}
+#chat-view .message .msg-menu-trigger:hover{
+  transform:translateY(-1px);
+}
+#chat-view .message .reactions .reaction{
+  transition:transform .14s ease,border-color .14s ease,background-color .14s ease!important;
+}
+#chat-view .message .reactions .reaction:hover{
+  transform:translateY(-1px);
+}
+@media(hover:none){
+  #chat-view .message .msg-menu-trigger{opacity:1!important;visibility:visible!important}
+}
