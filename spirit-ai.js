@@ -79,14 +79,18 @@ export async function spiritAiRequest(client, payload, { signal, onProgress } = 
     attachment = { name: file.name, mime, data: encoded };
   }
   const { file, ...requestPayload } = payload;
-  const result = await postWithProgress(
+  const request = () => postWithProgress(
     SUPABASE_URL + "/functions/v1/spirit-ai",
     data.session.access_token,
     { ...requestPayload, attachment },
     signal,
     attachment ? onProgress : undefined,
   );
-  return result;
+  try { return await request(); }
+  catch (error) {
+    if (signal?.aborted || !String(error?.message || "").startsWith("Could not reach Spirit AI")) throw error;
+    return request(); // one safe retry; the UI keeps the same pending message pair
+  }
 }
 
 export async function askSpiritAi(client, { workspaceId, prompt, history = [], file = null, approvedMemories = [], provider = "groq", signal, onProgress }) {
