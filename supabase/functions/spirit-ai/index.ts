@@ -55,9 +55,10 @@ async function encryptSecret(secret, userId) {
   const encrypted = await crypto.subtle.encrypt({ name: "AES-GCM", iv, additionalData: new TextEncoder().encode(userId) }, key, new TextEncoder().encode(secret));
   return { ciphertext: encodeBase64(new Uint8Array(encrypted)), iv: encodeBase64(iv) };
 }
-async function decryptSecret(row, userId) {
+async function decryptSecret(row, userId, provider = "gemini") {
   const key = await encryptionKey();
-  const clear = await crypto.subtle.decrypt({ name: "AES-GCM", iv: decodeBase64(row.gemini_key_iv), additionalData: new TextEncoder().encode(userId) }, key, decodeBase64(row.gemini_key_ciphertext));
+  const prefix = provider === "groq" ? "groq" : "gemini";
+  const clear = await crypto.subtle.decrypt({ name: "AES-GCM", iv: decodeBase64(row[prefix + "_key_iv"]), additionalData: new TextEncoder().encode(userId) }, key, decodeBase64(row[prefix + "_key_ciphertext"]));
   return new TextDecoder().decode(clear);
 }
 function backendHeaders() {
@@ -74,6 +75,11 @@ async function settingsRequest(userId, method = "GET", row = null) {
     headers.Prefer = "resolution=merge-duplicates,return=minimal";
     const result = await fetch(url, { method: "POST", headers: { ...headers, Prefer: headers.Prefer }, body: JSON.stringify(row) });
     if (!result.ok) throw new Error("Couldn't save your private Spirit AI settings.");
+    return;
+  }
+  if (method === "PATCH") {
+    const result = await fetch(url, { method: "PATCH", headers: { ...headers, Prefer: "return=minimal" }, body: JSON.stringify(row) });
+    if (!result.ok) throw new Error("Could not update private AI settings.");
     return;
   }
   if (method === "DELETE") {
@@ -116,7 +122,7 @@ Deno.serve(async (req) => {
     try {
       if (action === "settings:get") {
         const row = await settingsRequest(user.id);
-        return response(req, { configured: Boolean(row?.gemini_key_ciphertext) });
+        return response(req, { configured: Boolean(row?.gemini_key_ciphertext || row?.groq_key_ciphertext), geminiConfigured: Boolean(row?.gemini_key_ciphertext), groqConfigured: Boolean(row?.groq_key_ciphertext), provider: row?.ai_provider || "gemini" });
       }
       if (action === "settings:save") {
         const apiKey = typeof body.apiKey === "string" ? body.apiKey.trim() : "";
