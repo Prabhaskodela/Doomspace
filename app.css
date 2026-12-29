@@ -1589,3 +1589,62 @@ a,.link{color:#a7ddcb}
 .channel-tree .channel.is-chit-chat .channel-group-logo{
   border-color:#83a9c97d!important;background:#83a9c928!important;color:#d5eafa!important;
 }
+
+
+/* Admin panel layout hardening: keep the full workspace canvas usable on every screen. */
+.main > .admin {
+  display: block;
+  flex: 1 1 0;
+  width: 100%;
+  min-width: 0;
+  min-height: 0;
+  max-width: 100%;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: clamp(14px, 2.2vw, 28px);
+}
+.admin > .files-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 14px;
+  width: 100%;
+  margin-bottom: 18px;
+}
+.admin > .files-top > div:first-child { min-width: 0; }
+.admin > .files-top h3 { margin: 0 0 5px; }
+.admin .tiles {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 145px), 1fr));
+  width: 100%;
+  gap: 12px;
+}
+.admin section { min-width: 0; }
+.admin .table-wrap {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: auto;
+  overscroll-behavior-inline: contain;
+  -webkit-overflow-scrolling: touch;
+}
+.admin table { min-width: 640px; }
+.admin .admin-note { max-width: 78ch; padding-bottom: 10px; }
+.admin-error {
+  max-width: 620px;
+  margin: clamp(20px, 5vh, 56px) auto;
+  padding: 22px;
+  border: 1px solid #e39a8b35;
+  border-radius: 16px;
+  background: #e39a8b0b;
+}
+.admin-error h3 { margin: 0 0 8px; }
+.admin-error p { color: var(--muted); overflow-wrap: anywhere; }
+@media (max-width: 760px) {
+  .main > .admin { padding: 14px 12px max(24px, env(safe-area-inset-bottom)); }
+  .admin > .files-top { align-items: stretch; }
+  .admin .tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .admin .tile { min-width: 0; padding: 11px; }
+  .admin .tile strong { font-size: 19px; }
+  .admin table { min-width: 600px; }
+}
