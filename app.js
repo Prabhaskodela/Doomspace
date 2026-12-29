@@ -3256,7 +3256,7 @@ function openSpiritAi() {
   if (!state.workspace) return;
   unsubscribe();
   clearReply();
-  Object.assign(state, { view: "spirit-ai", channel: null, messages: [], files: [], reactions: [], spiritAiSubject: "" });
+  Object.assign(state, { view: "spirit-ai", channel: null, messages: [], files: [], reactions: [] });
   closePanels();
   $("empty-main").hidden = true;
   $("chat-view").hidden = true;
@@ -3630,27 +3630,26 @@ function renderSpiritAiView() {
     type: "submit",
     "aria-label": "Ask Spirit AI",
   }, "↗"));
-  const subjectSelect = el("select", {
-    class: "spirit-ai-subject-select",
-    "aria-label": "Choose a subject for Spirit AI",
-    onchange: (event) => { state.spiritAiSubject = event.target.value; },
-  }, el("option", { value: "", text: "All subjects" }),
-  ...orderedChannels().map((channel) => el("option", { value: channel.name, text: channel.name })));
-  const studyModes = el("div", { class: "spirit-ai-study-modes", "aria-label": "Study tools" }, subjectSelect,
-    el("span", { class: "spirit-ai-modes-label", text: "STUDY TOOLS" }),
-    ...[
-      ["Exam prep", "Create a focused exam preparation guide for the relevant subject. Include the most important concepts, likely exam-style questions, common mistakes, a short revision plan, and clear beginner-friendly explanations."],
-      ["Flashcards", "Create 12 useful revision flashcards for the relevant subject. Format each as a numbered FRONT (question or term) and BACK (concise answer). Cover core concepts and progressively harder recall."],
-      ["Quiz me", "Create a 10-question interactive-style practice quiz for the relevant subject. Use a mix of multiple choice and short answer. Put the answer key and explanations after all questions so I can try first."],
-      ["Study notes", "Create structured, exam-ready study notes for the relevant subject. Include definitions, key points, examples, and a concise last-minute revision summary."]
-    ].map(([label, prompt]) => el("button", {
-      class: "spirit-ai-mode-button",
-      type: "button",
-      onclick: () => {
-        if (state.spiritAiBusy) return;
-        sendSpiritAi(prompt, null);
-      }
-    }, label)));
+  const studyModes = el("section", { class: "spirit-ai-study-modes", "aria-label": "Quick start prompts" },
+    el("div", { class: "spirit-ai-prompts-heading" },
+      el("span", { class: "spirit-ai-modes-label", text: "QUICK START" }),
+      el("p", { text: "Choose a starting point, or type your own question below." })),
+    el("div", { class: "spirit-ai-prompt-grid" },
+      ...[
+        ["✦", "Exam preparation", "Build a focused revision plan and practise key concepts.", "Create a focused exam preparation guide for my current learning workspace. Include the most important concepts, likely exam-style questions, common mistakes, a short revision plan, and clear beginner-friendly explanations."],
+        ["▤", "Study notes", "Turn a topic into clear, exam-ready notes.", "Create structured, exam-ready study notes based on my current learning workspace. Include definitions, key points, examples, and a concise last-minute revision summary."]
+      ].map(([icon, label, description, prompt]) => el("button", {
+        class: "spirit-ai-mode-button",
+        type: "button",
+        onclick: () => {
+          if (state.spiritAiBusy) return;
+          sendSpiritAi(prompt, null);
+        }
+      }, el("span", { class: "spirit-ai-mode-icon", "aria-hidden": "true", text: icon }),
+      el("span", { class: "spirit-ai-mode-copy" },
+        el("strong", { text: label }),
+        el("small", { text: description })),
+      el("span", { class: "spirit-ai-mode-arrow", "aria-hidden": "true", text: "↗" })))));
   $("spirit-ai-view").replaceChildren(
     el("div", { class: "ai-thread spirit-ai-thread", id: "spirit-ai-thread" }),
     el("div", { class: "spirit-ai-composer-wrap" }, studyModes, fileRow, form));
@@ -3688,7 +3687,7 @@ async function sendSpiritAi(prompt, file) {
   const workspace = state.workspace;
   if (!workspace || state.view !== "spirit-ai" || state.spiritAiBusy) return;
   const thread = spiritAiThreadFor(workspace.id);
-  const workspaceContext = `Workspace: ${workspace.name}. Available class subjects: ${orderedChannels().map((channel) => channel.name).join(", ") || "not configured"}. Subject focus: ${state.spiritAiSubject || "all subjects"}. Give examples and revision guidance that fit this learning workspace and selected subject.`;
+  const workspaceContext = `Workspace: ${workspace.name}. Available class subjects: ${orderedChannels().map((channel) => channel.name).join(", ") || "not configured"}. Give examples and revision guidance that fit this learning workspace and its class subjects.`;
   const contextualPrompt = workspaceContext + "\\n\\nUser request: " + prompt;
   const history = thread.filter((message) => !message.pending && !message.failed).slice(-8)
     .map((message) => ({ role: message.role, text: message.text }));
