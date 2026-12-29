@@ -1,13 +1,13 @@
 # Repository structure
 
-Spirit is a static-first web application with an optional Capacitor Android wrapper and a Supabase backend. The repository keeps the web entry point at the root deliberately: GitHub Pages, the installed PWA, the service worker, and the Android packaging script all rely on these paths.
+Doom Space is a static-first web application with an optional Capacitor Android wrapper and a Supabase backend. The repository keeps the web entry point at the root deliberately: GitHub Pages, the installed PWA, the service worker, and the Android packaging script all rely on these paths.
 
 ## Top-level layout
 
 | Path | Purpose |
 | --- | --- |
 | `index.html` | Canonical web application entry point |
-| `app.js`, `ai.js`, `backup.js`, `pet.js`, `spirit-ai.js` | Browser application modules |
+| `app.js`, `gemini.js`, `backup.js`, `pet.js`, `spirit-ai.js` | Browser application modules |
 | `app.css`, `premium.css` | Application styles |
 | `config.js` | Public Supabase project configuration |
 | `assets/` | Web icons and brand assets |
@@ -17,7 +17,7 @@ Spirit is a static-first web application with an optional Capacitor Android wrap
 | `sw.js`, `manifest.json` | PWA installation and offline shell |
 | `supabase/` | Database schema, ordered SQL updates, and Edge Functions |
 | `mobile/` | Capacitor configuration, Android project, and packaging scripts |
-| `setup/` | Platform-specific local setup helpers |
+
 | `scripts/` | Repository validation and maintenance scripts |
 | `docs/` | Project and contributor documentation |
 | `.github/workflows/` | CI workflows |
