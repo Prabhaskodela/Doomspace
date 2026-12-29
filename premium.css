@@ -4583,3 +4583,186 @@ html,body{
  #ai-view .ask-msg.md pre,#spirit-ai-view .spirit-ai-answer pre{padding:12px!important}
  #ai-view .ask-msg.md pre code,#spirit-ai-view .spirit-ai-answer pre code{font-size:11.5px!important}
 }
+
+
+/* =========================================================
+   DOOMSPACE · PREMIUM CHARCOAL SYSTEM
+   Global visual refresh. The Spirit AI navigation button is
+   intentionally excluded and keeps its existing treatment.
+   ========================================================= */
+:root{
+  color-scheme:dark;
+  --bg:#101112;
+  --rail:#0b0c0d;
+  --side:#151617;
+  --main:#191a1b;
+  --raised:#222425;
+  --line:rgba(225,230,235,.09);
+  --text:#f2f3f4;
+  --muted:#a7aaad;
+  --subtle:#777c80;
+  --pink:#c4c9ce;
+  --violet:#929ba4;
+  --mint:#d4d9dd;
+  --amber:#c9bfae;
+  --danger:#d99b9b;
+  --shadow:0 24px 70px rgba(0,0,0,.48);
+}
+html,body{background:#101112!important;color:var(--text)}
+body{
+  background:
+    radial-gradient(ellipse at 50% -24%,rgba(190,198,207,.055),transparent 48rem),
+    #101112!important;
+}
+::selection{background:rgba(190,200,210,.25);color:#fff}
+:focus-visible{outline-color:#c7cdd2!important}
+a{color:#d5dbe0}
+.muted,.small{color:var(--muted)}
+
+/* Auth, setup and login */
+.center-screen{
+  background:
+    radial-gradient(ellipse at 50% 0%,rgba(180,190,200,.075),transparent 34rem),
+    linear-gradient(145deg,#101112,#0b0c0d 72%)!important;
+}
+.card{
+  background:linear-gradient(145deg,#202223,#171819 70%)!important;
+  border:1px solid rgba(225,230,235,.13)!important;
+  border-radius:22px!important;
+  box-shadow:0 28px 90px rgba(0,0,0,.5),inset 0 1px rgba(255,255,255,.035)!important;
+}
+.card h1{color:#f4f5f6}
+.card p,.auth-switch,.steps{color:#aeb2b6}
+.brand-script{color:#d6d9dc;text-shadow:0 0 20px rgba(220,225,230,.12)}
+.brand-hub{border-color:#aeb6bd55;color:#d1d6da}
+.input, input:not([type=checkbox]):not([type=radio]):not([type=file]),
+textarea,select{
+  background:#111314!important;
+  color:#f0f2f3!important;
+  border:1px solid rgba(220,226,232,.14)!important;
+  border-radius:11px;
+}
+.input:focus,input:focus,textarea:focus,select:focus{
+  border-color:rgba(205,214,222,.48)!important;
+  box-shadow:0 0 0 3px rgba(190,200,210,.08)!important;
+  outline:0;
+}
+.input::placeholder,input::placeholder,textarea::placeholder{color:#747a7f}
+.field>span{color:#d0d3d6}
+.auth-password-toggle{color:#d4d8dc}
+.auth-password-toggle:hover{color:#fff;background:#ffffff0d}
+.google-auth{background:#f1f2f3!important;color:#17191a!important;border:1px solid #e4e6e8!important}
+.google-auth:hover{background:#fff!important}
+.auth-divider{color:#858b90}
+.invite-note{background:#c6cdd308;border-color:#c6cdd32a;color:#d1d6da}
+
+/* Workspace frame and navigation */
+.rail{background:#0b0c0d!important;border-right:1px solid rgba(230,235,240,.055)}
+.sidebar,.members{background:#151617!important}
+.main{background:#191a1b!important}
+.ws-header,.channel-header{border-color:var(--line)!important}
+.ws-name,.channel-title,.channel-intro h3{color:#f0f2f3}
+.ws-name:hover,.member:hover,.channel:hover{background:rgba(225,230,235,.055)!important}
+.ws-menu,.picker,.sticker-picker{background:#202223!important;border-color:rgba(225,230,235,.13)!important}
+.ws-menu button:hover,.picker button:hover{background:#ffffff12!important}
+.category-head,.members-head{color:#858b90}
+.channel{color:#aeb3b7}
+.channel.is-active{background:rgba(190,200,210,.105)!important;color:#f2f3f4!important}
+.channel-sem{background:#c6cdd312!important;color:#d2d7db!important}
+.rail-btn:not(.spirit-ai-link):not(.add):not(.join){
+  background:#242728!important;color:#d0d5d9!important;
+  border:1px solid rgba(230,235,240,.075);
+}
+.rail-btn:not(.spirit-ai-link):not(.add):not(.join):hover,
+.rail-btn:not(.spirit-ai-link):not(.add):not(.join).is-active{
+  background:#41474c!important;color:#fff!important;
+}
+.me{background:#111314!important;border-color:var(--line)!important}
+.avatar{filter:saturate(.55)}
+.storage-track{background:#303437}
+#storage-fill{background:linear-gradient(90deg,#7f898f,#c4cbd0)!important}
+
+/* Buttons and interactive surfaces — preserve Spirit AI link */
+.btn:not(.spirit-ai-link),button:not(.spirit-ai-link):not(.google-auth):not(.auth-password-toggle){
+  transition:background .18s ease,border-color .18s ease,color .18s ease,transform .18s ease;
+}
+.btn:not(.primary):not(.danger){
+  background:#252829!important;border-color:rgba(225,230,235,.12)!important;color:#e2e5e7!important;
+}
+.btn:not(.primary):not(.danger):hover{background:#303436!important;border-color:#687178!important}
+.btn.primary,.send{
+  background:linear-gradient(135deg,#d8dde1,#929ba2)!important;
+  color:#171a1c!important;border:1px solid #e2e6e9!important;
+}
+.btn.primary:hover,.send:hover{filter:brightness(1.08)}
+.btn.danger{background:#704747!important;color:#fff!important}
+.btn.ghost,.link{color:#cbd1d5}
+.icon-btn,.tool{color:#aeb4b8}
+.icon-btn:hover,.tool:hover{background:#ffffff12!important;color:#fff}
+.tab,.tabs{background:#111314!important}
+.tab.is-active{background:#303436!important;color:#f4f5f6!important}
+.composer{background:#222526!important;border-color:rgba(225,230,235,.12)!important}
+.attach{background:#34393c!important;color:#d2d7da!important}
+.attach:hover{background:#41484c!important;color:#fff!important}
+
+/* AI, memories, study hub and account/settings panels */
+#ai-view,#spirit-ai-view,#memories-view,#study-hub-view,
+#admin-view,[id*="settings"],[class*="settings-panel"],
+.settings-panel,.settings-card,.setting-card,.ai-settings{
+  color:#e8eaec;
+}
+#ai-view .ask-ai-composer,#spirit-ai-view .spirit-ai-form,
+#spirit-ai-view .spirit-ai-composer-wrap{
+  background:#202324!important;border-color:rgba(225,230,235,.13)!important;
+}
+#ai-view .ask-msg,#spirit-ai-view .spirit-ai-answer,
+#ai-view .ai-thread,#spirit-ai-view .spirit-ai-thread{
+  color:#e8eaec;
+}
+#ai-view .ask-msg:not(.is-user),#spirit-ai-view .spirit-ai-answer{
+  background:#222526!important;border-color:rgba(225,230,235,.09)!important;
+}
+#ai-view .ask-msg.is-user,#spirit-ai-view .spirit-ai-user{
+  background:#303638!important;border-color:rgba(225,230,235,.12)!important;
+}
+#ai-view button:not(.spirit-ai-link),#spirit-ai-view button:not(.spirit-ai-link){
+  border-color:rgba(225,230,235,.12);
+}
+#ai-view .ask-ai-attach,#spirit-ai-view .spirit-ai-attach{
+  background:#343a3d!important;color:#e3e7e9!important;
+}
+#ai-view .ask-ai-attach:hover,#spirit-ai-view .spirit-ai-attach:hover{
+  background:#454d51!important;
+}
+#ai-view .ai-provider-stamp,#spirit-ai-view .ai-provider-stamp{color:#92999e}
+#ai-view .md,#spirit-ai-view .md{color:#d9dde0}
+#ai-view .md h1,#ai-view .md h2,#ai-view .md h3,
+#spirit-ai-view .md h1,#spirit-ai-view .md h2,#spirit-ai-view .md h3{color:#f0f2f3}
+
+/* Dialogs, menus, cards, toasts and file surfaces */
+.modal,dialog{
+  background:linear-gradient(145deg,#252829,#17191a)!important;
+  color:#f0f2f3!important;border:1px solid rgba(225,230,235,.14)!important;
+  box-shadow:var(--shadow)!important;
+}
+.modal::backdrop,dialog::backdrop{background:rgba(3,4,5,.78)!important;backdrop-filter:blur(8px)}
+.ai-check,.file-card,.file-summary,.file-icon,.empty-glyph{
+  background:#202425!important;border-color:rgba(225,230,235,.11)!important;
+}
+.file-card{box-shadow:0 8px 24px rgba(0,0,0,.12)}
+.toast{background:#292e31!important;border-color:rgba(225,230,235,.16)!important;color:#f3f5f6!important}
+.empty-main h2,.files-top h3{color:#f0f2f3}
+.empty-glyph{color:#d2d8dc!important}
+.reply-bar{background:#303639!important;border-color:#aeb8bf!important;color:#e0e5e8!important}
+.badge{background:#c4cbd015!important;color:#d3d8dc!important}
+
+/* Refined scrollbars and mobile surfaces */
+*{scrollbar-color:#4b5358 #17191a;scrollbar-width:thin}
+*::-webkit-scrollbar{width:8px;height:8px}
+*::-webkit-scrollbar-track{background:#17191a}
+*::-webkit-scrollbar-thumb{background:#41494e;border:2px solid #17191a;border-radius:20px}
+@media(max-width:760px){
+  .rail{background:#0b0c0d!important}
+  .sidebar,.members{background:#151617!important}
+  .card{padding:28px 22px!important}
+}
