@@ -3127,9 +3127,10 @@ async function loadSpiritAiThread(workspaceId) {
       .eq("user_id", state.user.id).eq("workspace_id", workspaceId)
       .order("created_at", { ascending: false }).limit(40);
     if (result.error) throw result.error;
-    const thread = (result.data || []).reverse().map((row) => ({
-      role: row.role, text: row.content, ...(row.attachment_name ? { attachmentName: row.attachment_name } : {}),
-    }));
+    const thread = (result.data || []).reverse().map((row) => {
+      const match = String(row.content || "").match(/\n\n\[Answered by (Groq|Gemini)\]$/);
+      return { role: row.role, text: match ? row.content.slice(0, match.index) : row.content, ...(match ? { provider: match[1].toLowerCase() } : {}), ...(row.attachment_name ? { attachmentName: row.attachment_name } : {}) };
+    });
     state.spiritAiThreads.set(threadId, thread);
     local.set(spiritAiKey(workspaceId), thread);
     if (state.workspace?.id === workspaceId && state.view === "spirit-ai") renderSpiritAiThread();
@@ -3519,7 +3520,7 @@ async function sendSpiritAi(prompt, file) {
 
     void supabase.from("spirit_ai_messages").insert([
       { user_id: state.user.id, workspace_id: workspace.id, role: "user", content: prompt, attachment_name: file?.name || null },
-      { user_id: state.user.id, workspace_id: workspace.id, role: "model", content: answer.text.slice(0, 30000) },
+      { user_id: state.user.id, workspace_id: workspace.id, role: "model", content: (answer.text + (answer.provider ? "\n\n[Answered by " + (answer.provider === "groq" ? "Groq" : "Gemini") + "]" : "")).slice(0, 30000) },
     ]).then(({ error }) => {
       if (error) console.warn("Spirit AI history could not be synced:", error.message);
     });
