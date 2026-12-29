@@ -3691,7 +3691,7 @@ function toggleMenu(open) {
   if (open === undefined) open = menu.hidden;
   if (open && !state.workspace) return;
   menu.hidden = !open;
-  $("ws-menu-btn")?.setAttribute("aria-expanded", String(open));
+  $("workspace-channel-settings")?.setAttribute("aria-expanded", String(open));
   if (!open || !state.workspace) return;
   const admin = state.role === "admin";
   const owner = state.workspace.created_by === state.user.id;
@@ -3701,13 +3701,6 @@ function toggleMenu(open) {
 
 const workspaceChannelSettingsButton = $("workspace-channel-settings");
 workspaceChannelSettingsButton?.addEventListener("click", (event) => {
-  event.stopPropagation();
-  toggleMenu(false);
-  if (state.workspace) void editWorkspace();
-});
-
-const workspaceMenuButton = $("ws-menu-btn");
-workspaceMenuButton?.addEventListener("click", (event) => {
   event.stopPropagation();
   toggleMenu();
 });
