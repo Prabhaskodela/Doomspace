@@ -125,27 +125,43 @@ Deno.serve(async (req) => {
         return response(req, { configured: Boolean(row?.gemini_key_ciphertext || row?.groq_key_ciphertext), geminiConfigured: Boolean(row?.gemini_key_ciphertext), groqConfigured: Boolean(row?.groq_key_ciphertext), provider: row?.ai_provider || "gemini" });
       }
       if (action === "settings:save") {
+        const provider = body.provider === "groq" ? "groq" : "gemini";
         const apiKey = typeof body.apiKey === "string" ? body.apiKey.trim() : "";
-        if (apiKey.length < 20 || apiKey.length > 512 || /\s/.test(apiKey)) return response(req, { error: "Enter a valid Gemini API key." }, 400);
-        let keyCheck;
+        if (apiKey.length < 20 || apiKey.length > 512 || /\\s/.test(apiKey)) return response(req, { error: "Enter a valid " + provider + " API key." }, 400);
+        let checked;
         try {
-          keyCheck = await fetch("https://generativelanguage.googleapis.com/v1beta/models", {
-            headers: { "x-goog-api-key": apiKey },
-          });
-        } catch {
-          return response(req, { error: "Couldn't verify this Gemini key. Check your connection and try again." }, 503);
-        }
-        if (!keyCheck.ok) return response(req, { error: "Google rejected this Gemini API key. Check it in Google AI Studio and try again." }, 400);
+          checked = provider === "groq"
+            ? await fetch("https://api.groq.com/openai/v1/models", { headers: { Authorization: "Bearer " + apiKey } })
+            : await fetch("https://generativelanguage.googleapis.com/v1beta/models", { headers: { "x-goog-api-key": apiKey } });
+        } catch { return response(req, { error: "Couldn't verify your " + provider + " key. Check your connection." }, 503); }
+        if (!checked.ok) return response(req, { error: provider === "groq" ? "Groq rejected this API key. Check it in Groq Console." : "Google rejected this Gemini API key. Check Google AI Studio." }, 400);
         const encrypted = await encryptSecret(apiKey, user.id);
-        await settingsRequest(user.id, "POST", {
-          user_id: user.id, gemini_key_ciphertext: encrypted.ciphertext, gemini_key_iv: encrypted.iv,
-          updated_at: new Date().toISOString(),
-        });
-        return response(req, { saved: true, configured: true });
+        const prefix = provider;
+        const existing = await settingsRequest(user.id);
+        const row = { user_id: user.id, ai_provider: provider, updated_at: new Date().toISOString() };
+        row[prefix + "_key_ciphertext"] = encrypted.ciphertext;
+        row[prefix + "_key_iv"] = encrypted.iv;
+        await settingsRequest(user.id, existing ? "PATCH" : "POST", row);
+        const saved = await settingsRequest(user.id);
+        return response(req, { saved: true, configured: Boolean(saved?.gemini_key_ciphertext || saved?.groq_key_ciphertext), geminiConfigured: Boolean(saved?.gemini_key_ciphertext), groqConfigured: Boolean(saved?.groq_key_ciphertext), provider });
+      }
+      if (action === "settings:provider") {
+        const provider = body.provider === "groq" || body.provider === "gemini" ? body.provider : "";
+        const saved = await settingsRequest(user.id);
+        if (!provider || !saved?.[provider + "_key_ciphertext"]) return response(req, { error: "Save a valid " + (provider || "AI provider") + " API key first." }, 409);
+        await settingsRequest(user.id, "PATCH", { ai_provider: provider, updated_at: new Date().toISOString() });
+        return response(req, { configured: true, provider, geminiConfigured: Boolean(saved.gemini_key_ciphertext), groqConfigured: Boolean(saved.groq_key_ciphertext) });
       }
       if (action === "settings:delete") {
-        await settingsRequest(user.id, "DELETE");
-        return response(req, { deleted: true, configured: false });
+        const provider = body.provider === "groq" ? "groq" : "gemini";
+        const saved = await settingsRequest(user.id);
+        if (!saved) return response(req, { deleted: true, configured: false });
+        const other = provider === "groq" ? "gemini" : "groq";
+        const row = { updated_at: new Date().toISOString(), [provider + "_key_ciphertext"]: null, [provider + "_key_iv"]: null };
+        if (saved.ai_provider === provider && saved[other + "_key_ciphertext"]) row.ai_provider = other;
+        await settingsRequest(user.id, "PATCH", row);
+        const updated = await settingsRequest(user.id);
+        return response(req, { deleted: true, configured: Boolean(updated?.gemini_key_ciphertext || updated?.groq_key_ciphertext), geminiConfigured: Boolean(updated?.gemini_key_ciphertext), groqConfigured: Boolean(updated?.groq_key_ciphertext), provider: updated?.ai_provider || "gemini" });
       }
       return response(req, { error: "Unknown Spirit AI settings action." }, 400);
     } catch (error) {
