@@ -3256,7 +3256,7 @@ function openSpiritAi() {
   if (!state.workspace) return;
   unsubscribe();
   clearReply();
-  Object.assign(state, { view: "spirit-ai", channel: null, messages: [], files: [], reactions: [] });
+  Object.assign(state, { view: "spirit-ai", channel: null, messages: [], files: [], reactions: [], spiritAiSubject: "" });
   closePanels();
   $("empty-main").hidden = true;
   $("chat-view").hidden = true;
@@ -3630,7 +3630,13 @@ function renderSpiritAiView() {
     type: "submit",
     "aria-label": "Ask Spirit AI",
   }, "↗"));
-  const studyModes = el("div", { class: "spirit-ai-study-modes", "aria-label": "Study tools" },
+  const subjectSelect = el("select", {
+    class: "spirit-ai-subject-select",
+    "aria-label": "Choose a subject for Spirit AI",
+    onchange: (event) => { state.spiritAiSubject = event.target.value; },
+  }, el("option", { value: "", text: "All subjects" }),
+  ...orderedChannels().map((channel) => el("option", { value: channel.name, text: channel.name })));
+  const studyModes = el("div", { class: "spirit-ai-study-modes", "aria-label": "Study tools" }, subjectSelect,
     el("span", { class: "spirit-ai-modes-label", text: "STUDY TOOLS" }),
     ...[
       ["Exam prep", "Create a focused exam preparation guide for the relevant subject. Include the most important concepts, likely exam-style questions, common mistakes, a short revision plan, and clear beginner-friendly explanations."],
@@ -3682,7 +3688,7 @@ async function sendSpiritAi(prompt, file) {
   const workspace = state.workspace;
   if (!workspace || state.view !== "spirit-ai" || state.spiritAiBusy) return;
   const thread = spiritAiThreadFor(workspace.id);
-  const workspaceContext = `Workspace: ${workspace.name}. Available class subjects: ${orderedChannels().map((channel) => channel.name).join(", ") || "not configured"}. Give examples and revision guidance that fit this learning workspace.`;
+  const workspaceContext = `Workspace: ${workspace.name}. Available class subjects: ${orderedChannels().map((channel) => channel.name).join(", ") || "not configured"}. Subject focus: ${state.spiritAiSubject || "all subjects"}. Give examples and revision guidance that fit this learning workspace and selected subject.`;
   const contextualPrompt = workspaceContext + "\\n\\nUser request: " + prompt;
   const history = thread.filter((message) => !message.pending && !message.failed).slice(-8)
     .map((message) => ({ role: message.role, text: message.text }));
