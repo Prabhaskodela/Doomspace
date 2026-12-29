@@ -3304,10 +3304,11 @@ async function openSpiritAiSettings() {
   providerSelect.addEventListener("change", () => {
     const selected = providerSelect.value;
     keyInput.placeholder = "Paste your " + (selected === "gemini" ? "Gemini" : "Groq") + " API key";
-    keyState.textContent = selected === "groq"
+    const keyProvider = selected === "gemini" ? "gemini" : "groq";
+    keyState.textContent = keyProvider === "groq"
       ? (state.ai.groqConfigured ? "A Groq key is saved securely." : "No Groq key saved yet.")
       : (state.ai.geminiConfigured ? "A Gemini key is saved securely." : "No Gemini key saved yet.");
-    remove.hidden = !(selected === "groq" ? state.ai.groqConfigured : state.ai.geminiConfigured);
+    remove.hidden = !(keyProvider === "groq" ? state.ai.groqConfigured : state.ai.geminiConfigured);
   });
   const accepted = await ask({ title: "Spirit AI settings", body, okLabel: "Save settings" });
   if (!accepted) return;
