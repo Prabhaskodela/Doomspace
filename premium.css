@@ -3354,3 +3354,143 @@ a,.link{color:#d0c5d8!important}
   .rail,.sidebar,.members{background:#101116!important}
   .main{background:#15161c!important}
 }
+
+
+/* Doom Space — polished Spirit AI conversation and approved-memory controls. */
+#spirit-ai-view{
+  display:flex!important;flex-direction:column!important;min-height:0!important;height:100%!important;
+  padding:0!important;overflow:hidden!important;
+  background:
+    radial-gradient(ellipse 70% 35% at 50% 0%,#91a88e12,transparent 72%),
+    linear-gradient(180deg,#17191d 0%,#121316 100%)!important;
+}
+#spirit-ai-view .spirit-ai-toolbar{
+  flex:0 0 auto;display:flex;align-items:center;min-height:54px;padding:8px clamp(16px,3vw,34px);
+  border-bottom:1px solid #ffffff0d;background:#17191dcc;backdrop-filter:blur(18px);
+}
+#spirit-ai-view .spirit-ai-brand-mark{
+  display:grid;place-items:center;width:34px;height:34px;border:1px solid #a9bea044;border-radius:12px;
+  background:linear-gradient(145deg,#a9bea01c,#ffffff05);color:#c7d5bc;font-size:17px;
+  box-shadow:0 5px 20px #0003;
+}
+#spirit-ai-view .spirit-ai-thread{
+  flex:1 1 auto;width:min(920px,100%);min-height:0;margin:0 auto;padding:clamp(18px,3vw,34px) clamp(14px,3vw,28px) 22px;
+  overflow-y:auto;overscroll-behavior:contain;scroll-behavior:smooth;
+}
+#spirit-ai-view .spirit-ai-empty-state{
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;
+  width:min(620px,100%);min-height:100%;margin:auto;padding:28px;text-align:center;
+}
+#spirit-ai-view .spirit-ai-empty-state::before{
+  content:"✦";display:grid;place-items:center;width:58px;height:58px;border:1px solid #a9bea044;border-radius:20px;
+  background:linear-gradient(145deg,#a9bea022,#ffffff05);color:#c7d5bc;font-size:26px;
+  box-shadow:0 12px 36px #0005,0 0 36px #a9bea00b;
+}
+#spirit-ai-view .spirit-ai-empty-state p{
+  max-width:440px;margin:0;color:#aeb1b8;font-size:14px;line-height:1.8;
+}
+#spirit-ai-view .ask-msg{
+  max-width:min(760px,92%);margin:0 0 18px;padding:15px 18px;border-radius:18px;
+  font-size:14px;line-height:1.75;overflow-wrap:anywhere;
+  box-shadow:0 10px 30px #0002;animation:spiritAiMessageIn .22s ease-out both;
+}
+#spirit-ai-view .spirit-ai-user{
+  margin-left:auto;border:1px solid #a9bea04a!important;border-radius:18px 18px 5px 18px!important;
+  background:linear-gradient(145deg,#303b32,#252c27)!important;color:#f1f4ee!important;
+}
+#spirit-ai-view .spirit-ai-answer{
+  margin-right:auto;border:1px solid #ffffff12!important;border-left:3px solid #a9bea0!important;
+  border-radius:5px 18px 18px 18px!important;background:linear-gradient(145deg,#22252a,#1b1d22)!important;
+  color:#eceef1!important;
+}
+#spirit-ai-view .spirit-ai-answer p:first-child{margin-top:0}
+#spirit-ai-view .spirit-ai-answer p:last-child{margin-bottom:0}
+#spirit-ai-view .spirit-ai-answer pre{
+  max-width:100%;overflow:auto;padding:14px;border:1px solid #ffffff12;border-radius:12px;background:#111317!important;
+}
+#spirit-ai-view .spirit-ai-answer :not(pre)>code{
+  padding:2px 6px;border-radius:6px;background:#a9bea014;color:#d4e0cb;
+}
+#spirit-ai-view .spirit-ai-attachment-name{
+  display:block;margin-bottom:7px;color:#c8d5be;font-size:11px;font-weight:650;
+}
+#spirit-ai-view .ai-provider-stamp{
+  margin-top:12px;padding-top:8px;border-top:1px solid #ffffff10;color:#9298a0;font-size:10px;
+}
+#spirit-ai-view .spirit-ai-composer-wrap{
+  flex:0 0 auto;width:min(920px,100%);margin:0 auto;padding:8px clamp(12px,3vw,28px) max(18px,env(safe-area-inset-bottom));
+  background:linear-gradient(180deg,#12131600,#121316eF 18%);
+}
+#spirit-ai-view .spirit-ai-form{
+  display:flex;align-items:center;gap:9px;width:100%;min-height:68px;margin:0;padding:9px;
+  border:1px solid #ffffff1c!important;border-radius:21px!important;
+  background:linear-gradient(145deg,#25272c,#1c1e23)!important;
+  box-shadow:0 16px 42px #0006,inset 0 1px #ffffff0b!important;backdrop-filter:blur(18px);
+  transition:border-color .2s ease,box-shadow .2s ease,transform .2s ease;
+}
+#spirit-ai-view .spirit-ai-form:focus-within{
+  border-color:#a9bea078!important;box-shadow:0 0 0 4px #a9bea012,0 18px 48px #0007!important;
+}
+#spirit-ai-view .spirit-ai-form>input:not([type=file]){
+  flex:1 1 auto;min-width:0;height:46px;padding:0 8px;border:0!important;outline:0!important;
+  background:transparent!important;color:#f4f4f5!important;font-size:14px;
+}
+#spirit-ai-view .spirit-ai-form>input::placeholder{color:#92959d}
+#spirit-ai-view .spirit-ai-attach{
+  display:grid;place-items:center;flex:0 0 43px;width:43px;height:43px;padding:0;
+  border:1px solid #ffffff15!important;border-radius:14px!important;background:#ffffff08!important;
+  color:#c8d5be!important;font-size:23px;transition:background .18s ease,border-color .18s ease;
+}
+#spirit-ai-view .spirit-ai-attach:hover{background:#a9bea018!important;border-color:#a9bea066!important}
+#spirit-ai-view .spirit-ai-form .send{
+  display:grid;place-items:center;flex:0 0 46px;width:46px;height:46px;padding:0;border:0!important;border-radius:15px!important;
+  background:linear-gradient(145deg,#d5dfcc,#9fb296)!important;color:#172019!important;
+  box-shadow:0 6px 18px #a9bea02c!important;font-size:21px;font-weight:750;
+  transition:transform .18s ease,filter .18s ease,box-shadow .18s ease;
+}
+#spirit-ai-view .spirit-ai-form .send:hover{transform:translateY(-2px);filter:brightness(1.06);box-shadow:0 9px 24px #a9bea044!important}
+#spirit-ai-view .spirit-ai-form .send:active{transform:scale(.96)}
+#spirit-ai-view .spirit-ai-file-row{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 9px;padding:9px 12px;
+  border:1px solid #a9bea035;border-radius:12px;background:#202820;color:#d9e3d3;font-size:12px;
+}
+#spirit-ai-view .busy-dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#b9c9ad;box-shadow:0 0 0 5px #a9bea014;animation:spiritAiPulse 1s ease-in-out infinite}
+.spirit-ai-setting-card.memory-card .spirit-ai-memory-input{
+  display:block;width:100%;min-height:82px;margin:12px 0 10px;padding:13px 14px;
+  border:1px solid #ffffff20!important;border-radius:13px!important;background:#15171b!important;
+  color:#f1f2f4!important;line-height:1.55;resize:vertical;
+}
+.spirit-ai-setting-card.memory-card .spirit-ai-memory-input:focus{
+  border-color:#a9bea080!important;box-shadow:0 0 0 4px #a9bea012!important;outline:0;
+}
+.spirit-ai-setting-card.memory-card .spirit-ai-memory-input::placeholder{color:#858a91}
+.spirit-ai-setting-card.memory-card .spirit-ai-memory-add{
+  display:inline-flex!important;align-items:center;justify-content:center;gap:9px;
+  min-height:43px!important;padding:0 18px!important;border:1px solid #d2dfc6!important;border-radius:13px!important;
+  background:linear-gradient(135deg,#d6e0cd,#a9bea0)!important;color:#172019!important;
+  font-size:13px!important;font-weight:750!important;letter-spacing:.005em;
+  box-shadow:0 7px 20px #a9bea024!important;opacity:1!important;visibility:visible!important;
+}
+.spirit-ai-setting-card.memory-card .spirit-ai-memory-add::before{content:"＋";font-size:17px;line-height:1}
+.spirit-ai-setting-card.memory-card .spirit-ai-memory-add:hover{filter:brightness(1.07);transform:translateY(-1px);box-shadow:0 10px 24px #a9bea03a!important}
+.spirit-ai-setting-card.memory-card .spirit-ai-memory-add:disabled{opacity:.55!important;cursor:wait}
+.spirit-ai-memory-list{display:grid;gap:8px;margin-top:14px}
+.spirit-ai-memory-item{
+  display:flex;align-items:center;justify-content:space-between;gap:12px;padding:11px 12px;
+  border:1px solid #ffffff12;border-radius:12px;background:#191b20;color:#e7e9eb;
+}
+.spirit-ai-memory-item>span{min-width:0;overflow-wrap:anywhere;font-size:12px;line-height:1.55}
+.spirit-ai-memory-item .btn{flex:0 0 auto}
+@keyframes spiritAiMessageIn{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}
+@keyframes spiritAiPulse{50%{opacity:.35;transform:scale(.82)}}
+@media(max-width:680px){
+  #spirit-ai-view .spirit-ai-toolbar{min-height:46px;padding-inline:13px}
+  #spirit-ai-view .spirit-ai-thread{padding:16px 12px 12px}
+  #spirit-ai-view .ask-msg{max-width:96%;padding:13px 14px;font-size:13px}
+  #spirit-ai-view .spirit-ai-composer-wrap{padding:7px 10px max(12px,env(safe-area-inset-bottom))}
+  #spirit-ai-view .spirit-ai-form{min-height:58px;gap:6px;padding:7px;border-radius:17px!important}
+  #spirit-ai-view .spirit-ai-attach{flex-basis:38px;width:38px;height:40px}
+  #spirit-ai-view .spirit-ai-form>input:not([type=file]){height:42px;font-size:13px}
+  #spirit-ai-view .spirit-ai-form .send{flex-basis:41px;width:41px;height:41px}
+  .spirit-ai-setting-card.memory-card .spirit-ai-memory-add{width:100%}
+}
