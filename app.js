@@ -3252,15 +3252,19 @@ async function openSpiritAiSettings() {
       try {
         const removingProvider = providerSelect.value;
         await removeSpiritAiKey(supabase, removingProvider);
-        configured = false;
-        state.spiritAiConfigured = false;
-        state.ai.configured = false;
+        const updated = await getSpiritAiSettings(supabase);
+        state.ai.provider = updated.provider || "gemini";
+        state.ai.geminiConfigured = Boolean(updated.geminiConfigured);
+        state.ai.groqConfigured = Boolean(updated.groqConfigured);
+        configured = state.ai.provider === "groq" ? state.ai.groqConfigured : state.ai.geminiConfigured;
+        state.spiritAiConfigured = configured;
+        state.ai.configured = configured;
         if (state.tab === "ai" && state.channel) renderAiView();
         keyInput.value = "";
-        keyState.textContent = "Your saved Gemini key has been removed.";
-        status.textContent = "Spirit AI is disconnected.";
-        remove.hidden = true;
-        toast("Gemini key removed");
+        keyState.textContent = "Gemini: " + (state.ai.geminiConfigured ? "connected" : "not connected") + " · Groq: " + (state.ai.groqConfigured ? "connected" : "not connected");
+        status.textContent = configured ? state.ai.provider + " is still connected." : "No AI provider key is saved.";
+        remove.hidden = !configured;
+        toast("Selected provider key removed");
       } catch (error) {
         status.textContent = error.message || "Couldn't remove the key.";
       } finally { remove.disabled = false; }
