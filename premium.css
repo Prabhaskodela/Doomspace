@@ -2178,3 +2178,23 @@ html,body,.app{background:#101113!important;color:#f4f4f5!important}
   width:16px!important;height:16px!important;max-width:16px!important;max-height:16px!important;
  }
 }
+
+
+/* Final neutral-charcoal treatment for chat message action controls. */
+.msg-menu-trigger,
+.msg-menu>summary,
+.msg-actions,
+.msg-menu>.msg-actions{
+ background:#292b30!important;border:1px solid #ffffff24!important;
+ color:#e0e1e5!important;box-shadow:0 6px 18px #0003!important;
+}
+.msg-menu-trigger:hover,.msg-menu-trigger:focus-visible,
+.msg-menu[open] .msg-menu-trigger{
+ background:#393b41!important;border-color:#ffffff45!important;color:#fff!important;
+}
+.msg-menu>.msg-actions button{background:transparent!important;color:#dedfe3!important}
+.msg-menu>.msg-actions button:hover,.msg-menu>.msg-actions button:focus-visible{
+ background:#414349!important;border-color:#ffffff24!important;color:#fff!important;
+}
+.msg-menu>.msg-actions button.danger-text{color:#ff9aa8!important}
+.msg-menu>.msg-actions button.danger-text:hover{background:#512b38!important;color:#ffdce1!important}
