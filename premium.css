@@ -4991,3 +4991,30 @@ dialog input,dialog textarea,dialog select,
   #spirit-ai-view .spirit-ai-thread>.spirit-ai-user{max-width:90%!important;padding:11px 14px!important}
   #spirit-ai-view .spirit-ai-thread>.spirit-ai-answer{padding:15px 15px!important;border-radius:5px 15px 15px 15px!important}
 }
+
+
+/* Login and signup primary action — charcoal monochrome */
+#auth-form button[type="submit"],
+#auth-form .btn.primary,
+#auth-form .auth-submit,
+.auth-card button[type="submit"],
+.auth-card .btn.primary{
+  background:linear-gradient(145deg,#292d30,#191c1e)!important;
+  background-color:#202426!important;
+  color:#f4f5f6!important;
+  border:1px solid rgba(230,235,238,.18)!important;
+  box-shadow:0 7px 18px rgba(0,0,0,.24),inset 0 1px rgba(255,255,255,.045)!important;
+}
+#auth-form button[type="submit"]:hover,
+#auth-form .btn.primary:hover,
+#auth-form .auth-submit:hover,
+.auth-card button[type="submit"]:hover,
+.auth-card .btn.primary:hover{
+  background:linear-gradient(145deg,#363b3f,#24292c)!important;
+  border-color:rgba(235,240,243,.28)!important;
+  color:#fff!important;
+}
+#auth-form button[type="submit"]:focus-visible,
+.auth-card button[type="submit"]:focus-visible{
+  outline:2px solid #aeb7bd!important;outline-offset:3px!important;
+}
