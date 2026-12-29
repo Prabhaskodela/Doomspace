@@ -295,7 +295,8 @@ $("recovery-action").addEventListener("click", async () => {
     if (recoveryStage === "email") {
       recoveryEmail = $("auth-email").value.trim();
       if (!recoveryEmail) throw new Error("Enter your account email address first.");
-      const { error } = await supabase.auth.resetPasswordForEmail(recoveryEmail);
+      const recoveryRedirect = `${window.location.origin}${window.location.pathname}`;
+      const { error } = await supabase.auth.resetPasswordForEmail(recoveryEmail, { redirectTo: recoveryRedirect });
       if (error) throw error;
       setRecoveryStage("otp");
       showRecoveryError("If an account exists for that address, a verification code has been sent.", true);
