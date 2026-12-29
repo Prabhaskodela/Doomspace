@@ -2833,6 +2833,7 @@ function renderAiThread() {
     if (message.role === "user") return el("div", { class: "ask-msg own", text: message.text });
     const node = el("div", { class: `ask-msg md${message.pending && message.text ? " is-streaming" : ""}`, html: message.text ? markdown(message.text) : '<span class="busy-dot"></span>' });
     if (message.provider) node.append(el("div", { class: "ai-provider-stamp", text: "Answered by " + (message.provider === "groq" ? "Groq" : "Gemini") + (message.fallbackFrom ? " · fallback from " + (message.fallbackFrom === "groq" ? "Groq" : "Gemini") : "") }));
+    if (message.provider) node.append(el("div", { class: "ai-provider-stamp", text: "Answered by " + (message.provider === "groq" ? "Groq" : "Gemini") + (message.fallbackFrom ? " · fallback from " + (message.fallbackFrom === "groq" ? "Groq" : "Gemini") : "") }));
     if (!message.pending && !message.failed) {
       node.append(el("div", { class: "ask-actions" },
         el("button", { class: "link", type: "button", onclick: () => shareAiAnswer(thread[index - 1]?.text, message.text) }, `Share in ${channelDisplayName(state.channel.name)}`)));
@@ -3462,6 +3463,7 @@ function renderSpiritAiThread() {
       class: "ask-msg md spirit-ai-answer" + (message.pending && message.text ? " is-streaming" : ""),
       html: message.text ? markdown(message.text) : '<span class="busy-dot"></span>',
     });
+    if (message.provider) node.append(el("div", { class: "ai-provider-stamp", text: "Answered by " + (message.provider === "groq" ? "Groq" : "Gemini") + (message.fallbackFrom ? " · fallback from " + (message.fallbackFrom === "groq" ? "Groq" : "Gemini") : "") }));
     if (message.provider) node.append(el("div", { class: "ai-provider-stamp", text: "Answered by " + (message.provider === "groq" ? "Groq" : "Gemini") + (message.fallbackFrom ? " · fallback from " + (message.fallbackFrom === "groq" ? "Groq" : "Gemini") : "") }));
     if (message.failed) node.setAttribute("role", "alert");
     return node;
