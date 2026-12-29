@@ -2132,3 +2132,21 @@ html,body,.app{background:#101113!important;color:#f4f4f5!important}
   .nav-brand{flex-basis:58px!important;height:58px!important;min-height:58px!important;padding:7px 10px!important}
   .nav-brand>img{width:36px!important;height:36px!important;flex-basis:36px!important}
 }
+
+
+/* Align all special-view header actions in the top-right corner. */
+.channel-header:has(.channel-title #channel-name):has(.channel-title:not([hidden])) #notifications-btn{
+  margin-left:auto!important;
+}
+.channel-header #spirit-ai-header-settings{
+  order:0!important;margin:0!important;flex:0 0 40px!important;
+  width:40px!important;height:40px!important;min-width:40px!important;
+}
+.channel-header #spirit-ai-header-settings:hover{
+  background:#303236!important;border-color:#ffffff30!important;
+}
+@media(max-width:760px){
+  .channel-header #spirit-ai-header-settings{
+    flex-basis:36px!important;width:36px!important;height:36px!important;min-width:36px!important;
+  }
+}
