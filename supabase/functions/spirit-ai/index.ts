@@ -263,7 +263,19 @@ Deno.serve(async (req) => {
         }),
       });
     }
-  } catch { return response(req, { error: "Spirit AI can't reach " + provider + " right now. Try again shortly." }, 503); }
+  } catch {
+    if (autoMode && provider === "groq" && savedSettings?.gemini_key_ciphertext) {
+      fallbackFrom = "groq";
+      const geminiKey = await decryptSecret(savedSettings, user.id, "gemini");
+      try {
+        aiResponse = await fetch("https://generativelanguage.googleapis.com/v1beta/models/" + model + ":generateContent", {
+          method: "POST", headers: { "Content-Type": "application/json", "x-goog-api-key": geminiKey },
+          body: JSON.stringify({ systemInstruction: { parts: [{ text: selectedInstruction }] }, contents, generationConfig: { temperature: 0.35, maxOutputTokens: 4096 } }),
+        });
+        if (aiResponse.ok) answeredBy = "gemini";
+      } catch { return response(req, { error: "Groq and Gemini are temporarily unreachable. Try again shortly." }, 503); }
+    } else return response(req, { error: "Spirit AI cannot reach " + provider + " right now. Try again shortly." }, 503);
+  }
   if (autoMode && provider === "groq" && (aiResponse.status === 429 || aiResponse.status >= 500) && savedSettings?.gemini_key_ciphertext) {
     fallbackFrom = "groq";
     const geminiKey = await decryptSecret(savedSettings, user.id, "gemini");
