@@ -232,6 +232,7 @@ Deno.serve(async (req) => {
       : systemInstruction;
   const autoMode = provider === "auto";
   if (autoMode) {
+    if (attachment !== null && attachment !== undefined && !savedSettings?.gemini_key_ciphertext) return response(req, { error: "Smart Auto needs a saved Gemini key to read images or scanned PDFs. Add Gemini in Spirit AI settings." }, 409);
     provider = attachment !== null && attachment !== undefined
       ? (savedSettings?.gemini_key_ciphertext ? "gemini" : "groq")
       : (savedSettings?.groq_key_ciphertext ? "groq" : "gemini");
