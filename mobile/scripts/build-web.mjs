@@ -10,7 +10,7 @@ const webDir = resolve(mobileDir, "www");
 
 await rm(webDir, { recursive: true, force: true });
 await mkdir(webDir, { recursive: true });
-for (const name of ["index.html", "app.js", "app.css", "premium.css", "ai.js", "backup.js", "spirit-ai.js", "config.js", "pet.js"]) {
+for (const name of ["index.html", "app.js", "app.css", "premium.css", "gemini.js", "backup.js", "spirit-ai.js", "config.js", "pet.js"]) {
   await cp(resolve(repoDir, name), resolve(webDir, name));
 }
 await cp(resolve(mobileDir, "mobile-native.css"), resolve(webDir, "mobile-native.css"));
@@ -62,7 +62,7 @@ const isLocal = (path) => !/^(?:[a-z]+:|\/\/|#)/i.test(path);
 for (const [, path] of html.matchAll(/(?:src|href)=["']([^"']+)["']/g)) {
   if (isLocal(path) && !existsSync(resolve(webDir, path.split(/[?#]/)[0]))) missing.add(path);
 }
-for (const name of ["app.js", "ai.js", "backup.js", "spirit-ai.js", "pet.js"]) {
+for (const name of ["app.js", "gemini.js", "backup.js", "spirit-ai.js", "pet.js"]) {
   const code = await readFile(resolve(webDir, name), "utf8");
   for (const [, path] of code.matchAll(/(?:\bfrom|\bimport\()\s*["'](\.\.?\/[^"']+)["']/g)) {
     if (!existsSync(resolve(webDir, path.split(/[?#]/)[0]))) missing.add(path);
