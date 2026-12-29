@@ -60,6 +60,7 @@ The Supabase `spirit-ai` Edge Function requires `SUPABASE_URL`, `SUPABASE_ANON_K
 Gemini usage follows the quota and billing terms of the Google account that owns the API key. File attachments sent directly to Gemini are limited to 4 MB; text-based PDFs are extracted in the browser and summarised in sections.
 
 Never commit API keys or server secrets. See the development guide for deployment details.
+
 ## Android
 
 The Capacitor Android project is in `mobile/`. For requirements and setup, see [mobile/README.md](mobile/README.md).
