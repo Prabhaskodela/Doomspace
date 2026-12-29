@@ -5018,3 +5018,20 @@ dialog input,dialog textarea,dialog select,
 .auth-card button[type="submit"]:focus-visible{
   outline:2px solid #aeb7bd!important;outline-offset:3px!important;
 }
+
+
+/* Spirit AI — remove the dark backing panel behind the message capsules. */
+#spirit-ai-view .spirit-ai-thread,
+#spirit-ai-view #spirit-ai-thread{
+  background:transparent!important;
+  background-color:transparent!important;
+  border:0!important;
+  outline:0!important;
+  box-shadow:none!important;
+  filter:none!important;
+}
+#spirit-ai-view .spirit-ai-thread::before,
+#spirit-ai-view .spirit-ai-thread::after{
+  display:none!important;
+  content:none!important;
+}
