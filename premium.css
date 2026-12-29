@@ -2622,3 +2622,64 @@ html,body,.app{background:#101113!important;color:#f4f4f5!important}
   .auth-card .auth-card-heading{margin-bottom:19px;padding:14px 15px}
   .auth-card .auth-card-heading h1{font-size:25px}
 }
+
+
+/* Refined login intro: a petite floating label panel, not a second large card. */
+.auth-card .auth-card-heading{
+  display:flex;
+  flex-direction:column;
+  align-items:flex-start;
+  gap:0;
+  margin:0 0 19px!important;
+  padding:12px 14px 13px!important;
+  border:1px solid #c8dba126!important;
+  border-radius:12px!important;
+  border-left:1px solid #c8dba126!important;
+  background:linear-gradient(115deg,#c8dba10d,#ffffff03 70%)!important;
+  box-shadow:inset 0 1px 0 #ffffff08!important;
+}
+.auth-card .auth-card-kicker{
+  gap:6px!important;
+  color:#b9d28b!important;
+  font-size:8px!important;
+  letter-spacing:.14em!important;
+}
+.auth-card .auth-card-kicker::before{
+  width:5px!important;height:5px!important;
+  background:#b9d28b!important;
+  box-shadow:0 0 7px #b9d28b70!important;
+}
+.auth-card .auth-card-heading h1{
+  margin:7px 0 0!important;
+  color:#f0f2e9!important;
+  font-size:24px!important;
+  line-height:1.12!important;
+  letter-spacing:-.045em!important;
+}
+.auth-card .auth-card-heading>p{
+  margin:4px 0 0!important;
+  color:#9da99d!important;
+  font-size:10.5px!important;
+  line-height:1.45!important;
+}
+/* Smaller member portraits keep the people list light and tidy. */
+.member-avatar-wrap,.presence-avatar-wrap{
+  width:30px!important;
+  height:30px!important;
+  flex:0 0 30px!important;
+  border-width:1.5px!important;
+  box-shadow:0 0 0 2px #65d6c80b!important;
+}
+.member-avatar-wrap .avatar,.presence-avatar-wrap .avatar,
+.member-avatar-wrap img,.presence-avatar-wrap img{
+  width:27px!important;
+  height:27px!important;
+  min-width:27px!important;
+  min-height:27px!important;
+  object-fit:cover!important;
+}
+.member{gap:8px!important;min-height:40px!important;padding:6px 7px!important}
+@media(max-width:700px){
+  .auth-card .auth-card-heading{margin-bottom:17px!important;padding:11px 13px 12px!important}
+  .auth-card .auth-card-heading h1{font-size:23px!important}
+}
