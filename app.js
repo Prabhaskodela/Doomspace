@@ -3692,19 +3692,18 @@ function toggleMenu(open) {
   if (open && !state.workspace) return;
   menu.hidden = !open;
   $("ws-menu-btn")?.setAttribute("aria-expanded", String(open));
-  $("workspace-channel-settings")?.setAttribute("aria-expanded", String(open));
   if (!open || !state.workspace) return;
   const admin = state.role === "admin";
   const owner = state.workspace.created_by === state.user.id;
-  const hiddenFor = { invite: false, settings: !admin, admin: !admin, semester: !admin, channel: !admin, leave: owner, delete: !owner };
+  const hiddenFor = { invite: false, admin: !admin, semester: !admin, channel: !admin, leave: owner, delete: !owner };
   menu.querySelectorAll("button").forEach((button) => { button.hidden = hiddenFor[button.dataset.ws]; });
 }
 
 const workspaceChannelSettingsButton = $("workspace-channel-settings");
 workspaceChannelSettingsButton?.addEventListener("click", (event) => {
   event.stopPropagation();
-  toggleMenu();
-  workspaceChannelSettingsButton.setAttribute("aria-expanded", String(!$("ws-menu").hidden));
+  toggleMenu(false);
+  if (state.workspace) void editWorkspace();
 });
 
 const workspaceMenuButton = $("ws-menu-btn");
@@ -3718,7 +3717,7 @@ workspaceMenu?.addEventListener("click", (event) => {
   const action = event.target.closest("button")?.dataset.ws;
   if (!action) return;
   toggleMenu(false);
-  ({ invite: showInvite, settings: editWorkspace, admin: openAdmin, semester: addSemester, channel: () => addChannel(null), leave: leaveWorkspace, delete: deleteWorkspace })[action]?.();
+  ({ invite: showInvite, admin: openAdmin, semester: addSemester, channel: () => addChannel(null), leave: leaveWorkspace, delete: deleteWorkspace })[action]?.();
 });
 document.addEventListener("click", (event) => {
   const menu = $("ws-menu");
