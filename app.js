@@ -3853,9 +3853,7 @@ $("message-input").addEventListener("keydown", (event) => {
   }
 });
 $("emoji-button").addEventListener("click", () => togglePicker("emoji"));
-$("sticker-button").addEventListener("click", () => togglePicker("sticker"));
 $("emoji-picker").replaceChildren(...EMOJIS.map((emoji) => el("button", { type: "button", "aria-label": emoji, onclick: () => insertEmoji(emoji) }, emoji)));
-$("sticker-picker").replaceChildren(...STICKERS.map((sticker) => el("button", { type: "button", onclick: () => sendSticker(sticker) }, el("span", { text: sticker.icon }), sticker.text)));
 $("gif-input").addEventListener("change", (event) => {
   const [file] = event.target.files;
   event.target.value = "";
