@@ -3003,7 +3003,7 @@ async function aiMessages(channel, question) {
     else if (!attachmentFile) attachmentFile = new File([await fileData(file)], file.name, { type: file.mime });
   }
 
-  const asksAboutMaterial = /\\b(file|files|document|pdf|notes|lecture|syllabus|screenshot|attachment|uploaded|this material|these notes|according to)\\b/i.test(question);
+  const asksAboutMaterial = /\b(file|files|document|pdf|notes|lecture|syllabus|screenshot|attachment|uploaded|this material|these notes|according to)\b/i.test(question);
   if (asksAboutMaterial && !reading.length) {
     for (const file of files) {
       if (file.summary) parts.push("### " + file.name + " (saved summary)\n" + file.summary);
