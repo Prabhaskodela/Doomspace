@@ -3207,9 +3207,11 @@ async function openSpiritAiSettings() {
   }
 
   const help = el("p", { class: "muted small" },
-    "Your key is encrypted before it is stored. It is never saved in this browser or returned to the page. Get a key from ",
+    "Your key is encrypted before storage and never returned to this page. Get keys from ",
     el("a", { href: "https://aistudio.google.com/app/apikey", target: "_blank", rel: "noopener noreferrer" }, "Google AI Studio"),
-    ".");
+    " or ",
+    el("a", { href: "https://console.groq.com/keys", target: "_blank", rel: "noopener noreferrer" }, "Groq Console"),
+    ". You can save both and switch anytime.");
   const body = el("div", { class: "ai-form spirit-ai-settings" },
     el("div", { class: "spirit-ai-setting-card" },
       el("strong", { text: "AI provider" }),
