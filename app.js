@@ -3759,7 +3759,7 @@ function handleBackNavigation() {
     clearReply();
     return true;
   }
-  if (state.view === "admin" || state.view === "memories" || state.view === "spirit-ai") {
+  if (state.view === "admin" || state.view === "memories" || state.view === "spirit-ai" || state.view === "study-hub") {
     const last = local.get(LAST_KEY) || {};
     const channel = state.channels.find((candidate) => candidate.id === last.channels?.[state.workspace?.id]) || orderedChannels()[0];
     if (channel) void openChannel(channel.id);
