@@ -219,6 +219,103 @@ $("dialog-cancel").addEventListener("click", () => $("dialog").close("cancel"));
 
 /* ---------- Sign-in ---------- */
 
+let recoveryStage = "email";
+let recoveryEmail = "";
+
+function showRecoveryError(message, ok = false) {
+  const node = $("recovery-error");
+  node.hidden = !message;
+  node.textContent = message;
+  node.classList.toggle("ok", ok);
+}
+
+function setRecoveryStage(stage) {
+  recoveryStage = stage;
+  $("recovery-otp-field").hidden = stage === "email";
+  $("recovery-new-password-fields").hidden = stage !== "password";
+  $("recovery-title").textContent = stage === "email" ? "Reset your password" : stage === "otp" ? "Check your inbox" : "Choose a new password";
+  $("recovery-description").textContent = stage === "email"
+    ? "We'll email a one-time verification code to your registered address."
+    : stage === "otp" ? `Enter the 6-digit code sent to ${recoveryEmail}.`
+    : "Choose a strong password you haven't used before.";
+  $("recovery-action").textContent = stage === "email" ? "Send verification code" : stage === "otp" ? "Verify code" : "Save new password";
+  $("recovery-otp").value = "";
+  showRecoveryError("");
+}
+
+function openRecovery() {
+  recoveryEmail = $("auth-email").value.trim();
+  $("auth-recovery").hidden = false;
+  $("auth-forgot-row").hidden = true;
+  $("auth-password").parentElement.parentElement.hidden = true;
+  $("auth-error").hidden = true;
+  for (const id of ["auth-submit", "google-sign-in", "auth-switch-text", "auth-switch", "auth-secure-note"]) {
+    const node = $(id);
+    if (node) node.hidden = true;
+  }
+  $("auth-divider").hidden = true;
+  $("recovery-otp").value = "";
+  $("recovery-password").value = "";
+  $("recovery-password-confirm").value = "";
+  if (recoveryEmail) $("auth-email").value = recoveryEmail;
+  setRecoveryStage("email");
+  $("auth-title").textContent = "Forgot your password?";
+  $("auth-sub").textContent = "Recover access to your Doom Space account.";
+}
+
+function closeRecovery() {
+  $("auth-recovery").hidden = true;
+  $("auth-forgot-row").hidden = state.authMode !== "signin";
+  $("auth-password").parentElement.parentElement.hidden = false;
+  for (const id of ["auth-submit", "google-sign-in", "auth-switch-text", "auth-switch", "auth-secure-note"]) {
+    const node = $(id);
+    if (node) node.hidden = false;
+  }
+  $("auth-divider").hidden = false;
+  $("auth-title").textContent = state.authMode === "signup" ? "Create your account" : "Welcome back";
+  $("auth-sub").textContent = state.authMode === "signup" ? "Pick a password you'll use to sign in on any device." : "Sign in to your workspaces.";
+  showRecoveryError("");
+}
+
+$("forgot-password-link").addEventListener("click", openRecovery);
+$("recovery-back").addEventListener("click", closeRecovery);
+
+$("recovery-action").addEventListener("click", async () => {
+  const button = $("recovery-action");
+  button.disabled = true;
+  showRecoveryError("");
+  try {
+    if (recoveryStage === "email") {
+      recoveryEmail = $("auth-email").value.trim();
+      if (!recoveryEmail) throw new Error("Enter your account email address first.");
+      const { error } = await supabase.auth.resetPasswordForEmail(recoveryEmail);
+      if (error) throw error;
+      setRecoveryStage("otp");
+      showRecoveryError("If an account exists for that address, a verification code has been sent.", true);
+    } else if (recoveryStage === "otp") {
+      const token = $("recovery-otp").value.trim();
+      if (!/^\\d{6}$/.test(token)) throw new Error("Enter the 6-digit code from your email.");
+      const { error } = await supabase.auth.verifyOtp({ email: recoveryEmail, token, type: "recovery" });
+      if (error) throw error;
+      setRecoveryStage("password");
+    } else {
+      const password = $("recovery-password").value;
+      const confirmation = $("recovery-password-confirm").value;
+      if (password.length < 8) throw new Error("Your new password must be at least 8 characters.");
+      if (password !== confirmation) throw new Error("The passwords don't match.");
+      const { error } = await supabase.auth.updateUser({ password });
+      if (error) throw error;
+      closeRecovery();
+      $("auth-password").value = "";
+      authMessage("Password updated. Sign in with your new password.", true);
+    }
+  } catch (error) {
+    showRecoveryError(friendlyAuthError(error));
+  } finally {
+    button.disabled = false;
+  }
+});
+
 function setAuthMode(mode) {
   state.authMode = mode;
   const signup = mode === "signup";
