@@ -3692,12 +3692,20 @@ function toggleMenu(open) {
   if (open && !state.workspace) return;
   menu.hidden = !open;
   $("ws-menu-btn")?.setAttribute("aria-expanded", String(open));
+  $("workspace-channel-settings")?.setAttribute("aria-expanded", String(open));
   if (!open || !state.workspace) return;
   const admin = state.role === "admin";
   const owner = state.workspace.created_by === state.user.id;
   const hiddenFor = { invite: false, settings: !admin, admin: !admin, semester: !admin, channel: !admin, leave: owner, delete: !owner };
   menu.querySelectorAll("button").forEach((button) => { button.hidden = hiddenFor[button.dataset.ws]; });
 }
+
+const workspaceChannelSettingsButton = $("workspace-channel-settings");
+workspaceChannelSettingsButton?.addEventListener("click", (event) => {
+  event.stopPropagation();
+  toggleMenu();
+  workspaceChannelSettingsButton.setAttribute("aria-expanded", String(!$("ws-menu").hidden));
+});
 
 const workspaceMenuButton = $("ws-menu-btn");
 workspaceMenuButton?.addEventListener("click", (event) => {
