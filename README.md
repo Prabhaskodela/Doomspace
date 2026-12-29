@@ -18,14 +18,14 @@ A shared digital workspace for class communities to chat, organize subjects, sha
 - **Channels:** Organize conversations by semester and subject, with general chat.
 - **Real-time chat:** Messages, replies, reactions, GIFs, typing indicators, and presence.
 - **Files and Memories:** Share PDFs and images, and keep a shared photo gallery.
-- **Ask AI and Spirit AI:** One shared Gemini engine for study help, coding, conversation, and file summaries.
+- **Ask AI and Spirit AI:** One shared AI engine with user-selectable Gemini or Groq for study help, coding, conversation, and summaries.
 - **PWA and Android:** Installable web app and a Capacitor-based Android app.
 
 ## Technology
 
 - HTML, CSS, and JavaScript (ES modules)
 - Supabase Auth, PostgreSQL, Storage, Realtime, and Row Level Security
-- Gemini API through a secure Supabase Edge Function for every AI feature
+- Gemini and Groq APIs through a secure Supabase Edge Function for every AI feature
 - Capacitor 8 for Android
 
 ## Run locally
@@ -47,17 +47,17 @@ python -m http.server 8790
 
 Open http://localhost:8790.
 
-## Gemini AI setup
+## AI provider setup
 
-Ask AI, Spirit AI, and file summarisation all use the same Gemini connection.
+Ask AI, Spirit AI, and study summaries share one selected provider per user. Users can save both keys and switch between Gemini and Groq in **Doom Space → Spirit AI → Settings**.
 
-1. Open **Doom Space → Spirit AI → Settings**.
-2. Create a Gemini or Groq API key in [Google AI Studio](https://aistudio.google.com/app/apikey) and paste it into the settings.
-3. Save the key. It is encrypted server-side and reused by all AI features.
+- Get a Gemini key from [Google AI Studio](https://aistudio.google.com/app/apikey).
+- Get a Groq key from [Groq Console](https://console.groq.com/keys).
+- Keys are encrypted server-side and reused by all AI features.
 
-The Supabase `spirit-ai` Edge Function requires `SUPABASE_URL`, `SUPABASE_ANON_KEY` (or `SUPABASE_PUBLISHABLE_KEY`), `SUPABASE_SERVICE_ROLE_KEY`, and `SPIRIT_AI_ENCRYPTION_KEY` secrets. The existing `spirit_ai_settings` table stores each user's encrypted key; no new database migration is needed.
+The Supabase `spirit-ai` Edge Function requires `SUPABASE_URL`, `SUPABASE_ANON_KEY` (or `SUPABASE_PUBLISHABLE_KEY`), `SUPABASE_SERVICE_ROLE_KEY`, and `SPIRIT_AI_ENCRYPTION_KEY` secrets. Existing installations must apply `supabase/updates/010-groq-ai-provider.sql`. Fresh installations use `supabase/schema.sql`.
 
-Gemini usage follows the quota and billing terms of the Google account that owns the API key. File attachments sent directly to Gemini are limited to 4 MB; text-based PDFs are extracted in the browser and summarised in sections.
+Gemini supports text, images, and scanned PDFs (direct attachments up to 4 MB). Groq currently supports text chat and text-based PDF summaries; use Gemini for image understanding. Provider quotas and billing terms are set by each provider.
 
 Never commit API keys or server secrets. See the development guide for deployment details.
 
