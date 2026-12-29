@@ -1815,3 +1815,18 @@ a,.link{color:#a7ddcb}
 #members-toggle .header-icon{
   width:13px!important;height:13px!important;flex:0 0 13px!important;
 }
+
+
+/* Give the chat, Memories, Chit Chat and subject-room headers a little more height. */
+.main > .channel-header{
+  min-height:108px!important;
+  grid-template-rows:46px 50px!important;
+}
+@media (max-width:760px){
+  .main > .channel-header{
+    min-height:0!important;
+    padding-top:12px!important;
+    padding-bottom:11px!important;
+    row-gap:9px!important;
+  }
+}
