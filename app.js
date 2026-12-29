@@ -3371,6 +3371,10 @@ function renderSpiritAiView() {
   fileInput.addEventListener("change", () => {
     const file = fileInput.files?.[0];
     if (!file) return;
+    if (state.ai.provider === "groq") {
+      fileInput.value = "";
+      return toast("Groq currently supports text only. Switch to Gemini to attach PDFs or images.");
+    }
     if (!spiritAiMimeType(file)) {
       fileInput.value = "";
       return toast("Attach a PDF, PNG, JPEG, or WebP file.");
