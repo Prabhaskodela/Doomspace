@@ -1331,10 +1331,14 @@ function renderMessages(toBottom = false) {
   const hiddenIds = new Set(local.get(hiddenMessagesKey()) || []);
   const visibleMessages = state.messages.filter((message) => !hiddenIds.has(message.id));
   const nodes = [];
-  if (!state.channel.course_code && visibleMessages.length < PAGE_SIZE) {
+  // Keep the welcome card only in the general Chit Chat room.
+  // Subject rooms (including subjects without a course code) start directly
+  // with their messages and never show the welcome heading or intro icon.
+  const isChitChat = channelDisplayName(state.channel.name).trim().toLowerCase() === "chit chat";
+  if (isChitChat && visibleMessages.length < PAGE_SIZE) {
     nodes.push(el("div", { class: "channel-intro" },
       el("div", { class: "intro-hash", text: "💬", "aria-hidden": "true" }),
-      el("h3", { text: `Welcome to ${channelDisplayName(state.channel.name)}${state.channel.course_code ? ` · ${state.channel.course_code}` : ""}` }),
+      el("h3", { text: `Welcome to ${channelDisplayName(state.channel.name)}` }),
       el("p", { class: "muted", text: "Share notes, PDFs and screenshots here. Everyone in the workspace can see them, and anyone can save an AI summary of a file for the rest." })));
   }
   const reactionsByMessage = new Map();
