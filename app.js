@@ -3278,7 +3278,7 @@ async function openSpiritAiSettings() {
     el("option", { value: "auto" }, "Smart Auto · Groq primary, Gemini fallback"), el("option", { value: "groq" }, "Groq · manual"), el("option", { value: "gemini" }, "Gemini · manual"));
   const memoryStatus = el("p", { class: "muted small", text: "Loading approved memories…" });
   const memoryInput = el("textarea", {
-    class: "input",
+    class: "input spirit-ai-memory-input",
     rows: 2,
     maxlength: 500,
     placeholder: "Example: I prefer beginner-friendly explanations with small Python examples.",
@@ -3303,7 +3303,7 @@ async function openSpiritAiSettings() {
       }, "Remove"))));
   };
   const addMemoryButton = el("button", {
-    class: "btn small",
+    class: "btn spirit-ai-memory-add",
     type: "button",
     onclick: async () => {
       const memory = memoryInput.value.trim();
