@@ -38,7 +38,7 @@ assert.match(redirect, /location\.replace\(destination\.href\)/, "legacy /hub/ U
 assert.match(redirect, /destination\.search = location\.search/, "legacy redirect must preserve query parameters");
 JSON.parse(read("manifest.json"));
 assert.match(html, /Doom Space/);
-assert.match(html, /spirited-workspace-logo|assets\/icons/);
+assert.match(html, /doom-space-logo|assets\/icons/);
 for (const table of ["hub_profiles", "hub_workspaces", "hub_members", "hub_channels", "hub_files", "hub_messages"]) {
   assert.match(schema, new RegExp("create table(?: if not exists)? public\\." + table + "\\b", "i"), "schema must define public." + table);
 }
