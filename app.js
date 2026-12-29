@@ -3149,6 +3149,8 @@ async function openSpiritAiSettings() {
     "aria-label": "Gemini API key",
   });
   const keyState = el("p", { class: "muted small", text: "" });
+  const providerSelect = el("select", { class: "input", "aria-label": "Choose AI provider" },
+    el("option", { value: "gemini" }, "Google Gemini"), el("option", { value: "groq" }, "Groq"));
   const memoryStatus = el("p", { class: "muted small", text: "Loading approved memories…" });
   const memoryInput = el("textarea", {
     class: "input",
@@ -3210,16 +3212,16 @@ async function openSpiritAiSettings() {
     ".");
   const body = el("div", { class: "ai-form spirit-ai-settings" },
     el("div", { class: "spirit-ai-setting-card" },
-      el("strong", { text: "Gemini API key" }),
-      el("p", { class: "muted small", text: "Bring your own key. Your Google account's Gemini quota and billing terms apply." }),
-      keyInput, keyState, help),
+      el("strong", { text: "AI provider" }),
+      el("p", { class: "muted small", text: "Choose Gemini or Groq. You can save a key for each and switch whenever you want." }),
+      providerSelect, keyInput, keyState, help),
     el("div", { class: "spirit-ai-setting-card" },
       el("strong", { text: "Approved memories" }),
       el("p", { class: "muted small", text: "Add only details you want Spirit AI to remember. Nothing is saved automatically." }),
       memoryInput, addMemoryButton, memoryStatus, memoryList),
     el("div", { class: "spirit-ai-setting-card" },
-      el("strong", { text: "Model selection" }),
-      el("p", { class: "muted small", text: "Automatic. Spirit AI selects a supported Gemini Flash model; no manual model switching is needed." })),
+      el("strong", { text: "Provider capabilities" }),
+      el("p", { class: "muted small", text: "Gemini supports text, images and scanned PDFs. Groq supports fast text chat and text-based PDF summaries." })),
     el("div", { class: "spirit-ai-setting-card" },
       el("strong", { text: "Privacy" }),
       el("p", { class: "muted small", text: "Your prompts and attached files are sent to Google Gemini to generate answers. Do not submit confidential material unless you are comfortable sharing it with Google." })),
