@@ -5,7 +5,7 @@ A shared digital workspace for class communities to chat, organize subjects, sha
 ## Preview
 
 <!-- Add your screenshot at assets/doomspace-preview.png -->
-![Doom Space preview](assets/doomspace-preview.png)<img width="2534" height="1328" alt="image" src="https://github.com/user-attachments/assets/9541022b-14ee-4be6-bd3e-fcd658bb6d2c" />
+<img width="2534" height="1328" alt="image" src="https://github.com/user-attachments/assets/9541022b-14ee-4be6-bd3e-fcd658bb6d2c" />
 
 
 **Live app:** https://doomspace.vercel.app/
