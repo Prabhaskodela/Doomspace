@@ -3284,10 +3284,12 @@ async function openSpiritAiSettings() {
         configured = state.ai.groqConfigured || state.ai.geminiConfigured;
         state.spiritAiConfigured = configured;
         state.ai.configured = configured;
+        providerSelect.value = state.ai.provider;
+        keyProviderSelect.value = state.ai.groqConfigured ? "groq" : "gemini";
         if (state.tab === "ai" && state.channel) renderAiView();
         keyInput.value = "";
-        keyState.textContent = "Gemini: " + (state.ai.geminiConfigured ? "connected" : "not connected") + " · Groq: " + (state.ai.groqConfigured ? "connected" : "not connected");
-        status.textContent = configured ? state.ai.provider + " is still connected." : "No AI provider key is saved.";
+        updateKeyControls();
+        status.textContent = configured ? (state.ai.provider === "auto" ? "Smart Auto remains selected." : state.ai.provider + " remains selected.") : "No AI provider key is saved.";
         remove.hidden = !configured;
         toast("Selected provider key removed");
       } catch (error) {
@@ -3476,7 +3478,6 @@ function renderSpiritAiThread() {
       class: "ask-msg md spirit-ai-answer" + (message.pending && message.text ? " is-streaming" : ""),
       html: message.text ? markdown(message.text) : '<span class="busy-dot"></span>',
     });
-    if (message.provider) node.append(el("div", { class: "ai-provider-stamp", text: "Answered by " + (message.provider === "groq" ? "Groq" : "Gemini") + (message.fallbackFrom ? " · fallback from " + (message.fallbackFrom === "groq" ? "Groq" : "Gemini") : "") }));
     if (message.provider) node.append(el("div", { class: "ai-provider-stamp", text: "Answered by " + (message.provider === "groq" ? "Groq" : "Gemini") + (message.fallbackFrom ? " · fallback from " + (message.fallbackFrom === "groq" ? "Groq" : "Gemini") : "") }));
     if (message.failed) node.setAttribute("role", "alert");
     return node;
