@@ -136,21 +136,23 @@ function splitText(text, size = 14000) {
   if (rest) parts.push(rest); return parts;
 }
 
-async function generate(client, workspaceId, prompt, signal) {
-  const result = await spiritAiRequest(client, { action: "workspace:summarize", workspaceId, prompt }, { signal });
-  if (!result.text?.trim()) throw new Error("Gemini returned an empty summary. Try again."); return result.text.trim();
+async function generate(client, workspaceId, prompt, signal, provider = "gemini") {
+  const result = await spiritAiRequest(client, { action: "workspace:summarize", workspaceId, prompt, provider }, { signal });
+  if (!result.text?.trim()) throw new Error(provider + " returned an empty summary. Try again."); return result.text.trim();
 }
 
 export async function askGemini(client, options) {
   const history = (options.history || []).map((item) => ({ role: item.role === "assistant" ? "model" : item.role, text: item.text }));
-  const result = await spiritAiRequest(client, { action: "workspace:chat", workspaceId: options.workspaceId, prompt: options.prompt, history, file: options.file || null });
+  const result = await spiritAiRequest(client, { action: "workspace:chat", workspaceId: options.workspaceId, prompt: options.prompt, history, file: options.file || null, provider: options.provider || "gemini" });
   if (!result.text?.trim()) throw new Error("Gemini returned an empty answer. Please try again."); return result.text.trim();
 }
 
 export async function summarizeFile(file, options) {
   const client = options.client, workspaceId = options.workspaceId, signal = options.signal;
   options.onStatus?.("Reading the file…");
+  const provider = options.provider || "gemini";
   if (file.type !== "application/pdf") {
+    if (provider === "groq") throw new Error("Groq text models cannot analyze images. Select Gemini for image summaries.");
     if (!["image/png", "image/jpeg", "image/webp"].includes(file.type)) throw new Error("Gemini supports PDF, PNG, JPEG and WebP files.");
     options.onStatus?.("Sending image to Gemini…");
     const result = await spiritAiRequest(client, { action: "workspace:summarize", workspaceId, prompt: "Summarise this study image named " + file.name + ". Use an In short section, key points and important definitions or code. Explain visible code when present; do not guess unreadable content.", file }, { signal });
@@ -159,6 +161,7 @@ export async function summarizeFile(file, options) {
   }
   const parsed = await readPdf(file);
   if (!parsed.text) {
+    if (provider === "groq") throw new Error("This scanned PDF needs image understanding. Select Gemini to summarize it.");
     if (file.size > 4 * 1024 * 1024) throw new Error("This scanned PDF is over Gemini’s 4 MB attachment limit. Compress it or upload a smaller copy.");
     options.onStatus?.("Reading scanned PDF with Gemini…");
     const result = await spiritAiRequest(client, { action: "workspace:summarize", workspaceId, prompt: "Read this scanned PDF named " + file.name + " and create clear study notes with an In short section, 4–8 key points, and important definitions or code.", file }, { signal });
@@ -169,7 +172,7 @@ export async function summarizeFile(file, options) {
   const notes = [];
   for (let i = 0; i < Math.min(parts.length, 8); i += 1) {
     options.onStatus?.("Summarising section " + (i + 1) + " of " + parts.length + "…");
-    notes.push((await generate(client, workspaceId, "Create accurate study notes for part " + (i + 1) + " of " + parts.length + " of " + file.name + ". Preserve order; include key ideas, definitions, rules and code. Do not invent details.\n\n" + parts[i], signal)).slice(0, 1200));
+    notes.push((await generate(client, workspaceId, "Create accurate study notes for part " + (i + 1) + " of " + parts.length + " of " + file.name + ". Preserve order; include key ideas, definitions, rules and code. Do not invent details.\n\n" + parts[i], signal, provider)).slice(0, 1200));
   }
   options.onStatus?.("Combining all sections into one summary…");
   return generate(client, workspaceId, "Combine these notes into one coherent summary of " + file.name + ". Remove repetition and preserve key facts and original order. Use **In short:**, #### Key points and #### Worth remembering.\n\n" + notes.map((note, i) => "Section " + (i + 1) + ":\n" + note).join("\n\n"), signal) + (parts.length > 8 ? "\n\n*This summary covers the first 8 sections of " + parts.length + ".*" : "");
