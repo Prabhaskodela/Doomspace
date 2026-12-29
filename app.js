@@ -2832,6 +2832,7 @@ function renderAiThread() {
   box.replaceChildren(...thread.map((message, index) => {
     if (message.role === "user") return el("div", { class: "ask-msg own", text: message.text });
     const node = el("div", { class: `ask-msg md${message.pending && message.text ? " is-streaming" : ""}`, html: message.text ? markdown(message.text) : '<span class="busy-dot"></span>' });
+    if (message.provider) node.append(el("div", { class: "ai-provider-stamp", text: "Answered by " + (message.provider === "groq" ? "Groq" : "Gemini") + (message.fallbackFrom ? " · fallback from " + (message.fallbackFrom === "groq" ? "Groq" : "Gemini") : "") }));
     if (!message.pending && !message.failed) {
       node.append(el("div", { class: "ask-actions" },
         el("button", { class: "link", type: "button", onclick: () => shareAiAnswer(thread[index - 1]?.text, message.text) }, `Share in ${channelDisplayName(state.channel.name)}`)));
@@ -2866,7 +2867,10 @@ async function askAi(question) {
   thread.push({ role: "user", text: question }, answer); state.aiBusy = true; renderAiThread(); aiPet?.setMood("thinking");
   try {
     const messages = await aiMessages(channel, question);
-    answer.text = await askGemini(supabase, { workspaceId: state.workspace.id, prompt: messages.prompt, history, file: messages.file, provider: state.ai.provider });
+    const result = await askGemini(supabase, { workspaceId: state.workspace.id, prompt: messages.prompt, history, file: messages.file, provider: state.ai.provider });
+    answer.text = result.text;
+    answer.provider = result.provider;
+    answer.fallbackFrom = result.fallbackFrom || null;
   } catch (error) { Object.assign(answer, { text: "Couldn’t answer: " + (error.message || "Gemini couldn’t answer right now."), failed: true }); }
   answer.pending = false; state.aiBusy = false; aiPet?.setMood(answer.failed ? "failed" : "done");
   local.set(aiKey(channel.id), thread.slice(-40));
@@ -3254,7 +3258,7 @@ async function openSpiritAiSettings() {
     configured = state.ai.groqConfigured || state.ai.geminiConfigured;
     keyInput.placeholder = "Paste your " + (state.ai.provider === "groq" ? "Groq" : "Gemini") + " API key";
     keyState.textContent = "Gemini: " + (state.ai.geminiConfigured ? "connected" : "not connected") + " · Groq: " + (state.ai.groqConfigured ? "connected" : "not connected");
-    status.textContent = configured ? state.ai.provider + " is ready to use." : "Add your " + state.ai.provider + " API key to enable Spirit AI.";
+    status.textContent = configured ? (state.ai.provider === "auto" ? "Smart Auto is ready. Groq is primary; Gemini is fallback." : state.ai.provider + " is ready to use.") : "Add a Groq or Gemini API key to enable AI.";
     state.spiritAiConfigured = configured;
     state.ai.configured = configured;
   } catch (error) {
@@ -3313,9 +3317,11 @@ async function openSpiritAiSettings() {
   try {
     let result;
     if (apiKey) {
-      status.textContent = "Verifying and saving your " + selectedProvider + " key securely…";
-      result = await saveSpiritAiSettings(supabase, selectedProvider, apiKey);
-    } else if (selectedProvider === "groq" ? state.ai.groqConfigured : state.ai.geminiConfigured) {
+      const keyProvider = selectedProvider === "gemini" ? "gemini" : "groq";
+      status.textContent = "Verifying and saving your " + keyProvider + " key securely…";
+      result = await saveSpiritAiSettings(supabase, keyProvider, apiKey);
+      if (selectedProvider === "auto") result = await setSpiritAiProvider(supabase, "auto");
+    } else if (selectedProvider === "auto" ? (state.ai.groqConfigured || state.ai.geminiConfigured) : selectedProvider === "groq" ? state.ai.groqConfigured : state.ai.geminiConfigured) {
       result = await setSpiritAiProvider(supabase, selectedProvider);
     } else {
       toast("Add a " + selectedProvider + " API key before selecting it.");
@@ -3426,7 +3432,10 @@ function renderSpiritAiView() {
     "aria-label": "Ask Spirit AI",
   }, "↗"));
   $("spirit-ai-view").replaceChildren(
-    el("p", { class: "spirit-ai-disclosure", text: "Prompts and supported attachments are sent to the selected provider (Google Gemini or Groq). Avoid sharing sensitive information." }),
+    el("div", { class: "spirit-ai-toolbar" },
+      el("div", { class: "spirit-ai-heading" }, el("h2", { text: "Ask anything" }), el("p", { class: "muted small", text: "Study, coding, explanations and everyday questions." })),
+      el("button", { class: "btn small ghost", type: "button", onclick: openSpiritAiSettings }, (state.ai.provider === "auto" ? "Smart Auto · Groq first" : state.ai.provider === "groq" ? "Groq selected" : "Gemini selected") + " · Settings")),
+    el("p", { class: "spirit-ai-disclosure", text: "Your provider choice is remembered. Smart Auto clearly labels any fallback. Avoid sharing sensitive information." }),
     el("div", { class: "ai-thread spirit-ai-thread", id: "spirit-ai-thread" }),
     el("div", { class: "spirit-ai-composer-wrap" }, fileRow, form));
   renderSpiritAiThread();
@@ -3453,6 +3462,7 @@ function renderSpiritAiThread() {
       class: "ask-msg md spirit-ai-answer" + (message.pending && message.text ? " is-streaming" : ""),
       html: message.text ? markdown(message.text) : '<span class="busy-dot"></span>',
     });
+    if (message.provider) node.append(el("div", { class: "ai-provider-stamp", text: "Answered by " + (message.provider === "groq" ? "Groq" : "Gemini") + (message.fallbackFrom ? " · fallback from " + (message.fallbackFrom === "groq" ? "Groq" : "Gemini") : "") }));
     if (message.failed) node.setAttribute("role", "alert");
     return node;
   }));
@@ -3471,7 +3481,7 @@ async function sendSpiritAi(prompt, file) {
   state.spiritAiBusy = true;
   renderSpiritAiThread();
   try {
-    answer.text = await requestSpiritAi(supabase, {
+    const result = await requestSpiritAi(supabase, {
       workspaceId: workspace.id,
       prompt,
       history,
