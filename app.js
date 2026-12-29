@@ -2922,13 +2922,16 @@ function renderAiView() {
   const toolbar = el("div", { class: "ask-ai-toolbar" },
     el("button", { class: "btn small ghost ask-ai-provider", type: "button", onclick: openSpiritAiSettings, title: "Change AI provider" },
       el("span", { class: "ask-ai-provider-dot" }), providerLabel, " · Settings"));
-  const form = el("form", { class: "composer", onsubmit: (event) => {
+  const uploadInput = el("input", { type: "file", accept: "application/pdf,image/png,image/jpeg,image/webp,image/gif", multiple: true, hidden: true });
+  const uploadButton = el("label", { class: "attach ask-ai-attach", title: "Upload files to this channel", "aria-label": "Upload files" }, uploadInput, "＋");
+  uploadInput.addEventListener("change", () => { const files = [...uploadInput.files]; uploadInput.value = ""; if (files.length) uploadFiles(files); });
+  const form = el("form", { class: "composer ask-ai-composer", onsubmit: (event) => {
     event.preventDefault();
     const question = input.value.trim();
     if (!question || state.aiBusy) return;
     input.value = "";
     askAi(question);
-  } }, input, el("button", { class: "send", type: "submit", "aria-label": "Ask" }, "↗"));
+  } }, uploadButton, input, el("button", { class: "send", type: "submit", "aria-label": "Ask" }, "↗"));
   $("ai-view").replaceChildren(toolbar, el("div", { class: "ai-thread", id: "ai-thread" }), form);
   renderAiThread();
 }
@@ -3630,29 +3633,9 @@ function renderSpiritAiView() {
     type: "submit",
     "aria-label": "Ask Spirit AI",
   }, "↗"));
-  const studyModes = el("section", { class: "spirit-ai-study-modes", "aria-label": "Quick start prompts" },
-    el("div", { class: "spirit-ai-prompts-heading" },
-      el("span", { class: "spirit-ai-modes-label", text: "QUICK START" }),
-      el("p", { text: "Choose a starting point, or type your own question below." })),
-    el("div", { class: "spirit-ai-prompt-grid" },
-      ...[
-        ["✦", "Exam preparation", "Build a focused revision plan and practise key concepts.", "Create a focused exam preparation guide for my current learning workspace. Include the most important concepts, likely exam-style questions, common mistakes, a short revision plan, and clear beginner-friendly explanations."],
-        ["▤", "Study notes", "Turn a topic into clear, exam-ready notes.", "Create structured, exam-ready study notes based on my current learning workspace. Include definitions, key points, examples, and a concise last-minute revision summary."]
-      ].map(([icon, label, description, prompt]) => el("button", {
-        class: "spirit-ai-mode-button",
-        type: "button",
-        onclick: () => {
-          if (state.spiritAiBusy) return;
-          sendSpiritAi(prompt, null);
-        }
-      }, el("span", { class: "spirit-ai-mode-icon", "aria-hidden": "true", text: icon }),
-      el("span", { class: "spirit-ai-mode-copy" },
-        el("strong", { text: label }),
-        el("small", { text: description })),
-      el("span", { class: "spirit-ai-mode-arrow", "aria-hidden": "true", text: "↗" })))));
   $("spirit-ai-view").replaceChildren(
     el("div", { class: "ai-thread spirit-ai-thread", id: "spirit-ai-thread" }),
-    el("div", { class: "spirit-ai-composer-wrap" }, studyModes, fileRow, form));
+    el("div", { class: "spirit-ai-composer-wrap" }, fileRow, form));
   renderSpiritAiThread();
 }
 
