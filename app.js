@@ -921,6 +921,7 @@ function renderHeader() {
   const roomThemes = ["#65d6c8", "#b69cff", "#ff9c72", "#e4c76a", "#78b8ff", "#ef8fbd"];
   document.querySelector(".main")?.style.setProperty("--room-accent", roomThemes[Math.max(0, roomIndex) % roomThemes.length]);
   const special = state.workspace && { "spirit-ai": ["doom", "Spirit AI"], memories: ["camera", "Memories"], admin: ["🛠", "Admin panel"] }[state.view];
+  document.querySelector(".channel-header")?.classList.toggle("special-view-header", state.view === "spirit-ai" || state.view === "memories");
   document.querySelector(".channel-title").hidden = !channel && !special;
   document.querySelector(".tabs").hidden = !channel;
   const toolbar = $("subject-toolbar");
