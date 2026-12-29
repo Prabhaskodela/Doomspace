@@ -3086,3 +3086,100 @@ html,body,.app{background:#101113!important;color:#f4f4f5!important}
   border:0!important;
   box-shadow:none!important;
 }
+
+
+/* Doom Space login — charcoal black and soft graphite finish */
+.auth-screen{
+  background:
+    radial-gradient(ellipse at 18% 16%,#34343b55 0,transparent 38%),
+    radial-gradient(ellipse at 86% 82%,#29252b48 0,transparent 36%),
+    linear-gradient(145deg,#090a0d 0%,#111216 48%,#090a0c 100%)!important;
+  color:#f2f1ef;
+}
+.auth-screen::before{
+  background:
+    linear-gradient(90deg,#ffffff04 1px,transparent 1px),
+    linear-gradient(#ffffff04 1px,transparent 1px);
+  background-size:64px 64px;
+  mask-image:radial-gradient(ellipse at center,#000 15%,transparent 78%);
+}
+.auth-screen::after{
+  background:radial-gradient(circle at 42% 48%,#aaa0b51a,#aaa0b508 38%,transparent 70%);
+}
+.auth-brand-row{color:#f0efed}
+.auth-brand-icon{filter:grayscale(.18) drop-shadow(0 5px 18px #0009)}
+.auth-eyebrow{color:#c8c2ce}
+.auth-live-dot{background:#c7bdce;box-shadow:0 0 13px #c7bdce88}
+.auth-showcase h2{color:#f4f2f0}
+.auth-showcase h2 span{color:#c8bdce;text-shadow:0 0 34px #c8bdce20}
+.auth-hero-description{color:#a5a3aa}
+.auth-preview{
+  border-color:#ffffff18;
+  background:linear-gradient(145deg,#1a1b20ed,#111216ed);
+  box-shadow:0 28px 76px #0009;
+}
+.auth-preview-top{border-bottom-color:#ffffff0d;background:#ffffff04}
+.auth-preview-dot{background:#777780}
+.auth-preview-label,.auth-preview-sub{color:#85838c}
+.auth-preview-rail{background:#101115;border-right-color:#ffffff0d}
+.auth-preview-logo{background:#c8bdce;color:#17151a}
+.auth-preview-heading{color:#e9e7e9}
+.auth-preview-rail i,.auth-preview-channels span,.auth-preview-message span{border-color:#ffffff17;background:#ffffff08}
+.auth-preview-channels span{color:#b8b4bd}
+.auth-preview-message b{background:#8d8793}
+.auth-preview-message span{background:#ffffff12}
+.auth-footnote{color:#77747e}
+.auth-card{
+  border:1px solid #ffffff1b!important;
+  border-radius:26px!important;
+  background:
+    radial-gradient(ellipse at 90% 0%,#ffffff0a,transparent 42%),
+    linear-gradient(150deg,#202126 0%,#191a1f 48%,#141519 100%)!important;
+  box-shadow:0 38px 110px #000b,0 1px 0 #ffffff0a inset,0 0 0 1px #ffffff03!important;
+  backdrop-filter:blur(28px);
+}
+.auth-card::before{background:linear-gradient(90deg,transparent,#c8bdce55,#c8bdce12,transparent)!important}
+.auth-card::after{border-color:#c8bdce0b;box-shadow:0 0 0 22px #c8bdce05,0 0 0 45px #c8bdce03}
+.auth-card-kicker{color:#c9bfce!important}
+.auth-card h1{color:#f5f3f2!important}
+.auth-card-heading>p{color:#aaa8b0!important}
+.auth-card .field>span{color:#d8d5da!important}
+.auth-card .input{
+  border-color:#ffffff19!important;
+  background:linear-gradient(110deg,#111216,#15161b)!important;
+  color:#f4f2f3!important;
+  box-shadow:inset 0 1px 0 #ffffff05,0 7px 18px #0003!important;
+}
+.auth-card .input:hover{border-color:#c8bdce55!important;background:#17181e!important}
+.auth-card .input:focus{border-color:#c8bdceaa!important;background:#17181e!important;box-shadow:0 0 0 4px #c8bdce16,0 10px 24px #0004!important}
+.auth-card .input::placeholder{color:#777680!important}
+.auth-card .auth-password-toggle{color:#c9bfce!important}
+.auth-card .auth-forgot-row .link,.auth-card .auth-recovery-back{color:#d0c5d6!important}
+.auth-card .btn.primary.wide{
+  border:1px solid #e2d9e8!important;
+  background:linear-gradient(115deg,#e0d9e5 0%,#c8bdce 52%,#b2a7ba 100%)!important;
+  color:#17151a!important;
+  box-shadow:0 13px 30px #0005,inset 0 1px 0 #ffffffa0!important;
+}
+.auth-card .btn.primary.wide:hover{filter:brightness(1.07);box-shadow:0 17px 36px #0007,inset 0 1px 0 #ffffffb0!important}
+.auth-card .auth-divider{color:#85818b!important}
+.auth-card .auth-divider::before,.auth-card .auth-divider::after{background:#ffffff19!important}
+.auth-card .google-auth{
+  border-color:#ffffff22!important;
+  background:linear-gradient(120deg,#ffffff0b,#ffffff04)!important;
+  color:#efedf0!important;
+}
+.auth-card .google-auth:hover{border-color:#c8bdce70!important;background:#c8bdce0e!important}
+.auth-card .auth-switch{color:#aaa7b0!important}
+.auth-card .auth-switch .link,.auth-card #auth-switch{color:#d0c5d6!important}
+.auth-card .auth-recovery{border-color:#c8bdce24!important;background:linear-gradient(145deg,#c8bdce0a,#ffffff03)!important}
+.auth-card .auth-recovery-heading h2{color:#f0edf1!important}
+.auth-card .auth-recovery-heading p{color:#aaa8b0!important}
+.auth-card .invite-note{border-color:#c8bdce2d!important;background:#c8bdce0b!important;color:#ded8e2!important}
+.auth-card .auth-card-kicker{color:#c9bfce!important}
+.auth-card .form-error.ok{border-color:#a6b9a340!important;background:#a6b9a30d!important;color:#d0dfd0!important}
+@media(max-width:700px){
+  .auth-screen{background:
+    radial-gradient(ellipse at 50% 0%,#34343b55 0,transparent 42%),
+    linear-gradient(145deg,#090a0d 0%,#111216 55%,#090a0c 100%)!important}
+}
