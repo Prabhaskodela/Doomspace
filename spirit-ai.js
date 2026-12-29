@@ -89,8 +89,8 @@ export async function spiritAiRequest(client, payload, { signal, onProgress } = 
   return result;
 }
 
-export async function askSpiritAi(client, { workspaceId, prompt, history = [], file = null, approvedMemories = [], signal, onProgress }) {
-  const result = await spiritAiRequest(client, { action: "chat", workspaceId, prompt, history, file, approvedMemories }, { signal, onProgress });
+export async function askSpiritAi(client, { workspaceId, prompt, history = [], file = null, approvedMemories = [], provider = "gemini", signal, onProgress }) {
+  const result = await spiritAiRequest(client, { action: "chat", workspaceId, prompt, history, file, approvedMemories, provider }, { signal, onProgress });
   if (typeof result.text !== "string" || !result.text.trim()) throw new Error("Spirit AI returned an empty answer. Please try again.");
   return result.text;
 }
@@ -99,10 +99,14 @@ export async function getSpiritAiSettings(client) {
   return spiritAiRequest(client, { action: "settings:get" });
 }
 
-export async function saveSpiritAiSettings(client, apiKey) {
-  return spiritAiRequest(client, { action: "settings:save", apiKey });
+export async function saveSpiritAiSettings(client, provider, apiKey) {
+  return spiritAiRequest(client, { action: "settings:save", provider, apiKey });
 }
 
-export async function removeSpiritAiKey(client) {
-  return spiritAiRequest(client, { action: "settings:delete" });
+export async function setSpiritAiProvider(client, provider) {
+  return spiritAiRequest(client, { action: "settings:provider", provider });
+}
+
+export async function removeSpiritAiKey(client, provider) {
+  return spiritAiRequest(client, { action: "settings:delete", provider });
 }
