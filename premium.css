@@ -3903,55 +3903,61 @@ html,body{
 }
 
 
-/* Fix chat canvas left-side black strip: place the main panel in the actual second grid column. */
-@media(min-width:761px){
-  #app.app{grid-template-columns:280px minmax(0,1fr)!important;}
-  #app .main{grid-column:2!important;grid-row:1!important;min-width:0!important;width:100%!important;}
-}
-#app #chat-view,
-#app #chat-view>.messages{
-  width:100%!important;max-width:none!important;
-  background-color:#111318!important;
-}
-#app #chat-view::before,
-#app #chat-view::after,
-#app #chat-view>.messages::before,
-#app #chat-view>.messages::after{display:none!important;content:none!important;}
 
-
-/* Restore the real Doom Space 4-column desktop shell; nav contains the rail + sidebar. */
-@media(min-width:761px){
-  #app.app{grid-template-columns:72px 248px minmax(0,1fr) 240px!important;}
-  #app .main{grid-column:3!important;grid-row:1!important;width:100%!important;min-width:0!important;}
+/* DOOM SPACE — consolidated layout rules.
+   Keep the native four-column shell on wide screens, use the existing
+   members drawer at medium widths, and a single content column on mobile. */
+#app.app{
+  display:grid!important;
+  grid-template-rows:minmax(0,1fr)!important;
+  width:100%!important;height:100vh!important;height:100dvh!important;
+  min-height:0!important;max-height:100dvh!important;overflow:hidden!important;
 }
 @media(min-width:1101px){
-  #app.app{grid-template-columns:72px 248px minmax(0,1fr) 240px!important;}
+  #app.app{grid-template-columns:72px 248px minmax(0,1fr) 240px!important}
+  #app .main{grid-column:3!important}
 }
 @media(min-width:761px) and (max-width:1100px){
-  #app.app{grid-template-columns:72px 248px minmax(0,1fr)!important;}
+  #app.app{grid-template-columns:72px 248px minmax(0,1fr)!important}
+  #app .main{grid-column:3!important}
 }
-#app #chat-view{width:100%!important;min-width:0!important;max-width:none!important;}
-#app #chat-view>.messages{width:100%!important;min-width:0!important;}
-
-
-/* Restore the original visible workspace wallpaper across conversation screens.
-   Keep a light readability veil instead of the opaque graphite overlay. */
+@media(max-width:760px){
+  #app.app{grid-template-columns:minmax(0,1fr)!important}
+  #app .main{grid-column:1!important}
+}
+#app .main{
+  grid-row:1!important;display:flex!important;flex-direction:column!important;
+  min-width:0!important;min-height:0!important;width:100%!important;
+  height:100%!important;max-height:100%!important;overflow:hidden!important;
+}
+#app .main>section[hidden],#app .main>div[hidden]{display:none!important}
+#app .main>.channel-header{flex:0 0 76px!important;min-width:0!important}
+#app .main>#chat-view:not([hidden]),
+#app .main>#ai-view:not([hidden]),
+#app .main>#spirit-ai-view:not([hidden]){
+  display:flex!important;flex:1 1 0%!important;flex-direction:column!important;
+  min-width:0!important;min-height:0!important;width:100%!important;
+  max-width:none!important;overflow:hidden!important;
+}
+#app #chat-view>.messages{flex:1 1 0%!important;min-height:0!important;width:100%!important;min-width:0!important}
+#app #chat-view>.composer{flex:0 0 auto!important;max-width:1040px!important}
 #chat-view.has-background{
   background-image:
-    linear-gradient(180deg,rgba(12,15,22,.16),rgba(12,15,22,.30)),
+    linear-gradient(180deg,rgba(12,15,22,.12),rgba(12,15,22,.24)),
     var(--chat-background)!important;
   background-position:center,center!important;
   background-size:cover,cover!important;
   background-repeat:no-repeat,no-repeat!important;
   background-color:transparent!important;
 }
-#chat-view.has-background>.messages,
-#chat-view.has-background>.composer{
-  background-color:transparent!important;
-}
+#chat-view.has-background>.messages,#chat-view.has-background>.composer{background-color:transparent!important}
 #chat-view:not(.has-background){
   background:
     radial-gradient(ellipse 72% 38% at 50% 0%,rgba(111,132,170,.12),transparent 76%),
     linear-gradient(180deg,#1b202b 0%,#151923 100%)!important;
 }
 #sticker-button,#sticker-picker{display:none!important}
+@media(max-width:760px){
+  #app .main>.channel-header{flex-basis:76px!important;min-height:76px!important;height:76px!important;padding:7px 10px!important}
+  #app #chat-view>.composer{width:calc(100% - 16px)!important;margin:0 auto max(9px,env(safe-area-inset-bottom))!important}
+}
