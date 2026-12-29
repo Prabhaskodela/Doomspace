@@ -1995,3 +1995,12 @@ html,body,.app{background:#101113!important;color:#f4f4f5!important}
 @media(max-width:760px){
  .nav-brand .ws-menu{right:10px!important;width:min(270px,calc(100vw - 24px))!important}
 }
+
+.ws-menu-workspace{
+ flex-direction:row!important;align-items:center!important;flex-wrap:nowrap!important;
+ gap:6px!important;white-space:nowrap!important;
+}
+.ws-menu-workspace>span:first-child{
+ overflow:hidden!important;text-overflow:ellipsis!important;min-width:0!important;
+}
+.ws-menu-workspace small{flex:0 0 auto!important;font-size:10px!important}
