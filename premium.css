@@ -2198,3 +2198,26 @@ html,body,.app{background:#101113!important;color:#f4f4f5!important}
 }
 .msg-menu>.msg-actions button.danger-text{color:#ff9aa8!important}
 .msg-menu>.msg-actions button.danger-text:hover{background:#512b38!important;color:#ffdce1!important}
+
+
+/* Override the higher-specificity legacy brown hover state on the three-dot trigger. */
+.message .msg-menu-trigger,
+.message:hover .msg-menu-trigger,
+.message:focus-within .msg-menu-trigger,
+.msg-menu[open] .msg-menu-trigger,
+.msg-menu-trigger:focus-visible{
+ background:#292b30!important;background-color:#292b30!important;
+ border:1px solid #ffffff30!important;color:#e0e1e5!important;
+ box-shadow:0 2px 8px #0005!important;opacity:1!important;
+}
+.msg-menu-trigger .msg-menu-dots,
+.msg-menu-trigger .msg-menu-dots span{
+ background:transparent!important;background-color:transparent!important;
+ color:#e0e1e5!important;border-color:transparent!important;
+}
+.message:hover .msg-menu-trigger:hover,
+.msg-menu[open] .msg-menu-trigger:hover,
+.msg-menu-trigger:focus-visible{
+ background:#3a3c42!important;background-color:#3a3c42!important;
+ border-color:#ffffff50!important;color:#fff!important;
+}
