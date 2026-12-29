@@ -3229,9 +3229,14 @@ async function openSpiritAiSettings() {
   let configured = false;
   try {
     const saved = await getSpiritAiSettings(supabase);
-    configured = Boolean(saved.configured);
-    keyState.textContent = configured ? "A Gemini key is saved securely for your account. Enter a new key to replace it." : "No Gemini key is saved yet.";
-    status.textContent = configured ? "Spirit AI is ready to use your saved key." : "Add your Gemini API key to enable Spirit AI.";
+    state.ai.provider = saved.provider || "gemini";
+    state.ai.geminiConfigured = Boolean(saved.geminiConfigured);
+    state.ai.groqConfigured = Boolean(saved.groqConfigured);
+    providerSelect.value = state.ai.provider;
+    configured = state.ai.provider === "groq" ? state.ai.groqConfigured : state.ai.geminiConfigured;
+    keyInput.placeholder = "Paste your " + (state.ai.provider === "groq" ? "Groq" : "Gemini") + " API key";
+    keyState.textContent = "Gemini: " + (state.ai.geminiConfigured ? "connected" : "not connected") + " · Groq: " + (state.ai.groqConfigured ? "connected" : "not connected");
+    status.textContent = configured ? state.ai.provider + " is ready to use." : "Add your " + state.ai.provider + " API key to enable Spirit AI.";
     state.spiritAiConfigured = configured;
     state.ai.configured = configured;
   } catch (error) {
@@ -3245,7 +3250,8 @@ async function openSpiritAiSettings() {
     onclick: async () => {
       remove.disabled = true;
       try {
-        await removeSpiritAiKey(supabase);
+        const removingProvider = providerSelect.value;
+        await removeSpiritAiKey(supabase, removingProvider);
         configured = false;
         state.spiritAiConfigured = false;
         state.ai.configured = false;
@@ -3270,7 +3276,10 @@ async function openSpiritAiSettings() {
     },
   }, "Clear chat");
   body.append(el("div", { class: "spirit-ai-settings-actions" }, clearChat));
-  const accepted = await ask({ title: "Spirit AI settings", body, okLabel: "Save key" });
+  providerSelect.addEventListener("change", () => {
+    keyInput.placeholder = "Paste your " + (providerSelect.value === "groq" ? "Groq" : "Gemini") + " API key";
+  });
+  const accepted = await ask({ title: "Spirit AI settings", body, okLabel: "Save settings" });
   if (!accepted) return;
   const apiKey = keyInput.value.trim();
   if (!apiKey) {
