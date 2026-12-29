@@ -2791,7 +2791,6 @@ function fileChip(file) {
 function renderAiView() {
   const channel = state.channel;
   if (!channel) return;
-  aiPet ||= createPet();
   const configured = state.ai.configured;
   const readable = state.files.filter((file) => !file.archived_at);
   const input = el("input", { id: "ai-input", autocomplete: "off", maxlength: 4000, placeholder: `Ask about ${channelDisplayName(channel.name)}, or anything else…`, "aria-label": "Your question", oninput: () => aiPet.wake() });
@@ -2813,11 +2812,9 @@ function renderAiView() {
     readable.length
       ? el("div", { class: "file-chips" }, el("span", { class: "muted small", text: "Read in full:" }), ...readable.map(fileChip))
       : el("p", { class: "file-chips muted small", text: state.files.length ? "This channel's files are archived. The AI still uses their saved summaries." : "No files in this channel yet. You can still ask anything." }),
-    aiPet.node,
     el("div", { class: "ai-thread", id: "ai-thread" }),
     form);
   renderAiThread();
-  if (!state.aiBusy) aiPet.wake();
 }
 
 function renderAiThread() {
