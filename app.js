@@ -318,7 +318,7 @@ $("recovery-action").addEventListener("click", async () => {
 
 function setAuthMode(mode) {
   state.authMode = mode;
-  const signup = mode === "signup";
+  const signup = mode === "signup";\n  $("auth-forgot-row").hidden = signup;
   $("auth-title").textContent = signup ? "Create your account" : "Welcome back";
   $("auth-sub").textContent = signup ? "Pick a password you'll use to sign in on any device." : "Sign in to your workspaces.";
   $("name-field").hidden = !signup;
