@@ -91,8 +91,20 @@
     </div>
   </section>
 
-  <section class="center-screen" id="auth" hidden>
-    <form class="card auth-card" id="auth-form">
+  <section class="center-screen auth-screen" id="auth" hidden>
+    <div class="auth-layout">
+      <aside class="auth-showcase" aria-label="About Doom Space">
+        <div class="auth-showcase-kicker">YOUR CLASS. ONE SPACE.</div>
+        <h2>Make room for <span>better learning.</span></h2>
+        <p>Bring your class together in one focused space. Share ideas, keep subject conversations organised and get a hand from AI whenever you need it.</p>
+        <div class="auth-feature-grid" aria-label="Doom Space features">
+          <div class="auth-feature"><span class="auth-feature-icon" aria-hidden="true">✦</span><span>Class workspaces</span></div>
+          <div class="auth-feature"><span class="auth-feature-icon" aria-hidden="true">↗</span><span>Subject channels</span></div>
+          <div class="auth-feature"><span class="auth-feature-icon" aria-hidden="true">▤</span><span>Shared resources</span></div>
+          <div class="auth-feature"><span class="auth-feature-icon" aria-hidden="true">✧</span><span>Ask AI & Spirit AI</span></div>
+        </div>
+      </aside>
+      <form class="card auth-card" id="auth-form">
       <div class="brand"><img class="brand-wordmark" src="assets/doom-space-logo.webp" alt="Doom Space"></div>
       <p class="invite-note" id="invite-note" hidden></p>
       <h1 id="auth-title">Welcome back</h1>
@@ -105,7 +117,8 @@
       <div class="auth-divider" aria-hidden="true"><span>OR</span></div>
       <button class="btn wide google-auth" id="google-sign-in" type="button"><span class="google-mark" aria-hidden="true">G</span>Continue with Google</button>
       <p class="auth-switch"><span id="auth-switch-text">New here?</span> <button type="button" class="link" id="auth-switch">Create an account</button></p>
-    </form>
+      </form>
+    </div>
   </section>
 
   <div class="app" id="app" hidden>

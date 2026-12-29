@@ -280,7 +280,7 @@ Deno.serve(async (req) => {
       } catch { return response(req, { error: "Groq and Gemini are temporarily unreachable. Try again shortly." }, 503); }
     } else return response(req, { error: "Spirit AI cannot reach " + provider + " right now. Try again shortly." }, 503);
   }
-  if (autoMode && provider === "groq" && !fallbackFrom && (aiResponse.status === 429 || aiResponse.status >= 500) && savedSettings?.gemini_key_ciphertext) {
+  if (autoMode && provider === "groq" && !fallbackFrom && !aiResponse.ok && savedSettings?.gemini_key_ciphertext) {
     fallbackFrom = "groq";
     answeredBy = "gemini";
     const geminiKey = await decryptSecret(savedSettings, user.id, "gemini");
@@ -297,7 +297,7 @@ Deno.serve(async (req) => {
     const providerError = await aiResponse.json().catch(() => null);
     console.error(answeredBy + " generation failed:", aiResponse.status, providerError?.error?.message || "unknown provider error");
     if ([400, 401, 403].includes(aiResponse.status)) return response(req, { error: answeredBy + " rejected this request or API key. Check your key and model access." }, 502);
-    return response(req, { error: provider + " couldn't process that request (HTTP " + aiResponse.status + "). Try again." }, 502);
+    return response(req, { error: answeredBy + " couldn't process that request (HTTP " + aiResponse.status + "). Try again." }, 502);
   }
   const result = await aiResponse.json().catch(() => null);
   const answerText = answeredBy === "groq"

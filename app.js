@@ -2792,6 +2792,17 @@ function renderAiView() {
   const channel = state.channel;
   if (!channel) return;
   const input = el("input", { id: "ai-input", autocomplete: "off", maxlength: 4000, placeholder: "Message AI…", "aria-label": "Your question" });
+  const bothKeys = state.ai.groqConfigured && state.ai.geminiConfigured;
+  const providerLabel = state.ai.provider === "auto"
+    ? (bothKeys ? "Smart Auto · Groq + Gemini" : state.ai.groqConfigured ? "Smart Auto · Groq (add Gemini for fallback)" : state.ai.geminiConfigured ? "Smart Auto · Gemini" : "Set up AI")
+    : state.ai.provider === "groq" ? "Groq · manual" : "Gemini · manual";
+  const toolbar = el("div", { class: "ask-ai-toolbar" },
+    el("div", { class: "ask-ai-intro" },
+      el("span", { class: "ask-ai-eyebrow", text: "DOOM SPACE · AI" }),
+      el("h2", { text: "Ask AI" }),
+      el("p", { text: "A little help with lessons, coding, ideas or whatever you’re working on. Ask your first question below." })),
+    el("button", { class: "btn small ghost ask-ai-provider", type: "button", onclick: openSpiritAiSettings, title: "Change AI provider" },
+      el("span", { class: "ask-ai-provider-dot" }), providerLabel, " · Settings"));
   const form = el("form", { class: "composer", onsubmit: (event) => {
     event.preventDefault();
     const question = input.value.trim();
@@ -2799,7 +2810,7 @@ function renderAiView() {
     input.value = "";
     askAi(question);
   } }, input, el("button", { class: "send", type: "submit", "aria-label": "Ask" }, "↗"));
-  $("ai-view").replaceChildren(el("div", { class: "ai-thread", id: "ai-thread" }), form);
+  $("ai-view").replaceChildren(toolbar, el("div", { class: "ai-thread", id: "ai-thread" }), form);
   renderAiThread();
 }
 
@@ -2807,11 +2818,16 @@ function renderAiThread() {
   const box = $("ai-thread");
   if (!box || !state.channel) return;
   const thread = threadFor(state.channel.id);
-  if (!thread.length) { box.replaceChildren(); return; }
+  if (!thread.length) {
+    box.replaceChildren(el("div", { class: "ai-empty-state" },
+      el("span", { class: "ai-empty-mark", "aria-hidden": "true", text: "✦" }),
+      el("h3", { text: "What are you working on?" }),
+      el("p", { text: "Start a conversation with Ask AI. You can ask for a simple explanation, help debugging code, study notes or a fresh idea." })));
+    return;
+  }
   box.replaceChildren(...thread.map((message, index) => {
     if (message.role === "user") return el("div", { class: "ask-msg own", text: message.text });
     const node = el("div", { class: `ask-msg md${message.pending && message.text ? " is-streaming" : ""}`, html: message.text ? markdown(message.text) : '<span class="busy-dot"></span>' });
-    if (message.provider) node.append(el("div", { class: "ai-provider-stamp", text: "Answered by " + (message.provider === "groq" ? "Groq" : "Gemini") + (message.fallbackFrom ? " · fallback from " + (message.fallbackFrom === "groq" ? "Groq" : "Gemini") : "") }));
     if (message.provider) node.append(el("div", { class: "ai-provider-stamp", text: "Answered by " + (message.provider === "groq" ? "Groq" : "Gemini") + (message.fallbackFrom ? " · fallback from " + (message.fallbackFrom === "groq" ? "Groq" : "Gemini") : "") }));
     if (!message.pending && !message.failed) {
       node.append(el("div", { class: "ask-actions" },
@@ -3144,11 +3160,14 @@ async function openSpiritAiSettings() {
     class: "input",
     type: "password",
     autocomplete: "new-password",
-    placeholder: "Paste your Gemini API key",
+    placeholder: "Paste the selected provider's API key",
     maxlength: 512,
     spellcheck: "false",
-    "aria-label": "Gemini API key",
+    "aria-label": "Provider API key",
   });
+  const keyProviderSelect = el("select", { class: "input", "aria-label": "Choose which API key to save" },
+    el("option", { value: "groq" }, "Groq API key"),
+    el("option", { value: "gemini" }, "Gemini API key"));
   const keyState = el("p", { class: "muted small", text: "" });
   const providerSelect = el("select", { class: "input", "aria-label": "Choose AI provider" },
     el("option", { value: "auto" }, "Smart Auto · Groq first, Gemini fallback"), el("option", { value: "groq" }, "Groq · manual"), el("option", { value: "gemini" }, "Gemini · manual"));
@@ -3216,8 +3235,10 @@ async function openSpiritAiSettings() {
   const body = el("div", { class: "ai-form spirit-ai-settings" },
     el("div", { class: "spirit-ai-setting-card" },
       el("strong", { text: "AI provider" }),
-      el("p", { class: "muted small", text: "Smart Auto uses Groq first and Gemini as a visible fallback. You can also pin either provider manually." }),
-      providerSelect, keyInput, keyState, help),
+      el("p", { class: "muted small", text: "Choose how answers are routed. In Smart Auto, Groq handles text first and Gemini takes over when Groq is unavailable. Both saved keys are needed for the full fallback setup." }),
+      el("label", { class: "field" }, el("span", { text: "Provider mode" }), providerSelect),
+      el("label", { class: "field" }, el("span", { text: "API key to add or replace" }), keyProviderSelect),
+      keyInput, keyState, help),
     el("div", { class: "spirit-ai-setting-card" },
       el("strong", { text: "Approved memories" }),
       el("p", { class: "muted small", text: "Add only details you want Spirit AI to remember. Nothing is saved automatically." }),
@@ -3237,7 +3258,8 @@ async function openSpiritAiSettings() {
     state.ai.groqConfigured = Boolean(saved.groqConfigured);
     providerSelect.value = state.ai.provider;
     configured = state.ai.groqConfigured || state.ai.geminiConfigured;
-    keyInput.placeholder = "Paste your " + (state.ai.provider === "gemini" ? "Gemini" : "Groq") + " API key";
+    keyProviderSelect.value = state.ai.groqConfigured ? "groq" : "gemini";
+    keyInput.placeholder = "Paste your " + (keyProviderSelect.value === "gemini" ? "Gemini" : "Groq") + " API key";
     keyState.textContent = "Gemini: " + (state.ai.geminiConfigured ? "connected" : "not connected") + " · Groq: " + (state.ai.groqConfigured ? "connected" : "not connected");
     status.textContent = configured ? (state.ai.provider === "auto" ? "Smart Auto is ready. Groq is primary; Gemini is fallback." : state.ai.provider + " is ready to use.") : "Add a Groq or Gemini API key to enable AI.";
     state.spiritAiConfigured = configured;
@@ -3253,7 +3275,7 @@ async function openSpiritAiSettings() {
     onclick: async () => {
       remove.disabled = true;
       try {
-        const removingProvider = providerSelect.value === "auto" ? (state.ai.groqConfigured ? "groq" : "gemini") : providerSelect.value;
+        const removingProvider = keyProviderSelect.value;
         await removeSpiritAiKey(supabase, removingProvider);
         const updated = await getSpiritAiSettings(supabase);
         state.ai.provider = updated.provider || "auto";
@@ -3283,14 +3305,19 @@ async function openSpiritAiSettings() {
     },
   }, "Clear chat");
   body.append(el("div", { class: "spirit-ai-settings-actions" }, clearChat));
+  const updateKeyControls = () => {
+    const keyProvider = keyProviderSelect.value;
+    keyInput.placeholder = "Paste your " + (keyProvider === "gemini" ? "Gemini" : "Groq") + " API key";
+    keyInput.setAttribute("aria-label", (keyProvider === "gemini" ? "Gemini" : "Groq") + " API key");
+    keyState.textContent = "Gemini: " + (state.ai.geminiConfigured ? "connected" : "not connected") + " · Groq: " + (state.ai.groqConfigured ? "connected" : "not connected");
+    remove.hidden = !(keyProvider === "groq" ? state.ai.groqConfigured : state.ai.geminiConfigured);
+  };
+  keyProviderSelect.addEventListener("change", updateKeyControls);
   providerSelect.addEventListener("change", () => {
     const selected = providerSelect.value;
-    keyInput.placeholder = "Paste your " + (selected === "gemini" ? "Gemini" : "Groq") + " API key";
-    const keyProvider = selected === "gemini" ? "gemini" : "groq";
-    keyState.textContent = keyProvider === "groq"
-      ? (state.ai.groqConfigured ? "A Groq key is saved securely." : "No Groq key saved yet.")
-      : (state.ai.geminiConfigured ? "A Gemini key is saved securely." : "No Gemini key saved yet.");
-    remove.hidden = !(keyProvider === "groq" ? state.ai.groqConfigured : state.ai.geminiConfigured);
+    status.textContent = selected === "auto"
+      ? "Smart Auto: Groq first for text, Gemini fallback. Add both keys to enable the complete setup."
+      : (selected === "groq" ? "Manual mode: always use Groq for supported text requests." : "Manual mode: always use Gemini.");
   });
   const accepted = await ask({ title: "Spirit AI settings", body, okLabel: "Save settings" });
   if (!accepted) return;
@@ -3299,10 +3326,10 @@ async function openSpiritAiSettings() {
   try {
     let result;
     if (apiKey) {
-      const keyProvider = selectedProvider === "gemini" ? "gemini" : "groq";
+      const keyProvider = keyProviderSelect.value;
       status.textContent = "Verifying and saving your " + keyProvider + " key securely…";
-      result = await saveSpiritAiSettings(supabase, keyProvider, apiKey);
-      if (selectedProvider === "auto") result = await setSpiritAiProvider(supabase, "auto");
+      await saveSpiritAiSettings(supabase, keyProvider, apiKey);
+      result = await setSpiritAiProvider(supabase, selectedProvider);
     } else if (selectedProvider === "auto" ? (state.ai.groqConfigured || state.ai.geminiConfigured) : selectedProvider === "groq" ? state.ai.groqConfigured : state.ai.geminiConfigured) {
       result = await setSpiritAiProvider(supabase, selectedProvider);
     } else {
@@ -3318,7 +3345,8 @@ async function openSpiritAiSettings() {
     if (state.tab === "ai" && state.channel) renderAiView();
     keyInput.value = "";
     keyState.textContent = "Gemini: " + (state.ai.geminiConfigured ? "connected" : "not connected") + " · Groq: " + (state.ai.groqConfigured ? "connected" : "not connected");
-    status.textContent = "Saved. " + (state.ai.provider === "auto" ? "Smart Auto uses Groq first and Gemini as fallback." : state.ai.provider + " now powers shared AI features.");
+    updateKeyControls();
+    status.textContent = "Saved. " + (state.ai.provider === "auto" ? "Smart Auto is active: Groq first, Gemini fallback when available." : state.ai.provider + " is selected manually.");
     toast("AI provider settings saved");
   } catch (error) {
     status.className = "bad small";
@@ -3420,7 +3448,7 @@ function renderSpiritAiView() {
   $("spirit-ai-view").replaceChildren(
     el("div", { class: "spirit-ai-toolbar" },
       el("div", { class: "spirit-ai-heading" }, el("h2", { text: "Ask anything" }), el("p", { class: "muted small", text: "Study, coding, explanations and everyday questions." })),
-      el("button", { class: "btn small ghost", type: "button", onclick: openSpiritAiSettings }, (state.ai.provider === "auto" ? "Smart Auto · Groq first" : state.ai.provider === "groq" ? "Groq selected" : "Gemini selected") + " · Settings")),
+      el("button", { class: "btn small ghost", type: "button", onclick: openSpiritAiSettings }, (state.ai.provider === "auto" ? (state.ai.groqConfigured && state.ai.geminiConfigured ? "Smart Auto · Groq + Gemini" : "Smart Auto") : state.ai.provider === "groq" ? "Groq selected" : "Gemini selected") + " · Settings")),
     el("p", { class: "spirit-ai-disclosure", text: "Your provider choice is remembered. Smart Auto clearly labels any fallback. Avoid sharing sensitive information." }),
     el("div", { class: "ai-thread spirit-ai-thread", id: "spirit-ai-thread" }),
     el("div", { class: "spirit-ai-composer-wrap" }, fileRow, form));
