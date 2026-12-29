@@ -1,17 +1,17 @@
-# Spirited Workspace
+# Doom Space
 
 <p align="center">
-  <img src="assets/spirited-workspace-logo.png" alt="Spirited Workspace logo" width="112">
+  <img src="assets/spirited-workspace-logo.png" alt="Doom Space logo" width="112">
 </p>
 
-<h1 align="center">Spirited Workspace</h1>
+<h1 align="center">Doom Space</h1>
 
 <p align="center">
   A shared digital space for class communities to communicate, organize coursework, exchange resources, and learn together.
 </p>
 
 <p align="center">
-  <a href="https://spiritedworkspace.vercel.app/">Live application</a> ·
+  <a href="https://doomspace.vercel.app/">Live application</a> ·
   <a href="docs/PROJECT_STRUCTURE.md">Project structure</a> ·
   <a href="docs/DEVELOPMENT.md">Development guide</a> ·
   <a href="mobile/README.md">Android app</a>
@@ -21,7 +21,7 @@
 
 ## Overview
 
-Spirited Workspace is a collaboration platform built around the way student groups work. A workspace brings classmates together; semesters and subject channels keep conversations organized; shared files and Memories keep useful material accessible; and optional AI tools help students understand their study resources.
+Doom Space is a collaboration platform built around the way student groups work. A workspace brings classmates together; semesters and subject channels keep conversations organized; shared files and Memories keep useful material accessible; and optional AI tools help students understand their study resources.
 
 The project is a static-first web application backed by Supabase, with an Android application packaged using Capacitor.
 
@@ -330,11 +330,11 @@ Before submitting a change:
 
 ## Project status
 
-Spirited Workspace is an actively developed project. Features and setup requirements may evolve; check the relevant documentation and repository workflows before deploying changes.
+Doom Space is an actively developed project. Features and setup requirements may evolve; check the relevant documentation and repository workflows before deploying changes.
 
 ## Links
 
-- **Live app:** https://spiritedworkspace.vercel.app/
+- **Live app:** https://doomspace.vercel.app/
 - **Source code:** https://github.com/Prabhaskodela/Spirit
 - **Project structure:** [docs/PROJECT_STRUCTURE.md](docs/PROJECT_STRUCTURE.md)
 - **Development guide:** [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md)
