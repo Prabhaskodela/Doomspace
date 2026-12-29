@@ -4123,3 +4123,26 @@ html,body{
 #spirit-ai-view>.spirit-ai-composer-wrap{
   background:transparent!important;
 }
+
+
+/* 2026-12-29: unify AI screens, remove decorative empty toolbar and message rules. */
+#app .main>.channel-header{flex-basis:64px!important;height:64px!important;min-height:64px!important;padding-block:0!important}
+#app .main>#ai-view:not([hidden]),#app .main>#spirit-ai-view:not([hidden]){min-height:0!important}
+#spirit-ai-view .spirit-ai-toolbar{display:none!important;height:0!important;min-height:0!important;padding:0!important;border:0!important}
+#spirit-ai-view .spirit-ai-thread{padding-top:clamp(18px,2.5vw,28px)!important}
+#ai-view .ai-empty-state{display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;width:min(680px,100%)!important;min-height:100%!important;margin:0 auto!important;padding:24px!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;backdrop-filter:none!important;text-align:center!important}
+#ai-view .ai-empty-state h3{margin:0 0 7px!important;color:#e9eee8!important;font-size:clamp(19px,2vw,24px)!important}
+#ai-view .ai-empty-state p{max-width:590px!important;margin:0!important;color:#aeb5ad!important;line-height:1.7!important}
+#ai-view .ask-msg,#spirit-ai-view .ask-msg{border-top:0!important;border-right:0!important;border-bottom:0!important;box-shadow:none!important;outline:0!important}
+#ai-view .ask-msg:not(.own),#spirit-ai-view .spirit-ai-answer{border-left:0!important;border-radius:0!important;background:transparent!important;padding:5px 2px 12px!important}
+#ai-view .ask-msg.own,#spirit-ai-view .spirit-ai-user{border:1px solid #a9bea064!important;border-radius:16px 16px 5px 16px!important;background:linear-gradient(145deg,#303b32,#252c27)!important}
+#ai-view .ai-thread,#spirit-ai-view .spirit-ai-thread{gap:18px!important}
+#spirit-ai-view .spirit-ai-form{min-height:58px!important;padding:7px!important;border-radius:18px!important}
+#spirit-ai-view .spirit-ai-form>input:not([type=file]){height:42px!important}
+#spirit-ai-view .spirit-ai-attach{width:40px!important;height:40px!important;flex-basis:40px!important}
+#spirit-ai-view .spirit-ai-form .send{width:42px!important;height:42px!important;flex-basis:42px!important}
+.spirit-ai-setting-card.memory-card .spirit-ai-memory-add,.spirit-ai-settings .btn:not(.ghost),.spirit-ai-memory-item .btn,.spirit-ai-settings-actions .btn{background:linear-gradient(135deg,#d6e0cd,#a9bea0)!important;border:1px solid #d2dfc6!important;color:#172019!important;font-weight:750!important;opacity:1!important;visibility:visible!important;box-shadow:0 6px 16px #a9bea026!important}
+.spirit-ai-memory-item .btn{min-height:32px!important;padding:0 12px!important;border-radius:9px!important;background:#344235!important;border-color:#8da486!important;color:#e4efdf!important}
+.spirit-ai-settings .btn.ghost{background:#29362d!important;border:1px solid #91a98b!important;color:#dce9d8!important}
+.spirit-ai-settings .btn:disabled{opacity:.55!important}
+@media(max-width:760px){#app .main>.channel-header{flex-basis:62px!important;height:62px!important;min-height:62px!important}#ai-view .ai-empty-state{padding:18px 12px!important}#spirit-ai-view .spirit-ai-thread{padding:16px 12px 12px!important}}
