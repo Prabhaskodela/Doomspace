@@ -294,7 +294,7 @@ $("recovery-action").addEventListener("click", async () => {
       showRecoveryError("If an account exists for that address, a verification code has been sent.", true);
     } else if (recoveryStage === "otp") {
       const token = $("recovery-otp").value.trim();
-      if (!/^\\d{6}$/.test(token)) throw new Error("Enter the 6-digit code from your email.");
+      if (!/^\d{6}$/.test(token)) throw new Error("Enter the 6-digit code from your email.");
       const { error } = await supabase.auth.verifyOtp({ email: recoveryEmail, token, type: "recovery" });
       if (error) throw error;
       setRecoveryStage("password");
