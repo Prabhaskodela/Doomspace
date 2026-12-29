@@ -3901,3 +3901,19 @@ html,body{
   #chat-view>.composer .send{flex-basis:39px!important;width:39px!important;height:39px!important;border-radius:12px!important}
   #chat-view>.composer>input:not([type=file]){height:40px!important;font-size:13px!important}
 }
+
+
+/* Fix chat canvas left-side black strip: place the main panel in the actual second grid column. */
+@media(min-width:761px){
+  #app.app{grid-template-columns:280px minmax(0,1fr)!important;}
+  #app .main{grid-column:2!important;grid-row:1!important;min-width:0!important;width:100%!important;}
+}
+#app #chat-view,
+#app #chat-view>.messages{
+  width:100%!important;max-width:none!important;
+  background-color:#111318!important;
+}
+#app #chat-view::before,
+#app #chat-view::after,
+#app #chat-view>.messages::before,
+#app #chat-view>.messages::after{display:none!important;content:none!important;}
