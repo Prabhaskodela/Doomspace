@@ -1833,3 +1833,115 @@ a,.link{color:#a7ddcb}
     padding:7px 10px 7px!important;
   }
 }
+
+
+/* DOOM SPACE — unified charcoal graphite theme across the entire workspace. */
+:root{
+  color-scheme:dark;
+  --bg:#090a0e;
+  --rail:#0b0c10;
+  --side:#111218;
+  --main:#15161c;
+  --raised:#1d1e26;
+  --line:rgba(224,218,235,.105);
+  --text:#f2f0f4;
+  --muted:#aaa6b2;
+  --subtle:#777480;
+  --pink:#c9bfd5;
+  --violet:#a99bb9;
+  --mint:#c7bdce;
+  --amber:#d5bd9b;
+  --danger:#e19a9e;
+  --shadow:0 24px 70px rgba(0,0,0,.48);
+}
+html,body{background:#090a0e!important;color:var(--text)}
+body{
+  background:
+    radial-gradient(ellipse 70% 55% at 8% 0%,rgba(92,82,112,.13),transparent 70%),
+    radial-gradient(ellipse 55% 55% at 100% 100%,rgba(58,70,82,.11),transparent 72%),
+    #090a0e!important;
+}
+.app{background:#090a0e!important}
+.rail{background:linear-gradient(180deg,#0b0c11,#090a0e)!important;border-right:1px solid #ffffff08}
+.sidebar,.members{background:linear-gradient(180deg,#121319,#101116)!important}
+.main{background:linear-gradient(145deg,#17181f,#14151b 65%,#121319)!important}
+.channel-header,.ws-header,.members{border-color:var(--line)!important}
+.me{background:#0e0f14!important;border-color:var(--line)!important}
+.rail-btn{background:#1b1c24!important;color:#d4cedb!important;border:1px solid #ffffff0c!important}
+.rail-btn:hover,.rail-btn.is-active{background:linear-gradient(140deg,#c9bfd5,#91869f)!important;color:#17151b!important;border-color:#e4ddeb55!important}
+.rail-btn.add{color:#c9bfd5!important}
+.rail-btn.add:hover{background:#c9bfd5!important;color:#17151b!important}
+.channel:hover,.channel.is-active,.memories-link.is-active{background:#c9bfd514!important;color:#f4f1f6!important}
+.tabs{background:#0d0e13!important;border:1px solid #ffffff09!important}
+.tab.is-active{background:#292832!important;color:#f5f2f7!important}
+.channel-sem{background:#c9bfd51b!important;color:#d9d1e1!important}
+.composer,.picker,.sticker-picker,.ws-menu,.account-settings,.modal,.file-viewer{
+  background:linear-gradient(145deg,#202128,#15161c)!important;
+  border-color:#ffffff19!important;
+  color:var(--text)!important;
+  box-shadow:var(--shadow)!important;
+}
+.composer{border:1px solid #ffffff18!important}
+.composer:focus-within{border-color:#c9bfd566!important;box-shadow:0 0 0 3px #c9bfd511,0 12px 34px #0005!important}
+.input,.composer>input,.dialog-fields input,.dialog-fields textarea,.dialog-fields select{
+  background:#101116!important;color:#f2f0f4!important;border-color:#ffffff1b!important;
+}
+.input:focus,.dialog-fields input:focus,.dialog-fields textarea:focus,.dialog-fields select:focus{
+  border-color:#c9bfd5a0!important;box-shadow:0 0 0 3px #c9bfd51a!important;outline:0!important;
+}
+.btn,.tool,.attach,.icon-btn,.row-actions button{
+  border-color:#ffffff18!important;background:#ffffff08!important;color:#d2cdd8!important;
+}
+.btn:hover,.tool:hover,.attach:hover,.icon-btn:hover,.row-actions button:hover{background:#c9bfd516!important;color:#fff!important}
+.btn.primary,.send{
+  border:1px solid #e1d9e8!important;
+  background:linear-gradient(120deg,#d8d0df,#aaa0b8)!important;
+  color:#17151b!important;
+  box-shadow:0 7px 20px #0003,inset 0 1px 0 #ffffff80!important;
+}
+.btn.primary:hover,.send:hover{filter:brightness(1.08)!important}
+.btn.danger{background:#9e6269!important;color:#fff!important}
+.link,.auth-password-toggle{color:#d0c5d8!important}
+a{color:#d0c5d8}
+.category-head,.members-head,.storage{color:#898591!important}
+.channel-label,.member-name,.me-copy strong{color:#e6e2e9}
+.avatar{background:#b9afc5!important;color:#19171e!important}
+.message:hover{background:#ffffff05!important}
+.msg-body,.md{color:#e2dfe6!important}
+.md h4,.md strong{color:#f4f1f6!important}
+.md pre,.ai-check,.file-card,.notification,.memory{
+  background:#101116!important;border-color:#ffffff16!important;
+}
+.file-card,.file-card.full{box-shadow:0 8px 24px #0002}
+.file-icon{background:#c9bfd51b!important;color:#d9d1e1!important}
+.file-summary summary,.message-seen:hover,.quote strong{color:#d0c5d8!important}
+.ask-msg{background:#202129!important;border-color:#ffffff14!important;color:#eeebf1!important}
+.ask-msg.own{background:#c9bfd51b!important;border-color:#c9bfd52b!important}
+.ai-empty-state,.ai-empty{color:#aaa6b2!important}
+.ai-empty-state{background:#1b1c23!important;border-color:#ffffff16!important}
+.reply-bar{background:#c9bfd511!important;border-left-color:#b8adbf!important;color:#d8d0df!important}
+.reaction,.sticker-bubble{background:#c9bfd511!important;border-color:#c9bfd52b!important;color:#eeeaf2!important}
+.notification:hover{background:#ffffff0b!important}
+.badge{background:#d5bd9b1b!important;color:#d9c6a9!important}
+.toast{background:#24252d!important;border-color:#ffffff1c!important;color:#f3f0f5!important}
+.modal::backdrop,.file-viewer::backdrop{background:#050609d9!important;backdrop-filter:blur(8px)}
+.account-settings-item:hover,.ws-menu button:hover{background:#c9bfd512!important}
+.account-settings-icon{background:#c9bfd512!important;border-color:#c9bfd526!important;color:#d2c8db!important}
+.account-settings-item strong{color:#f0edf3!important}
+.account-settings-item small{color:#9c98a4!important}
+.spirit-ai-setting-card,.ai-empty-state,.profile-card,.profile-panel,.settings-card,.settings-panel,.admin-card,.admin-panel,.admin-section,.settings-section{
+  background:linear-gradient(145deg,#202128,#17181e)!important;
+  border-color:#ffffff17!important;
+  color:var(--text)!important;
+  box-shadow:0 12px 34px #0002!important;
+}
+.spirit-ai-settings .input,.spirit-ai-settings textarea.input{background:#101116!important;color:#f2f0f4!important;border-color:#ffffff1b!important}
+.spirit-ai-settings .btn:not(.ghost){background:linear-gradient(120deg,#d8d0df,#aaa0b8)!important;color:#17151b!important}
+.spirit-ai-settings a{color:#d0c5d8!important}
+dialog,.modal,.file-viewer{color:var(--text)!important}
+select,input,textarea{accent-color:#c9bfd5}
+::selection{background:#c9bfd544;color:#fff}
+@media(max-width:760px){
+  .rail,.sidebar,.members{background:#101116!important}
+  .main{background:#15161c!important}
+}
