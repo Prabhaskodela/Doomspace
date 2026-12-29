@@ -4464,3 +4464,38 @@ html,body{
   #spirit-ai-view .spirit-ai-prompt-grid{grid-template-columns:1fr;gap:8px}
   #spirit-ai-view .spirit-ai-mode-button{min-height:68px;padding:11px 12px!important}
 }
+
+
+/* Approved-memory and Spirit AI settings actions — consistent charcoal controls. */
+.spirit-ai-memory-add,
+#dialog #dialog-ok.primary,
+#dialog #dialog-cancel,
+.spirit-ai-settings .btn,
+.spirit-ai-memory-list .btn{
+  background:#292a2e!important;
+  background-image:none!important;
+  border:1px solid #55575c!important;
+  color:#f2f2f3!important;
+  box-shadow:0 2px 8px #0005!important;
+  text-shadow:none!important;
+}
+.spirit-ai-memory-add:hover,
+#dialog #dialog-ok.primary:hover,
+#dialog #dialog-cancel:hover,
+.spirit-ai-settings .btn:hover,
+.spirit-ai-memory-list .btn:hover{
+  background:#3a3b40!important;
+  border-color:#777a80!important;
+  color:#fff!important;
+}
+.spirit-ai-memory-add:focus-visible,
+#dialog #dialog-ok.primary:focus-visible,
+#dialog #dialog-cancel:focus-visible{
+  outline:2px solid #aeb0b5!important;
+  outline-offset:2px!important;
+}
+.spirit-ai-memory-add:disabled,
+#dialog #dialog-ok.primary:disabled{
+  opacity:.55!important;
+  cursor:not-allowed!important;
+}
