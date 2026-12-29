@@ -4499,3 +4499,44 @@ html,body{
   opacity:.55!important;
   cursor:not-allowed!important;
 }
+
+
+/* Refined AI chat surfaces and compact capsule composers */
+#ai-view .ask-ai-composer,#spirit-ai-view .spirit-ai-form{
+ width:min(920px,100%);min-height:60px;margin:0 auto;padding:7px 9px;display:flex;align-items:center;gap:9px;
+ border:1px solid rgba(184,197,213,.18)!important;border-radius:999px!important;
+ background:linear-gradient(135deg,#292e36,#222831)!important;
+ box-shadow:0 10px 30px rgba(0,0,0,.18),inset 0 1px rgba(255,255,255,.035)!important;
+}
+#ai-view .ask-ai-composer:focus-within,#spirit-ai-view .spirit-ai-form:focus-within{
+ border-color:rgba(157,183,207,.48)!important;box-shadow:0 0 0 3px rgba(157,183,207,.09),0 12px 34px rgba(0,0,0,.2)!important;
+}
+#ai-view .ask-ai-composer>input:not([type=file]),#spirit-ai-view .spirit-ai-form>input:not([type=file]){
+ height:44px;min-width:0;flex:1;padding:0 8px;color:#eef2f6!important;background:transparent!important;border:0!important;outline:0!important;font-size:14px;
+}
+#ai-view .ask-ai-composer>input::placeholder,#spirit-ai-view .spirit-ai-form>input::placeholder{color:#9aa5b2!important}
+#ai-view .ask-ai-attach,#spirit-ai-view .spirit-ai-attach{
+ width:42px;height:42px;flex:0 0 42px;display:grid;place-items:center;border:1px solid rgba(190,204,220,.14)!important;
+ border-radius:50%!important;background:rgba(255,255,255,.055)!important;color:#dce5ee!important;font-size:23px;cursor:pointer;
+ transition:background .18s ease,border-color .18s ease,transform .18s ease;
+}
+#ai-view .ask-ai-attach:hover,#spirit-ai-view .spirit-ai-attach:hover{background:rgba(160,185,211,.15)!important;border-color:rgba(160,185,211,.4)!important;transform:translateY(-1px)}
+#ai-view .ask-ai-composer .send,#spirit-ai-view .spirit-ai-form .send{
+ width:43px;height:43px;flex:0 0 43px;display:grid;place-items:center;border-radius:50%!important;
+ background:#c5d3df!important;color:#202a34!important;box-shadow:none!important;font-size:20px;
+}
+#ai-view .ask-msg:not(.own),#spirit-ai-view .spirit-ai-answer{
+ background:#252c35!important;color:#e8edf3!important;border:1px solid rgba(183,199,216,.13)!important;
+ border-left:1px solid rgba(183,199,216,.13)!important;border-radius:17px!important;box-shadow:0 6px 20px rgba(0,0,0,.12)!important;
+}
+#ai-view .ask-msg.own,#spirit-ai-view .spirit-ai-user{
+ background:#34404b!important;color:#f1f5f8!important;border:1px solid rgba(188,207,224,.17)!important;border-radius:17px 17px 5px 17px!important;
+}
+#ai-view .ask-msg pre,#spirit-ai-view .spirit-ai-answer pre{background:#1c232b!important;border:1px solid rgba(190,204,220,.13)!important}
+#spirit-ai-view .spirit-ai-composer-wrap{background:linear-gradient(180deg,transparent,#1b222b 24%)!important}
+#ai-view .ai-thread,#spirit-ai-view .spirit-ai-thread{scrollbar-color:#526171 transparent}
+@media(max-width:640px){
+ #ai-view .ask-ai-composer,#spirit-ai-view .spirit-ai-form{min-height:54px;padding:5px 7px;gap:6px}
+ #ai-view .ask-ai-attach,#spirit-ai-view .spirit-ai-attach{width:38px;height:38px;flex-basis:38px}
+ #ai-view .ask-ai-composer .send,#spirit-ai-view .spirit-ai-form .send{width:39px;height:39px;flex-basis:39px}
+}
