@@ -2221,3 +2221,34 @@ html,body,.app{background:#101113!important;color:#f4f4f5!important}
  background:#3a3c42!important;background-color:#3a3c42!important;
  border-color:#ffffff50!important;color:#fff!important;
 }
+
+
+/* Definitive message-menu dot contrast and distinct member fallback avatar colours. */
+/* Three-dot trigger: neutral charcoal in every message state, including own-message hover. */
+.messages .message .msg-menu>summary.msg-menu-trigger,
+.messages .message:hover .msg-menu>summary.msg-menu-trigger,
+.messages .message:focus-within .msg-menu>summary.msg-menu-trigger,
+.messages .message .msg-menu[open]>summary.msg-menu-trigger{
+ background:#292b30!important;background-color:#292b30!important;
+ border:1px solid #ffffff35!important;color:#e5e7eb!important;
+ box-shadow:0 2px 8px #0006!important;opacity:1!important;
+}
+.messages .message .msg-menu>summary.msg-menu-trigger:hover,
+.messages .message .msg-menu>summary.msg-menu-trigger:focus-visible{
+ background:#41444b!important;background-color:#41444b!important;
+ border-color:#ffffff60!important;color:#fff!important;
+}
+.messages .message .msg-menu-trigger .msg-menu-dots{
+ display:flex!important;align-items:center!important;justify-content:center!important;gap:3px!important;
+ width:15px!important;height:15px!important;background:transparent!important;color:inherit!important;
+}
+.messages .message .msg-menu-trigger .msg-menu-dots>span{
+ display:block!important;width:3px!important;height:3px!important;min-width:3px!important;min-height:3px!important;
+ border:0!important;border-radius:50%!important;background:#e5e7eb!important;background-color:#e5e7eb!important;
+}
+/* Every member without a photo gets a stable, identity-specific colour in member lists and chat. */
+.avatar:not(:has(img)){
+ background:hsl(var(--hue,210),58%,34%)!important;
+ border:1px solid hsl(var(--hue,210),62%,57%)!important;
+ color:#fff!important;text-shadow:0 1px 2px #0008!important;
+}
