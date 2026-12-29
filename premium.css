@@ -4417,3 +4417,50 @@ html,body{
   .study-hub .study-hub-side{background:#1d2123!important;border-radius:12px!important}
   .study-hub .study-hub-card{border-radius:12px!important}
 }
+
+
+/* 2026-12-29: refined Spirit AI quick-start panel */
+#spirit-ai-view .spirit-ai-subject-select{display:none!important}
+#spirit-ai-view .spirit-ai-study-modes{
+  display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:12px!important;
+  padding:0 0 14px!important;
+}
+#spirit-ai-view .spirit-ai-prompts-heading{
+  display:flex;align-items:center;justify-content:space-between;gap:14px;padding:0 2px;
+}
+#spirit-ai-view .spirit-ai-prompts-heading .spirit-ai-modes-label{
+  margin:0;color:#aeb8ac!important;font-size:10px;letter-spacing:.16em;font-weight:800;
+}
+#spirit-ai-view .spirit-ai-prompts-heading p{
+  margin:0;color:#8f9690;font-size:11px;line-height:1.45;text-align:right;
+}
+#spirit-ai-view .spirit-ai-prompt-grid{
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;width:100%;
+}
+#spirit-ai-view .spirit-ai-mode-button{
+  display:grid!important;grid-template-columns:38px minmax(0,1fr) 18px!important;align-items:center!important;gap:11px!important;
+  width:100%;min-width:0;min-height:76px;padding:13px 14px!important;text-align:left!important;
+  border:1px solid #ffffff13!important;border-radius:16px!important;
+  background:linear-gradient(145deg,#24272a,#1d2022)!important;color:#f0f2ed!important;
+  box-shadow:0 8px 22px #0002!important;transform:none!important;
+  transition:border-color .18s ease,background .18s ease,box-shadow .18s ease!important;
+}
+#spirit-ai-view .spirit-ai-mode-button:hover{
+  border-color:#a9bea06b!important;background:linear-gradient(145deg,#2b322c,#202722)!important;
+  box-shadow:0 10px 26px #0004!important;transform:translateY(-1px)!important;
+}
+#spirit-ai-view .spirit-ai-mode-icon{
+  display:grid;place-items:center;width:36px;height:36px;border:1px solid #a9bea044;border-radius:12px;
+  background:#a9bea014;color:#d5e2cc;font-size:17px;
+}
+#spirit-ai-view .spirit-ai-mode-copy{display:flex;flex-direction:column;gap:4px;min-width:0}
+#spirit-ai-view .spirit-ai-mode-copy strong{color:#eef3e9!important;font-size:12px;font-weight:750;letter-spacing:.01em}
+#spirit-ai-view .spirit-ai-mode-copy small{color:#a1aaa1!important;font-size:10px;font-weight:450;line-height:1.45}
+#spirit-ai-view .spirit-ai-mode-arrow{color:#a9bea0;font-size:17px;text-align:right}
+#spirit-ai-view .spirit-ai-mode-button:disabled{opacity:.48!important;cursor:not-allowed}
+@media(max-width:680px){
+  #spirit-ai-view .spirit-ai-prompts-heading{align-items:flex-start;flex-direction:column;gap:4px}
+  #spirit-ai-view .spirit-ai-prompts-heading p{text-align:left}
+  #spirit-ai-view .spirit-ai-prompt-grid{grid-template-columns:1fr;gap:8px}
+  #spirit-ai-view .spirit-ai-mode-button{min-height:68px;padding:11px 12px!important}
+}
