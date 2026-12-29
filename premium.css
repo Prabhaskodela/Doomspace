@@ -3932,3 +3932,26 @@ html,body{
 }
 #app #chat-view{width:100%!important;min-width:0!important;max-width:none!important;}
 #app #chat-view>.messages{width:100%!important;min-width:0!important;}
+
+
+/* Restore the original visible workspace wallpaper across conversation screens.
+   Keep a light readability veil instead of the opaque graphite overlay. */
+#chat-view.has-background{
+  background-image:
+    linear-gradient(180deg,rgba(12,15,22,.16),rgba(12,15,22,.30)),
+    var(--chat-background)!important;
+  background-position:center,center!important;
+  background-size:cover,cover!important;
+  background-repeat:no-repeat,no-repeat!important;
+  background-color:transparent!important;
+}
+#chat-view.has-background>.messages,
+#chat-view.has-background>.composer{
+  background-color:transparent!important;
+}
+#chat-view:not(.has-background){
+  background:
+    radial-gradient(ellipse 72% 38% at 50% 0%,rgba(111,132,170,.12),transparent 76%),
+    linear-gradient(180deg,#1b202b 0%,#151923 100%)!important;
+}
+#sticker-button,#sticker-picker{display:none!important}
