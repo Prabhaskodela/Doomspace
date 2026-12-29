@@ -4146,3 +4146,11 @@ html,body{
 .spirit-ai-settings .btn.ghost{background:#29362d!important;border:1px solid #91a98b!important;color:#dce9d8!important}
 .spirit-ai-settings .btn:disabled{opacity:.55!important}
 @media(max-width:760px){#app .main>.channel-header{flex-basis:62px!important;height:62px!important;min-height:62px!important}#ai-view .ai-empty-state{padding:18px 12px!important}#spirit-ai-view .spirit-ai-thread{padding:16px 12px 12px!important}}
+
+
+/* Centered empty state for subject and chat channels with no visible messages. */
+#chat-view>.messages:has(.channel-empty-state){display:flex!important;align-items:center!important;justify-content:center!important}
+#chat-view .channel-empty-state{display:flex;flex:1 1 auto;flex-direction:column;align-items:center;justify-content:center;align-self:stretch;min-height:100%;width:100%;padding:28px 20px;text-align:center;pointer-events:none}
+#chat-view .channel-empty-mark{display:grid;place-items:center;width:48px;height:48px;margin-bottom:15px;border:1px solid #a9bea044;border-radius:16px;background:linear-gradient(145deg,#a9bea022,#ffffff05);color:#c7d5bc;font-size:23px;box-shadow:0 8px 26px #0003}
+#chat-view .channel-empty-state strong{color:#e8ece6;font-size:17px;font-weight:650;letter-spacing:-.01em}
+#chat-view .channel-empty-state p{max-width:360px;margin:7px 0 0;color:#9fa69e;font-size:13px;line-height:1.65}
