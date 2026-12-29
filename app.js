@@ -7,6 +7,7 @@ import { markdown, readForAi, summarizeFile, askGemini } from "./gemini.js?v=202
 import * as backup from "./backup.js?v=20261102-startup-repair";
 import { createPet } from "./pet.js?v=20261103-ask-ai-pets-1";
 import { SPIRIT_AI_MAX_FILE_BYTES, spiritAiMimeType, askSpiritAi as requestSpiritAi, getSpiritAiSettings, saveSpiritAiSettings, setSpiritAiProvider, removeSpiritAiKey } from "./spirit-ai.js?v=20261229-groq-provider-final";
+import { renderStudyHub } from "./study-hub.js?v=20261229-study-hub-v1";
 
 const BUCKET = "hub-files";
 const FILE_TYPES = ["application/pdf", "image/png", "image/jpeg", "image/webp", "image/gif"];
@@ -692,6 +693,7 @@ async function openChannel(id) {
   $("empty-main").hidden = true;
   $("memories-view").hidden = true;
   $("admin-view").hidden = true;
+  $("study-hub-view").hidden = true;
   refreshStorage();
   setTab("chat");
   renderSidebar();
@@ -1011,6 +1013,8 @@ function renderSidebar() {
     tree.push(el("button", { class: `memories-link${state.view === "memories" ? " is-active" : ""}`, type: "button", onclick: openMemories },
       el("span", { class: "memories-mark", "aria-hidden": "true" }, memoriesIcon()), "Memories"));
   }
+  if (workspace) tree.push(el("button", { class: `study-hub-link${state.view === "study-hub" ? " is-active" : ""}`, type: "button", onclick: openStudyHub },
+    el("span", { class: "study-hub-link-mark", "aria-hidden": "true", text: "▦" }), "Study hub"));
   const loose = state.channels.filter((channel) => !channel.semester_id);
   if (loose.length) tree.push(el("div", { class: "category" }, ...loose.map((channel, index) => channelRow(channel, index + 1))));
   for (const [semesterIndex, semester] of state.semesters.entries()) {
@@ -1030,7 +1034,7 @@ function renderHeader() {
   const roomIndex = channel ? state.channels.filter((candidate) => candidate.semester_id === channel.semester_id).findIndex((candidate) => candidate.id === channel.id) : -1;
   const roomThemes = ["#65d6c8", "#b69cff", "#ff9c72", "#e4c76a", "#78b8ff", "#ef8fbd"];
   document.querySelector(".main")?.style.setProperty("--room-accent", roomThemes[Math.max(0, roomIndex) % roomThemes.length]);
-  const special = state.workspace && { "spirit-ai": ["doom", "Spirit AI"], memories: ["camera", "Memories"], admin: ["🛠", "Admin panel"] }[state.view];
+  const special = state.workspace && { "spirit-ai": ["doom", "Spirit AI"], memories: ["camera", "Memories"], admin: ["🛠", "Admin panel"], "study-hub": ["✦", "Study hub"] }[state.view];
   document.querySelector(".channel-header")?.classList.toggle("special-view-header", state.view === "spirit-ai" || state.view === "memories" || state.view === "admin");
   document.querySelector(".channel-title").hidden = !channel && !special;
   document.querySelector(".tabs").hidden = !channel;
@@ -1108,6 +1112,7 @@ function showEmpty(kind) {
   $("spirit-ai-view").hidden = true;
   $("memories-view").hidden = true;
   $("admin-view").hidden = true;
+  $("study-hub-view").hidden = true;
   const admin = state.role === "admin";
   $("empty-main").hidden = false;
   $("empty-main").replaceChildren(
@@ -2649,6 +2654,7 @@ async function openMemories() {
   $("ai-view").hidden = true;
   $("spirit-ai-view").hidden = true;
   $("admin-view").hidden = true;
+  $("study-hub-view").hidden = true;
   $("memories-view").hidden = false;
   renderSidebar();
   renderHeader();
@@ -3011,7 +3017,7 @@ async function openAdmin() {
   clearReply();
   Object.assign(state, { view: "admin", channel: null, messages: [], files: [], reactions: [] });
   closePanels();
-  for (const id of ["empty-main", "chat-view", "files-view", "ai-view", "memories-view", "spirit-ai-view"]) $(id).hidden = true;
+  for (const id of ["empty-main", "chat-view", "files-view", "ai-view", "memories-view", "spirit-ai-view", "study-hub-view"]) $(id).hidden = true;
   const panel = $("admin-view");
   panel.hidden = false;
   panel.scrollTop = 0;
@@ -3257,11 +3263,32 @@ function openSpiritAi() {
   $("spirit-ai-view").hidden = false;
   $("memories-view").hidden = true;
   $("admin-view").hidden = true;
+  $("study-hub-view").hidden = true;
   renderSidebar();
   renderHeader();
   refreshStorage();
   renderSpiritAiView();
   void loadSpiritAiThread(state.workspace.id);
+}
+
+function openStudyHub() {
+  if (!state.workspace || !state.user) return;
+  unsubscribe();
+  clearReply();
+  Object.assign(state, { view: "study-hub", channel: null, messages: [], files: [], reactions: [] });
+  closePanels();
+  for (const id of ["empty-main", "chat-view", "files-view", "ai-view", "spirit-ai-view", "memories-view", "admin-view"]) $(id).hidden = true;
+  const panel = $("study-hub-view");
+  panel.hidden = false;
+  renderSidebar();
+  renderHeader();
+  refreshStorage();
+  panel.replaceChildren(renderStudyHub({
+    workspace: state.workspace,
+    user: state.user,
+    channels: orderedChannels(),
+    onOpenChannel: (id) => { void openChannel(id); },
+  }));
 }
 
 async function openSpiritAiSettings() {
