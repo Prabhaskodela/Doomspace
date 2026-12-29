@@ -122,7 +122,7 @@ Deno.serve(async (req) => {
     try {
       if (action === "settings:get") {
         const row = await settingsRequest(user.id);
-        return response(req, { configured: Boolean(row?.gemini_key_ciphertext || row?.groq_key_ciphertext), geminiConfigured: Boolean(row?.gemini_key_ciphertext), groqConfigured: Boolean(row?.groq_key_ciphertext), provider: row?.ai_provider || "gemini" });
+        return response(req, { configured: Boolean(row?.gemini_key_ciphertext || row?.groq_key_ciphertext), geminiConfigured: Boolean(row?.gemini_key_ciphertext), groqConfigured: Boolean(row?.groq_key_ciphertext), provider: row?.ai_provider || "auto" });
       }
       if (action === "settings:save") {
         const provider = body.provider === "groq" ? "groq" : "gemini";
@@ -146,9 +146,9 @@ Deno.serve(async (req) => {
         return response(req, { saved: true, configured: Boolean(saved?.gemini_key_ciphertext || saved?.groq_key_ciphertext), geminiConfigured: Boolean(saved?.gemini_key_ciphertext), groqConfigured: Boolean(saved?.groq_key_ciphertext), provider });
       }
       if (action === "settings:provider") {
-        const provider = body.provider === "groq" || body.provider === "gemini" ? body.provider : "";
+        const provider = body.provider === "groq" || body.provider === "gemini" || body.provider === "auto" ? body.provider : "";
         const saved = await settingsRequest(user.id);
-        if (!provider || !saved?.[provider + "_key_ciphertext"]) return response(req, { error: "Save a valid " + (provider || "AI provider") + " API key first." }, 409);
+        if (!provider || (provider === "auto" ? !(saved?.groq_key_ciphertext || saved?.gemini_key_ciphertext) : !saved?.[provider + "_key_ciphertext"])) return response(req, { error: "Save a valid " + (provider || "AI provider") + " API key first." }, 409);
         await settingsRequest(user.id, "PATCH", { ai_provider: provider, updated_at: new Date().toISOString() });
         return response(req, { configured: true, provider, geminiConfigured: Boolean(saved.gemini_key_ciphertext), groqConfigured: Boolean(saved.groq_key_ciphertext) });
       }
@@ -193,9 +193,11 @@ Deno.serve(async (req) => {
   let apiKey;
   try {
     savedSettings = await settingsRequest(user.id);
-    provider = body.provider === "groq" || body.provider === "gemini" ? body.provider : savedSettings?.ai_provider || "gemini";
-    if (!savedSettings?.[provider + "_key_ciphertext"]) return response(req, { error: "Add your " + provider + " API key in Spirit AI settings to start chatting." }, 409);
-    apiKey = await decryptSecret(savedSettings, user.id, provider);
+    provider = body.provider === "groq" || body.provider === "gemini" || body.provider === "auto" ? body.provider : savedSettings?.ai_provider || "auto";
+    if (provider === "auto") {
+      if (!savedSettings?.groq_key_ciphertext && !savedSettings?.gemini_key_ciphertext) return response(req, { error: "Add a Groq or Gemini API key in Spirit AI settings to start chatting." }, 409);
+    } else if (!savedSettings?.[provider + "_key_ciphertext"]) return response(req, { error: "Add your " + provider + " API key in Spirit AI settings to start chatting." }, 409);
+    apiKey = provider === "auto" ? "" : await decryptSecret(savedSettings, user.id, provider);
   } catch (error) {
     console.error("Spirit AI credential lookup failed:", error instanceof Error ? error.message : "unknown error");
     return response(req, { error: "Spirit AI couldn't load your securely saved provider key. Check its server configuration." }, 503);
