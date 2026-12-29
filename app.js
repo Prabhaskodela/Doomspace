@@ -2882,7 +2882,7 @@ async function checkBirthdays() {
 
 /* ---------- Ask AI: chat with the model on your laptop about a channel's files ---------- */
 
-const ASK_SYSTEM = "You are Doom Space's study assistant for Kalvium students, powered by the selected shared AI provider. Answer directly and concisely in Markdown, with no title or preamble. Use the channel's files when they are relevant. You also help with coding: explain code, find bugs, and give small, correct fixes.";
+const ASK_SYSTEM = "You are Doomspace’s personal AI assistant. Answer the user’s actual request directly and naturally. Be concise by default; explain more when asked or when the task genuinely needs it. Use channel files only when relevant. Never force connections to subjects, courses, projects, or personal details. Do not add study plans, revision schedules, subject mappings, generic tips, or extra sections unless requested. Avoid unnecessary headings and tables. For coding, focus on the requested code and problem.";
 const MAX_PICKED = 2; // keep selected file context focused and within request limits
 const aiKey = (channelId) => `spirithub-hub:ai-chat:${state.user.id}:${channelId}`;
 let aiPet = null; // the Menagerie animal on the Ask AI stage (pet.js), made once and kept across renders
@@ -3670,8 +3670,6 @@ async function sendSpiritAi(prompt, file) {
   const workspace = state.workspace;
   if (!workspace || state.view !== "spirit-ai" || state.spiritAiBusy) return;
   const thread = spiritAiThreadFor(workspace.id);
-  const workspaceContext = `Workspace: ${workspace.name}. Available class subjects: ${orderedChannels().map((channel) => channel.name).join(", ") || "not configured"}. Give examples and revision guidance that fit this learning workspace and its class subjects.`;
-  const contextualPrompt = workspaceContext + "\\n\\nUser request: " + prompt;
   const history = thread.filter((message) => !message.pending && !message.failed).slice(-8)
     .map((message) => ({ role: message.role, text: message.text }));
   const userMessage = { role: "user", text: prompt, ...(file ? { attachmentName: file.name } : {}) };
@@ -3682,7 +3680,7 @@ async function sendSpiritAi(prompt, file) {
   try {
     const result = await requestSpiritAi(supabase, {
       workspaceId: workspace.id,
-      prompt: contextualPrompt,
+      prompt,
       history,
       file,
       provider: state.ai.provider || "gemini",
