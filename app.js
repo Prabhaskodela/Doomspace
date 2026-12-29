@@ -6,7 +6,7 @@ import { SUPABASE_URL, SUPABASE_ANON_KEY } from "./config.js?v=20261102-startup-
 import { markdown, readForAi, summarizeFile, askGemini } from "./gemini.js?v=20261229-common-gemini";
 import * as backup from "./backup.js?v=20261102-startup-repair";
 import { createPet } from "./pet.js?v=20261103-ask-ai-pets-1";
-import { SPIRIT_AI_MAX_FILE_BYTES, spiritAiMimeType, askSpiritAi as requestSpiritAi, getSpiritAiSettings, saveSpiritAiSettings, removeSpiritAiKey } from "./spirit-ai.js?v=20261226-spirit-ai-settings";
+import { SPIRIT_AI_MAX_FILE_BYTES, spiritAiMimeType, askSpiritAi as requestSpiritAi, getSpiritAiSettings, saveSpiritAiSettings, setSpiritAiProvider, removeSpiritAiKey } from "./spirit-ai.js?v=20261226-spirit-ai-settings";
 
 const BUCKET = "hub-files";
 const FILE_TYPES = ["application/pdf", "image/png", "image/jpeg", "image/webp", "image/gif"];
@@ -70,7 +70,7 @@ const state = {
   invite: null,
   joined: null,
   authMode: "signin",
-  ai: { configured: null },
+  ai: { configured: null, provider: "gemini", geminiConfigured: false, groqConfigured: false },
   signedUrls: new Map(),
   openSummaries: new Set(),
   storageUsed: 0,
@@ -2759,7 +2759,7 @@ async function checkBirthdays() {
 
 /* ---------- Ask AI: chat with the model on your laptop about a channel's files ---------- */
 
-const ASK_SYSTEM = "You are Doom Space's study assistant for Kalvium students, powered by the shared Gemini service. Answer directly and concisely in Markdown, with no title or preamble. Use the channel's files when they are relevant. You also help with coding: explain code, find bugs, and give small, correct fixes.";
+const ASK_SYSTEM = "You are Doom Space's study assistant for Kalvium students, powered by the selected shared AI provider. Answer directly and concisely in Markdown, with no title or preamble. Use the channel's files when they are relevant. You also help with coding: explain code, find bugs, and give small, correct fixes.";
 const MAX_PICKED = 2; // keep selected file context focused and within request limits
 const aiKey = (channelId) => `spirithub-hub:ai-chat:${state.user.id}:${channelId}`;
 let aiPet = null; // the Menagerie animal on the Ask AI stage (pet.js), made once and kept across renders
@@ -2866,7 +2866,7 @@ async function askAi(question) {
   thread.push({ role: "user", text: question }, answer); state.aiBusy = true; renderAiThread(); aiPet?.setMood("thinking");
   try {
     const messages = await aiMessages(channel, question);
-    answer.text = await askGemini(supabase, { workspaceId: state.workspace.id, prompt: messages.prompt, history, file: messages.file });
+    answer.text = await askGemini(supabase, { workspaceId: state.workspace.id, prompt: messages.prompt, history, file: messages.file, provider: state.ai.provider });
   } catch (error) { Object.assign(answer, { text: "Couldn’t answer: " + (error.message || "Gemini couldn’t answer right now."), failed: true }); }
   answer.pending = false; state.aiBusy = false; aiPet?.setMood(answer.failed ? "failed" : "done");
   local.set(aiKey(channel.id), thread.slice(-40));
