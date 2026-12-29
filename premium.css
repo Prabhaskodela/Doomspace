@@ -2475,3 +2475,16 @@ html,body,.app{background:#101113!important;color:#f4f4f5!important}
  .auth-card{max-width:none;padding:27px 21px}
 }
 @media(max-width:390px){.auth-showcase h2{font-size:39px}.auth-card{padding:24px 17px}}
+
+/* Password recovery */
+.auth-card .auth-forgot-row{display:flex;justify-content:flex-end;margin:-5px 0 4px}
+.auth-card .auth-forgot-row .link,.auth-card .auth-recovery-back{padding:4px 0;color:#c6dba0;font-size:11px;font-weight:750}
+.auth-card .auth-recovery{margin-top:18px;padding:18px;border:1px solid #b9d28b28;border-radius:14px;background:linear-gradient(145deg,#b9d28b0d,#ffffff03)}
+.auth-card .auth-recovery-heading{margin-bottom:18px}
+.auth-card .auth-recovery-heading h2{margin:7px 0 5px;color:#edf2e8;font-size:21px;letter-spacing:-.035em}
+.auth-card .auth-recovery-heading p{margin:0;color:#9ba99e;font-size:12px;line-height:1.65}
+.auth-card .auth-recovery .field{margin:13px 0}
+.auth-card .auth-recovery .btn.primary.wide{margin-top:8px}
+.auth-card .auth-recovery-back{display:block;margin:12px auto 0}
+.auth-card .auth-recovery [hidden],.auth-card [hidden]{display:none!important}
+.auth-card .auth-recovery .form-error.ok{border-color:#b9d28b40;background:#b9d28b0d;color:#d7e8bb}
