@@ -4101,3 +4101,25 @@ html,body{
   }
   #app>.main{grid-column:1!important;grid-row:1!important;width:100%!important;height:100%!important}
 }
+
+
+/* Match Ask AI and Spirit AI to the green-tinted Memories workspace surface. */
+.main:has(#ai-view:not([hidden])) #ai-view,
+.main:has(#spirit-ai-view:not([hidden])) #spirit-ai-view,
+#app .main>#ai-view:not([hidden]),
+#app .main>#spirit-ai-view:not([hidden]){
+  background-color:#101a14!important;
+  background-image:
+    linear-gradient(180deg,rgba(16,26,20,.84),rgba(12,20,15,.92)),
+    var(--workspace-chat-background,none)!important;
+  background-position:center,center!important;
+  background-size:cover,cover!important;
+  background-repeat:no-repeat,no-repeat!important;
+  background-attachment:local,local!important;
+}
+#ai-view>.ai-thread,
+#ai-view>.ai-composer-wrap,
+#spirit-ai-view>.spirit-ai-thread,
+#spirit-ai-view>.spirit-ai-composer-wrap{
+  background:transparent!important;
+}
