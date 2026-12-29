@@ -673,8 +673,10 @@ async function openWorkspace(id) {
   subscribeWorkspace(id);
   showBackupStatus(id);
   setTimeout(() => backupNow(id), 2000); // keep this device's backup current without a sidebar button
-  const channel = state.channels.find((candidate) => candidate.id === last.channels?.[id]) || orderedChannels()[0];
-  if (channel) await openChannel(channel.id);
+  const lastChannelId = last.channels?.[id];
+  const lastChannel = state.channels.find((candidate) => candidate.id === lastChannelId);
+  if (lastChannel) await openChannel(lastChannel.id);
+  else if (orderedChannels().length) await openStudyHub();
   else showEmpty("channel");
 }
 
