@@ -4154,3 +4154,22 @@ html,body{
 #chat-view .channel-empty-mark{display:grid;place-items:center;width:48px;height:48px;margin-bottom:15px;border:1px solid #a9bea044;border-radius:16px;background:linear-gradient(145deg,#a9bea022,#ffffff05);color:#c7d5bc;font-size:23px;box-shadow:0 8px 26px #0003}
 #chat-view .channel-empty-state strong{color:#e8ece6;font-size:17px;font-weight:650;letter-spacing:-.01em}
 #chat-view .channel-empty-state p{max-width:360px;margin:7px 0 0;color:#9fa69e;font-size:13px;line-height:1.65}
+
+
+/* 2026-12-29: extend the Memories sage-green workspace tint to every subject and Chit Chat channel. */
+#app .main>#chat-view:not([hidden]){
+  background-color:#101a14!important;
+  background-image:
+    linear-gradient(180deg,rgba(16,26,20,.84),rgba(12,20,15,.92)),
+    var(--workspace-chat-background,none)!important;
+  background-position:center,center!important;
+  background-size:cover,cover!important;
+  background-repeat:no-repeat,no-repeat!important;
+  background-attachment:local,local!important;
+}
+#chat-view>.messages,
+#chat-view>.composer,
+#chat-view>.reply-bar,
+#chat-view>.typing-indicator{
+  background-color:transparent!important;
+}
