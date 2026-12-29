@@ -3397,6 +3397,10 @@ function renderSpiritAiView() {
       fileInput.value = "";
       return toast("Groq is text-only. Choose Smart Auto or Gemini to attach PDFs or images.");
     }
+    if (state.ai.provider === "auto" && !state.ai.geminiConfigured) {
+      fileInput.value = "";
+      return toast("Smart Auto needs a saved Gemini key for images and scanned PDFs. Add Gemini in Spirit AI settings.");
+    }
     if (!spiritAiMimeType(file)) {
       fileInput.value = "";
       return toast("Attach a PDF, PNG, JPEG, or WebP file.");
