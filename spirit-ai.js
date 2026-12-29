@@ -88,7 +88,7 @@ export async function spiritAiRequest(client, payload, { signal, onProgress } = 
   );
   try { return await request(); }
   catch (error) {
-    if (signal?.aborted || !String(error?.message || "").startsWith("Could not reach Spirit AI")) throw error;
+    if (signal?.aborted || !String(error?.message || "").includes("reach Spirit AI")) throw error;
     return request(); // one safe retry; the UI keeps the same pending message pair
   }
 }
