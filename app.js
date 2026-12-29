@@ -3558,7 +3558,7 @@ async function refreshAi() {
     state.ai.configured = state.ai.groqConfigured || state.ai.geminiConfigured;
   } catch { state.ai.configured = false; }
   const accountStatus = $("account-ai-status");
-  if (accountStatus) accountStatus.textContent = "Manage Groq and Gemini";
+  if (accountStatus) accountStatus.textContent = "Choose how Spirit AI works";
   if (state.tab === "ai" && state.channel) renderAiView();
   return state.ai.configured;
 }
