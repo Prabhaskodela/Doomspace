@@ -1331,6 +1331,12 @@ function renderMessages(toBottom = false) {
   const hiddenIds = new Set(local.get(hiddenMessagesKey()) || []);
   const visibleMessages = state.messages.filter((message) => !hiddenIds.has(message.id));
   const nodes = [];
+  if (!visibleMessages.length) {
+    nodes.push(el("div", { class: "channel-empty-state", role: "status" },
+      el("div", { class: "channel-empty-mark", "aria-hidden": "true", text: "✦" }),
+      el("strong", { text: "It’s quiet in here" }),
+      el("p", { text: "No messages yet. Start the conversation and share something with your class." })));
+  }
   const reactionsByMessage = new Map();
   for (const reaction of state.reactions) {
     if (!reactionsByMessage.has(reaction.message_id)) reactionsByMessage.set(reaction.message_id, []);
