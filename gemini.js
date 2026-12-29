@@ -169,7 +169,7 @@ export async function summarizeFile(file, options) {
   const notes = [];
   for (let i = 0; i < Math.min(parts.length, 8); i += 1) {
     options.onStatus?.("Summarising section " + (i + 1) + " of " + parts.length + "…");
-    notes.push(await generate(client, workspaceId, "Create accurate study notes for part " + (i + 1) + " of " + parts.length + " of " + file.name + ". Preserve order; include key ideas, definitions, rules and code. Do not invent details.\n\n" + parts[i], signal));
+    notes.push((await generate(client, workspaceId, "Create accurate study notes for part " + (i + 1) + " of " + parts.length + " of " + file.name + ". Preserve order; include key ideas, definitions, rules and code. Do not invent details.\n\n" + parts[i], signal)).slice(0, 1200));
   }
   options.onStatus?.("Combining all sections into one summary…");
   return generate(client, workspaceId, "Combine these notes into one coherent summary of " + file.name + ". Remove repetition and preserve key facts and original order. Use **In short:**, #### Key points and #### Worth remembering.\n\n" + notes.map((note, i) => "Section " + (i + 1) + ":\n" + note).join("\n\n"), signal) + (parts.length > 8 ? "\n\n*This summary covers the first 8 sections of " + parts.length + ".*" : "");
