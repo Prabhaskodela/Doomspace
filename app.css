@@ -1662,3 +1662,11 @@ a,.link{color:#a7ddcb}
 .spirit-ai-form input{min-width:0;flex:1}
 .ai-provider-stamp{margin-top:12px;padding-top:8px;border-top:1px solid var(--line,rgba(255,255,255,.09));font-size:.72rem;opacity:.62}
 @media(max-width:700px){.spirit-ai-view{padding:12px;gap:8px}.spirit-ai-toolbar{align-items:flex-start}.spirit-ai-toolbar .btn{white-space:nowrap}.spirit-ai-thread,.spirit-ai-composer-wrap{width:100%}}
+
+
+/* Ask AI shares the roomy conversation canvas used by Spirit AI. */
+.ai-view{display:flex;flex-direction:column;min-height:0;height:100%;width:100%;max-width:none;padding:clamp(14px,2.4vw,30px);gap:12px;overflow:hidden}
+.ai-view>.ai-top,.ai-view>.file-chips{flex:0 0 auto;width:100%}
+.ai-view>.ai-thread{flex:1 1 auto;min-height:180px;width:min(100%,920px);max-width:920px;align-self:center;overflow-y:auto}
+.ai-view>.composer{width:min(100%,920px);align-self:center;flex:0 0 auto}
+@media(max-width:700px){.ai-view{padding:12px;gap:8px}.ai-view>.ai-thread,.ai-view>.composer{width:100%}}
