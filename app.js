@@ -3272,13 +3272,13 @@ async function openSpiritAiSettings() {
     onclick: async () => {
       remove.disabled = true;
       try {
-        const removingProvider = providerSelect.value;
+        const removingProvider = providerSelect.value === "auto" ? (state.ai.groqConfigured ? "groq" : "gemini") : providerSelect.value;
         await removeSpiritAiKey(supabase, removingProvider);
         const updated = await getSpiritAiSettings(supabase);
         state.ai.provider = updated.provider || "groq";
         state.ai.geminiConfigured = Boolean(updated.geminiConfigured);
         state.ai.groqConfigured = Boolean(updated.groqConfigured);
-        configured = state.ai.provider === "groq" ? state.ai.groqConfigured : state.ai.geminiConfigured;
+        configured = state.ai.groqConfigured || state.ai.geminiConfigured;
         state.spiritAiConfigured = configured;
         state.ai.configured = configured;
         if (state.tab === "ai" && state.channel) renderAiView();
