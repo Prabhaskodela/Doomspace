@@ -127,7 +127,7 @@ Deno.serve(async (req) => {
       if (action === "settings:save") {
         const provider = body.provider === "groq" ? "groq" : "gemini";
         const apiKey = typeof body.apiKey === "string" ? body.apiKey.trim() : "";
-        if (apiKey.length < 20 || apiKey.length > 512 || /\\s/.test(apiKey)) return response(req, { error: "Enter a valid " + provider + " API key." }, 400);
+        if (apiKey.length < 20 || apiKey.length > 512 || /\s/.test(apiKey)) return response(req, { error: "Enter a valid " + provider + " API key." }, 400);
         let checked;
         try {
           checked = provider === "groq"
