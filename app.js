@@ -2852,7 +2852,7 @@ async function aiMessages(channel, question) {
     else if (!attachmentFile) attachmentFile = new File([await fileData(file)], file.name, { type: file.mime });
   }
   for (const file of files) if (file.summary && !reading.includes(file)) parts.push("### " + file.name + " (saved summary)\n" + file.summary);
-  const context = parts.join("\n\n").slice(0, 30000);
+  const context = parts.join("\n\n").slice(0, 14000);
   const prompt = ASK_SYSTEM + "\n\nThe student is in the \"" + channel.name + "\" channel" + (channel.course_code ? " (" + channel.course_code + ")" : "") + " of " + state.workspace.name + ".\n\nUse this channel material when relevant:\n" + (context || "No channel material was selected.") + "\n\nStudent’s question:\n" + question;
   return { prompt, file: attachmentFile };
 }
@@ -3473,6 +3473,7 @@ async function refreshAi() {
   catch { state.ai.configured = false; }
   const accountStatus = $("account-ai-status");
   if (accountStatus) accountStatus.textContent = state.ai.configured ? "Gemini connected · shared by all AI features" : "Gemini key not connected";
+  if (state.tab === "ai" && state.channel) renderAiView();
   return state.ai.configured;
 }
 
