@@ -3,7 +3,7 @@
 // leave the entire app waiting forever when a CDN is blocked or slow.
 const createClient = window.supabase?.createClient || null;
 import { SUPABASE_URL, SUPABASE_ANON_KEY } from "./config.js?v=20261102-startup-repair";
-import { AI_DEFAULTS, aiSettings, askLocalAi, checkAi, markdown, readForAi, summarizeFile, textBudget } from "./ai.js?v=20261229-local-ai-diagnostics";
+import { markdown, readForAi, summarizeFile, askGemini } from "./gemini.js?v=20261229-common-gemini";
 import * as backup from "./backup.js?v=20261102-startup-repair";
 import { createPet } from "./pet.js?v=20261103-ask-ai-pets-1";
 import { SPIRIT_AI_MAX_FILE_BYTES, spiritAiMimeType, askSpiritAi as requestSpiritAi, getSpiritAiSettings, saveSpiritAiSettings, removeSpiritAiKey } from "./spirit-ai.js?v=20261226-spirit-ai-settings";
@@ -70,7 +70,7 @@ const state = {
   invite: null,
   joined: null,
   authMode: "signin",
-  ai: { settings: aiSettings.load(), caps: null },
+  ai: { configured: null },
   signedUrls: new Map(),
   openSummaries: new Set(),
   storageUsed: 0,
@@ -2792,7 +2792,7 @@ function renderAiView() {
   const channel = state.channel;
   if (!channel) return;
   aiPet ||= createPet();
-  const caps = state.ai.caps;
+  const configured = state.ai.configured;
   const readable = state.files.filter((file) => !file.archived_at);
   const input = el("input", { id: "ai-input", autocomplete: "off", maxlength: 4000, placeholder: `Ask about ${channelDisplayName(channel.name)}, or anything else…`, "aria-label": "Your question", oninput: () => aiPet.wake() });
   const form = el("form", { class: "composer", onsubmit: (event) => {
@@ -2806,9 +2806,9 @@ function renderAiView() {
     el("div", { class: "ai-top" },
       el("div", {},
         el("h3", { text: `Ask about ${channelDisplayName(channel.name)}` }),
-        el("p", { class: "muted small", text: `Answers come from ${caps?.ok ? `${caps.model} on your laptop` : "your laptop's AI, which isn't connected yet"}. Only you see this chat, and it stays in this browser.` })),
+        el("p", { class: "muted small", text: `Answers are powered by Google Gemini${configured ? " and ready to use" : " · connect your Gemini key in Spirit AI settings"}. Your workspace chat stays private to you.` })),
       el("div", { class: "ai-top-actions" },
-        caps?.ok ? null : el("button", { class: "btn small primary", type: "button", onclick: openAiSettings }, "Connect AI"),
+        configured ? null : el("button", { class: "btn small primary", type: "button", onclick: openSpiritAiSettings }, "Connect Gemini"),
         el("button", { class: "btn small ghost", type: "button", onclick: clearAiThread }, "Clear chat"))),
     readable.length
       ? el("div", { class: "file-chips" }, el("span", { class: "muted small", text: "Read in full:" }), ...readable.map(fileChip))
@@ -2841,70 +2841,37 @@ function renderAiThread() {
   box.scrollTop = box.scrollHeight;
 }
 
-async function aiMessages(channel, question, history) {
+async function aiMessages(channel, question) {
   const files = state.channel?.id === channel.id ? state.files : [];
   const reading = files.filter((file) => state.aiPicked.has(file.id) && !file.archived_at);
-  const parts = [];
-  const images = [];
+  const parts = []; let attachmentFile = null;
   for (const file of reading) {
     let content = state.aiFileCache.get(file.id);
-    if (!content) {
-      content = await readForAi(new File([await fileData(file)], file.name, { type: file.mime }));
-      state.aiFileCache.set(file.id, content);
-    }
-    if (content.text) parts.push(`### ${file.name} (full text)\n${content.text}`);
-    else if (state.ai.caps.vision && content.images?.length && !images.length) images.push(content.images[0]);
+    if (!content) { content = await readForAi(new File([await fileData(file)], file.name, { type: file.mime })); state.aiFileCache.set(file.id, content); }
+    if (content.text) parts.push("### " + file.name + " (full text)\n" + content.text);
+    else if (!attachmentFile) attachmentFile = new File([await fileData(file)], file.name, { type: file.mime });
   }
-  for (const file of files) if (file.summary && !reading.includes(file)) parts.push(`### ${file.name} (saved summary)\n${file.summary}`);
-  // An image takes about as much of the model's memory as 4,000 characters of text.
-  const room = Math.max(1500, Math.floor(textBudget(state.ai.caps) * 0.7) - question.length - images.length * 4000);
-  const context = parts.join("\n\n").slice(0, room);
-  return [
-    { role: "system", content: `${ASK_SYSTEM}\n\nThe student is in the "${channel.name}" channel${channel.course_code ? ` (${channel.course_code})` : ""} of ${state.workspace.name}.${context ? `\n\nFiles in this channel:\n\n${context}` : ""}` },
-    ...history.map((message) => ({ role: message.role, content: message.text.slice(0, 1500) })),
-    { role: "user", content: question, ...(images.length ? { images } : {}) },
-  ];
+  for (const file of files) if (file.summary && !reading.includes(file)) parts.push("### " + file.name + " (saved summary)\n" + file.summary);
+  const context = parts.join("\n\n").slice(0, 30000);
+  const prompt = ASK_SYSTEM + "\n\nThe student is in the \"" + channel.name + "\" channel" + (channel.course_code ? " (" + channel.course_code + ")" : "") + " of " + state.workspace.name + ".\n\nUse this channel material when relevant:\n" + (context || "No channel material was selected.") + "\n\nStudent’s question:\n" + question;
+  return { prompt, file: attachmentFile };
 }
 
 async function askAi(question) {
-  if (!state.ai.caps?.ok) await refreshAi();
-  if (!state.ai.caps?.ok) {
-    toast("Connect the AI on your laptop first");
-    return openAiSettings();
-  }
-  const channel = state.channel;
-  const thread = threadFor(channel.id);
-  const history = thread.filter((message) => !message.failed).slice(-4);
+  if (state.ai.configured === null) await refreshAi();
+  if (!state.ai.configured) { toast("Connect your Gemini API key in Spirit AI settings first."); return openSpiritAiSettings(); }
+  const channel = state.channel, thread = threadFor(channel.id);
+  const history = thread.filter((message) => !message.failed && !message.pending).slice(-4);
   const answer = { role: "assistant", text: "", pending: true };
-  thread.push({ role: "user", text: question }, answer);
-  state.aiBusy = true;
-  renderAiThread();
-  aiPet?.setMood("thinking");
-  let frame = 0;
+  thread.push({ role: "user", text: question }, answer); state.aiBusy = true; renderAiThread(); aiPet?.setMood("thinking");
   try {
-    const messages = await aiMessages(channel, question, history);
-    answer.text = await askLocalAi({
-      settings: state.ai.settings,
-      caps: state.ai.caps,
-      onText: (text) => {
-        if (!answer.text) aiPet?.setMood("typing");
-        answer.text = text;
-        if (!frame) frame = requestAnimationFrame(() => {
-          frame = 0;
-          if (state.channel?.id === channel.id && state.tab === "ai") renderAiThread();
-        });
-      },
-    }, messages);
-  } catch (error) {
-    Object.assign(answer, { text: `Couldn't answer: ${error.message === "Failed to fetch" ? "lost the connection to your local AI." : error.message}`, failed: true });
-  }
-  answer.pending = false;
-  state.aiBusy = false;
-  aiPet?.setMood(answer.failed ? "failed" : "done");
+    const messages = await aiMessages(channel, question);
+    answer.text = await askGemini(supabase, { workspaceId: state.workspace.id, prompt: messages.prompt, history, file: messages.file });
+  } catch (error) { Object.assign(answer, { text: "Couldn’t answer: " + (error.message || "Gemini couldn’t answer right now."), failed: true }); }
+  answer.pending = false; state.aiBusy = false; aiPet?.setMood(answer.failed ? "failed" : "done");
   local.set(aiKey(channel.id), thread.slice(-40));
   if (state.channel?.id === channel.id && state.tab === "ai") renderAiThread();
 }
-
 function clearAiThread() {
   if (!state.channel || state.aiBusy) return;
   state.aiThreads.set(state.channel.id, []);
@@ -3496,135 +3463,37 @@ function clearSpiritAiThread(workspaceId) {
   if (state.workspace?.id === workspaceId && state.view === "spirit-ai") renderSpiritAiThread();
 }
 
-/* ---------- Local AI ---------- */
+/* ---------- Shared Gemini AI ---------- */
 
 async function refreshAi() {
-  const result = await checkAi(state.ai.settings);
-  state.ai.caps = result;
+  try { const result = await getSpiritAiSettings(supabase); state.ai.configured = Boolean(result.configured); }
+  catch { state.ai.configured = false; }
   const accountStatus = $("account-ai-status");
-  if (accountStatus) accountStatus.textContent = result.ok ? `Connected · ${result.model}` : "Not connected · runs on your device";
-  return result;
-}
-
-function aiHelp(result, model) {
-  if (result.ok) {
-    return [el("p", { class: "ok", text: `Connected: Ollama ${result.version}, ${result.model}${result.vision ? ", reads PDFs and screenshots." : ". Text only: screenshots need a vision model."}` })];
-  }
-  const headline = result.reason === "missing-model"
-    ? `Ollama is running, but ${result.model} isn't installed.`
-    : result.reason === "bad-url" ? "The Ollama address is invalid. Use http://127.0.0.1:11434."
-      : result.reason === "http-error" ? result.message
-        : result.reason === "timeout" ? "Ollama took too long to respond. Check that it is running."
-          : result.reason === "unreachable" ? "The browser couldn't reach Ollama. It may be stopped, blocked by Windows, or not allowing this website."
-            : result.message || "Ollama connection failed.";
-  const commands = setupCommands();
-  if (/Windows/i.test(navigator.userAgent)) commands.reverse();
-  return [
-    el("p", { class: "bad", text: headline }),
-    el("p", { text: "On Windows, run the setup command below in a new PowerShell window. It installs or repairs Ollama, allows this website, starts the service, and downloads the selected model." }),
-    ...commands.map(({ label, text }) => el("div", { class: "setup-command" },
-      el("small", { text: label }),
-      el("div", { class: "copy-row" },
-        el("code", { text }),
-        el("button", { class: "btn small", type: "button", onclick: () => copyText(text, "Command copied") }, "Copy")))),
-    model === AI_DEFAULTS.model ? null : el("p", { class: "small" }, "You picked a different model, so also run ", el("code", { text: `ollama pull ${model}` }), "."),
-    el("p", { class: "muted small", text: "When it says All set, press Test connection again." }),
-  ].filter(Boolean);
-}
-
-// The scripts in setup/ allow this site by default; any other address passes its own along.
-const SETUP_SITE = "https://prabhaskodela.github.io";
-
-function setupCommands() {
-  const script = (file) => new URL(`setup/${file}`, location.href).href;
-  const local = ["localhost", "127.0.0.1", "[::1]"].includes(location.hostname); // Ollama trusts these already
-  const site = !local && location.origin !== SETUP_SITE ? location.origin : null;
-  // Works from Command Prompt as well as PowerShell (irm alone exists only in PowerShell), and turns on
-  // TLS 1.2, which older Windows PowerShell leaves off; this is the pattern Chocolatey's installer uses.
-  const windows = `powershell -NoProfile -ExecutionPolicy Bypass -Command "[Net.ServicePointManager]::SecurityProtocol = [Net.ServicePointManager]::SecurityProtocol -bor 3072; iex ((New-Object Net.WebClient).DownloadString('${script("windows.ps1")}'))"`;
-  return [
-    { label: "Mac: paste this into Terminal", text: `curl -fsSL ${script("mac.sh")} | ${site ? `SPIRITHUB_SITE=${site} ` : ""}bash` },
-    site
-      ? { label: "Windows: paste this into PowerShell", text: `$env:SPIRITHUB_SITE="${site}"; irm ${script("windows.ps1")} | iex` }
-      : { label: "Windows: paste this into Command Prompt or PowerShell", text: windows },
-  ];
-}
-
-async function openAiSettings() {
-  const url = el("input", { class: "input", type: "url", inputmode: "url", autocomplete: "url", value: state.ai.settings.url, placeholder: AI_DEFAULTS.url, spellcheck: "false" });
-  const model = el("input", { class: "input", value: state.ai.settings.model, placeholder: AI_DEFAULTS.model, spellcheck: "false" });
-  const check = el("div", { class: "ai-check muted", role: "status", "aria-live": "polite" },
-    el("strong", { text: "Private, on-device AI" }),
-    el("p", { text: "Your files and prompts are sent directly from this browser to Ollama running on your own computer. They are not sent to Gemini or stored by Spirit AI." }));
-  const testButton = el("button", { class: "btn", type: "button", onclick: test }, "Test connection");
-  async function test() {
-    const chosen = { url: url.value.trim() || AI_DEFAULTS.url, model: model.value.trim() || AI_DEFAULTS.model };
-    testButton.disabled = true;
-    testButton.textContent = "Checking…";
-    check.replaceChildren(el("p", { text: "Checking the local Ollama server and model…" }));
-    const result = await checkAi(chosen);
-    check.replaceChildren(...aiHelp(result, chosen.model));
-    testButton.disabled = false;
-    testButton.textContent = "Test connection";
-  }
-  const body = el("div", { class: "ai-form local-ai-settings" },
-    el("div", { class: "local-ai-intro" },
-      el("strong", { text: "Connection" }),
-      el("p", { class: "muted small", text: "Keep the default address unless Ollama is running on another computer or port." })),
-    el("label", { class: "field" }, el("span", { text: "Ollama address" }), url),
-    el("label", { class: "field" }, el("span", { text: "Local model" }), model),
-    testButton,
-    check,
-    el("p", { class: "muted small local-ai-note", text: "If PowerShell reports an error, keep the full error message. Do not paste API keys or private tokens here." }));
-  if (!(await ask({ title: "Local AI settings", body, okLabel: "Save settings" }))) return;
-  state.ai.settings = aiSettings.save({ url: url.value.trim(), model: model.value.trim() });
-  const result = await refreshAi();
-  renderAiView();
-  toast(result.ok ? `Connected to ${result.model}` : "Settings saved. Use Test connection to see what needs fixing.");
+  if (accountStatus) accountStatus.textContent = state.ai.configured ? "Gemini connected · shared by all AI features" : "Gemini key not connected";
+  return state.ai.configured;
 }
 
 async function summarize(file) {
-  if (!state.ai.caps?.ok) await refreshAi();
-  if (!state.ai.caps?.ok) {
-    toast("Connect the AI on your laptop first");
-    return openAiSettings();
-  }
-  const status = el("p", { class: "muted small", text: "Downloading the file…" });
+  if (state.ai.configured === null) await refreshAi();
+  if (!state.ai.configured) { toast("Connect your Gemini API key in Spirit AI settings first."); return openSpiritAiSettings(); }
+  const channel = state.channel; if (!channel || !state.workspace) return;
+  const status = el("p", { class: "muted small", text: "Preparing your study material…" });
   const output = el("div", { class: "md summary-output" });
   const controller = new AbortController();
-  const closed = ask({ title: `Summary · ${file.name}`, body: el("div", {}, status, output), okLabel: "Save for everyone" }).then((ok) => {
-    controller.abort();
-    return ok;
-  });
-  $("dialog-ok").disabled = true;
-  let text = "";
+  const closed = ask({ title: "Summary · " + file.name, body: el("div", {}, status, output), okLabel: "Save for everyone" }).then((ok) => { if (!ok) controller.abort(); return ok; });
+  $("dialog-ok").disabled = true; let text = "";
   try {
     const blob = await fileData(file);
-    text = await summarizeFile(new File([blob], file.name, { type: file.mime }), {
-      settings: state.ai.settings,
-      caps: state.ai.caps,
-      signal: controller.signal,
-      onStatus: (message) => { status.textContent = message; },
-      onText: (partial) => {
-        output.innerHTML = markdown(partial);
-        output.scrollTop = output.scrollHeight;
-      },
-    });
+    text = await summarizeFile(new File([blob], file.name, { type: file.mime }), { client: supabase, workspaceId: state.workspace.id, signal: controller.signal, onStatus: (message) => { status.textContent = message; } });
     output.innerHTML = markdown(text);
-    status.textContent = `Made by ${state.ai.settings.model} on your laptop. Save it so everyone in ${state.channel.name} can read it.`;
+    status.textContent = "Summary generated by Gemini. Save it so everyone in " + channelDisplayName(channel.name) + " can read it.";
     $("dialog-ok").disabled = false;
-  } catch (error) {
-    if (controller.signal.aborted) return;
-    status.textContent = `Couldn't summarize: ${error.message === "Failed to fetch" ? "lost the connection to your local AI." : error.message}`;
-  }
+  } catch (error) { if (controller.signal.aborted) return; status.textContent = "Couldn’t summarise: " + (error.message || "Gemini couldn’t process this file."); }
   if (!(await closed) || !text) return;
   const result = await supabase.from("hub_files").update({ summary: text }).eq("id", file.id).select().single();
   if (result.error) return toast(result.error.message);
-  state.openSummaries.add(file.id);
-  upsertFile(result.data);
-  toast("Summary saved for everyone in the channel");
+  state.openSummaries.add(file.id); upsertFile(result.data); toast("Gemini summary saved for everyone in the channel");
 }
-
 /* ---------- Wiring ---------- */
 
 function handleBackNavigation() {
@@ -3739,8 +3608,7 @@ $("account-settings-toggle").addEventListener("click", (event) => {
   menu.hidden = !open;
   $("account-settings-toggle").setAttribute("aria-expanded", String(open));
   if (open) {
-    const caps = state.ai.caps;
-    $("account-ai-status").textContent = caps ? (caps.ok ? `Connected · ${caps.model}` : "Not connected · runs on your device") : "Checking connection…";
+    $("account-ai-status").textContent = state.ai.configured ? "Gemini connected · all AI features" : "Gemini key not connected";
     menu.querySelector("[data-account-action='profile']")?.focus();
   }
 });
@@ -3749,7 +3617,7 @@ $("account-settings").addEventListener("click", (event) => {
   if (!action) return;
   $("account-settings").hidden = true;
   $("account-settings-toggle").setAttribute("aria-expanded", "false");
-  ({ profile: editProfile, ai: openAiSettings, signout: signOut })[action]?.();
+  ({ profile: editProfile, ai: openSpiritAiSettings, signout: signOut })[action]?.();
 });
 $("file-viewer-close").addEventListener("click", () => $("file-viewer").close());
 $("file-viewer").addEventListener("click", (event) => {
