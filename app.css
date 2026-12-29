@@ -1648,3 +1648,17 @@ a,.link{color:#a7ddcb}
   .admin .tile strong { font-size: 19px; }
   .admin table { min-width: 600px; }
 }
+
+
+/* Doom Space AI chat layout */
+.spirit-ai-view{display:flex;flex-direction:column;min-height:0;height:100%;width:100%;max-width:none;padding:clamp(14px,2.4vw,30px);gap:12px;overflow:hidden}
+.spirit-ai-toolbar{display:flex;align-items:center;justify-content:space-between;gap:16px;flex:0 0 auto}
+.spirit-ai-heading h2{margin:0;font-size:clamp(1.25rem,2vw,1.65rem);letter-spacing:-.035em}
+.spirit-ai-heading p{margin:4px 0 0}
+.spirit-ai-disclosure{margin:0;font-size:.76rem;opacity:.62;flex:0 0 auto}
+.spirit-ai-thread{flex:1 1 auto;min-height:220px;width:min(100%,920px);max-width:920px;align-self:center;overflow-y:auto;padding:clamp(8px,2vw,22px) 0 18px}
+.spirit-ai-composer-wrap{width:min(100%,920px);align-self:center;flex:0 0 auto;padding-bottom:max(4px,env(safe-area-inset-bottom))}
+.spirit-ai-form{width:100%;border-radius:18px}
+.spirit-ai-form input{min-width:0;flex:1}
+.ai-provider-stamp{margin-top:12px;padding-top:8px;border-top:1px solid var(--line,rgba(255,255,255,.09));font-size:.72rem;opacity:.62}
+@media(max-width:700px){.spirit-ai-view{padding:12px;gap:8px}.spirit-ai-toolbar{align-items:flex-start}.spirit-ai-toolbar .btn{white-space:nowrap}.spirit-ai-thread,.spirit-ai-composer-wrap{width:100%}}
