@@ -70,7 +70,7 @@ const state = {
   invite: null,
   joined: null,
   authMode: "signin",
-  ai: { configured: null, provider: "groq", geminiConfigured: false, groqConfigured: false },
+  ai: { configured: null, provider: "auto", geminiConfigured: false, groqConfigured: false },
   signedUrls: new Map(),
   openSummaries: new Set(),
   storageUsed: 0,
@@ -3252,7 +3252,7 @@ async function openSpiritAiSettings() {
   let configured = false;
   try {
     const saved = await getSpiritAiSettings(supabase);
-    state.ai.provider = saved.provider || "groq";
+    state.ai.provider = saved.provider || "auto";
     state.ai.geminiConfigured = Boolean(saved.geminiConfigured);
     state.ai.groqConfigured = Boolean(saved.groqConfigured);
     providerSelect.value = state.ai.provider;
@@ -3276,7 +3276,7 @@ async function openSpiritAiSettings() {
         const removingProvider = providerSelect.value === "auto" ? (state.ai.groqConfigured ? "groq" : "gemini") : providerSelect.value;
         await removeSpiritAiKey(supabase, removingProvider);
         const updated = await getSpiritAiSettings(supabase);
-        state.ai.provider = updated.provider || "groq";
+        state.ai.provider = updated.provider || "auto";
         state.ai.geminiConfigured = Boolean(updated.geminiConfigured);
         state.ai.groqConfigured = Boolean(updated.groqConfigured);
         configured = state.ai.groqConfigured || state.ai.geminiConfigured;
@@ -3539,7 +3539,7 @@ function clearSpiritAiThread(workspaceId) {
 async function refreshAi() {
   try {
     const result = await getSpiritAiSettings(supabase);
-    state.ai.provider = result.provider || "groq";
+    state.ai.provider = result.provider || "auto";
     state.ai.geminiConfigured = Boolean(result.geminiConfigured);
     state.ai.groqConfigured = Boolean(result.groqConfigured);
     state.ai.configured = state.ai.groqConfigured || state.ai.geminiConfigured;
