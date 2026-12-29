@@ -1,7 +1,7 @@
 # Doom Space
 
 <p align="center">
-  <img src="assets/spirited-workspace-logo.png" alt="Doom Space logo" width="112">
+  <img src="assets/doom-space-logo.webp" alt="Doom Space logo" width="112">
 </p>
 
 <h1 align="center">Doom Space</h1>
@@ -141,8 +141,8 @@ The frontend intentionally uses browser-native technologies and ES modules rathe
 ### 1. Get the code
 
 ```bash
-git clone https://github.com/Prabhaskodela/Spirit.git
-cd Spirit
+git clone https://github.com/Prabhaskodela/Doomspace.git
+cd Doomspace
 ```
 
 ### 2. Configure Supabase
@@ -335,7 +335,7 @@ Doom Space is an actively developed project. Features and setup requirements may
 ## Links
 
 - **Live app:** https://doomspace.vercel.app/
-- **Source code:** https://github.com/Prabhaskodela/Spirit
+- **Source code:** https://github.com/Prabhaskodela/Doomspace
 - **Project structure:** [docs/PROJECT_STRUCTURE.md](docs/PROJECT_STRUCTURE.md)
 - **Development guide:** [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md)
 - **Android guide:** [mobile/README.md](mobile/README.md)
