@@ -126,7 +126,7 @@ async function readImage(file) {
 }
 
 
-import { spiritAiRequest } from "./spirit-ai.js?v=20261229-gemini-engine";
+import { spiritAiRequest } from "./spirit-ai.js?v=20261229-groq-provider";
 
 export async function readForAi(file) { return file.type === "application/pdf" ? readPdf(file) : readImage(file); }
 
