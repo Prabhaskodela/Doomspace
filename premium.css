@@ -2999,3 +2999,51 @@ html,body,.app{background:#101113!important;color:#f4f4f5!important}
 .auth-card .google-mark{display:block!important;width:20px!important;height:20px!important;margin:0!important;
   border-radius:0!important;background:transparent!important;color:inherit!important;font-size:0!important}
 .auth-card .auth-divider{margin:16px 0 13px!important}
+
+
+/* Google sign-in: remove inherited button/icon box styling and center the G mark. */
+.auth-card button.google-auth#google-sign-in{
+  display:inline-flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  box-sizing:border-box!important;
+  width:46px!important;
+  min-width:46px!important;
+  max-width:46px!important;
+  height:46px!important;
+  min-height:46px!important;
+  padding:0!important;
+  margin:0 auto!important;
+  line-height:0!important;
+  text-align:center!important;
+  vertical-align:middle!important;
+  border-radius:50%!important;
+  overflow:hidden!important;
+}
+.auth-card button.google-auth#google-sign-in::before,
+.auth-card button.google-auth#google-sign-in::after{
+  content:none!important;
+  display:none!important;
+}
+.auth-card button.google-auth#google-sign-in svg.google-mark{
+  display:block!important;
+  position:static!important;
+  flex:0 0 20px!important;
+  box-sizing:content-box!important;
+  width:20px!important;
+  height:20px!important;
+  min-width:20px!important;
+  max-width:20px!important;
+  margin:0!important;
+  padding:0!important;
+  border:0!important;
+  border-radius:0!important;
+  background:transparent!important;
+  box-shadow:none!important;
+  overflow:visible!important;
+  transform:none!important;
+}
+.auth-card button.google-auth#google-sign-in svg.google-mark path{
+  stroke:none!important;
+  filter:none!important;
+}
