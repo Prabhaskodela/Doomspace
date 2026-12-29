@@ -3222,6 +3222,7 @@ async function openSpiritAiSettings() {
     memoryStatus.className = "bad small";
   }
 
+  const keyStatusRow = el("div", { class: "spirit-ai-key-status" }, keyState);
   const help = el("p", { class: "muted small" },
     "Your key is encrypted before storage and never returned to this page. Get keys from ",
     el("a", { href: "https://aistudio.google.com/app/apikey", target: "_blank", rel: "noopener noreferrer" }, "Google AI Studio"),
@@ -3240,7 +3241,7 @@ async function openSpiritAiSettings() {
         el("div", {}, el("strong", { text: "API keys" }), el("p", { class: "muted small", text: "Add or replace a provider key without changing your routing mode." }))),
       el("label", { class: "field" }, el("span", { text: "Key to manage" }), keyProviderSelect),
       keyInput,
-      el("div", { class: "spirit-ai-key-status" }, keyState, remove),
+      keyStatusRow,
       help),
     el("section", { class: "spirit-ai-setting-card memory-card" },
       el("strong", { text: "Approved memories" }),
@@ -3297,7 +3298,7 @@ async function openSpiritAiSettings() {
       } finally { remove.disabled = false; }
     },
   }, "Remove saved key");
-  body.append(remove);
+  keyStatusRow.append(remove);
   const clearChat = el("button", {
     class: "btn small ghost danger-text",
     type: "button",
