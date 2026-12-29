@@ -3904,60 +3904,72 @@ html,body{
 
 
 
-/* DOOM SPACE — consolidated layout rules.
-   Keep the native four-column shell on wide screens, use the existing
-   members drawer at medium widths, and a single content column on mobile. */
+/* DOOM SPACE — final shell repair.
+   The nav brand is part of the mobile drawer only. On desktop the rail,
+   channel sidebar, content canvas and members panel each occupy one
+   explicit grid cell; no implicit rows or overlapping auto-placement. */
 #app.app{
   display:grid!important;
   grid-template-rows:minmax(0,1fr)!important;
+  grid-template-columns:72px 248px minmax(0,1fr) 240px!important;
   width:100%!important;height:100vh!important;height:100dvh!important;
-  min-height:0!important;max-height:100dvh!important;overflow:hidden!important;
+  min-width:0!important;min-height:0!important;max-height:100dvh!important;
+  overflow:hidden!important;
 }
-@media(min-width:1101px){
-  #app.app{grid-template-columns:72px 248px minmax(0,1fr) 240px!important}
-  #app .main{grid-column:3!important}
-}
-@media(min-width:761px) and (max-width:1100px){
-  #app.app{grid-template-columns:72px 248px minmax(0,1fr)!important}
-  #app .main{grid-column:3!important}
-}
-@media(max-width:760px){
-  #app.app{grid-template-columns:minmax(0,1fr)!important}
-  #app .main{grid-column:1!important}
-}
-#app .main{
-  grid-row:1!important;display:flex!important;flex-direction:column!important;
-  min-width:0!important;min-height:0!important;width:100%!important;
-  height:100%!important;max-height:100%!important;overflow:hidden!important;
-}
+#app #nav{display:contents!important}
+#app #nav>.nav-brand{display:none!important}
+#app #nav>.rail{grid-column:1!important;grid-row:1!important;min-width:0!important;min-height:0!important;width:auto!important;height:100%!important}
+#app #nav>.sidebar{grid-column:2!important;grid-row:1!important;min-width:0!important;min-height:0!important;width:auto!important;height:100%!important}
+#app>.main{grid-column:3!important;grid-row:1!important;display:flex!important;flex-direction:column!important;min-width:0!important;min-height:0!important;width:100%!important;height:100%!important;max-height:100%!important;margin:0!important;padding:0!important;gap:0!important;overflow:hidden!important}
+#app>.members{grid-column:4!important;grid-row:1!important;min-width:0!important;min-height:0!important;width:auto!important;height:100%!important}
 #app .main>section[hidden],#app .main>div[hidden]{display:none!important}
-#app .main>.channel-header{flex:0 0 76px!important;min-width:0!important}
+#app .main>.channel-header{flex:0 0 76px!important;width:100%!important;min-width:0!important;min-height:76px!important;height:76px!important;box-sizing:border-box!important}
 #app .main>#chat-view:not([hidden]),
 #app .main>#ai-view:not([hidden]),
 #app .main>#spirit-ai-view:not([hidden]){
   display:flex!important;flex:1 1 0%!important;flex-direction:column!important;
   min-width:0!important;min-height:0!important;width:100%!important;
-  max-width:none!important;overflow:hidden!important;
+  height:auto!important;max-height:none!important;margin:0!important;
+  padding:0!important;overflow:hidden!important;
 }
-#app #chat-view>.messages{flex:1 1 0%!important;min-height:0!important;width:100%!important;min-width:0!important}
+#app #chat-view>.messages{flex:1 1 0%!important;min-width:0!important;min-height:0!important;width:100%!important}
 #app #chat-view>.composer{flex:0 0 auto!important;max-width:1040px!important}
 #chat-view.has-background{
-  background-image:
-    linear-gradient(180deg,rgba(12,15,22,.12),rgba(12,15,22,.24)),
-    var(--chat-background)!important;
-  background-position:center,center!important;
-  background-size:cover,cover!important;
+  background-color:#151923!important;
+  background-image:linear-gradient(180deg,rgba(12,15,22,.10),rgba(12,15,22,.22)),var(--chat-background,none)!important;
+  background-position:center,center!important;background-size:cover,cover!important;
   background-repeat:no-repeat,no-repeat!important;
-  background-color:transparent!important;
 }
-#chat-view.has-background>.messages,#chat-view.has-background>.composer{background-color:transparent!important}
+#chat-view.has-background>.messages,
+#chat-view.has-background>.composer{background-color:transparent!important}
+#chat-view.has-background>.messages>.message{background-color:transparent!important}
 #chat-view:not(.has-background){
-  background:
-    radial-gradient(ellipse 72% 38% at 50% 0%,rgba(111,132,170,.12),transparent 76%),
-    linear-gradient(180deg,#1b202b 0%,#151923 100%)!important;
+  background:radial-gradient(ellipse 72% 38% at 50% 0%,rgba(111,132,170,.12),transparent 76%),linear-gradient(180deg,#1b202b 0%,#151923 100%)!important;
 }
 #sticker-button,#sticker-picker{display:none!important}
+@media(min-width:761px) and (max-width:1100px){
+  #app.app{grid-template-columns:72px 248px minmax(0,1fr)!important}
+  #app>.members{grid-column:auto!important;grid-row:auto!important;width:min(280px,86vw)!important;height:100dvh!important}
+}
 @media(max-width:760px){
+  #app.app{grid-template-columns:minmax(0,1fr)!important;grid-template-rows:minmax(0,1fr)!important}
+  #app #nav{
+    position:fixed!important;inset:0 auto 0 0!important;z-index:40!important;
+    display:flex!important;flex-direction:column!important;width:min(340px,90vw)!important;
+    height:100dvh!important;min-height:0!important;transform:translateX(-100%);
+    transition:transform .22s cubic-bezier(.2,.75,.25,1)!important;
+    overflow:hidden!important;background:#11151b!important;
+  }
+  #app.app.nav-open #nav{transform:translateX(0)!important;box-shadow:var(--shadow)!important}
+  #app #nav>.nav-brand{display:flex!important;flex:0 0 62px!important;width:100%!important}
+  #app #nav>.rail{grid-column:auto!important;grid-row:auto!important;display:flex!important;
+    flex:0 0 58px!important;flex-direction:row!important;align-items:center!important;
+    width:100%!important;height:58px!important;padding:9px 12px!important;overflow-x:auto!important}
+  #app #nav>.rail .rail-list{display:flex!important;flex-direction:row!important}
+  #app #nav>.sidebar{grid-column:auto!important;grid-row:auto!important;display:flex!important;
+    flex:1 1 auto!important;width:100%!important;height:auto!important;min-height:0!important}
+  #app>.main{grid-column:1!important;grid-row:1!important;width:100%!important;height:100%!important}
+  #app>.members{grid-column:auto!important;grid-row:auto!important}
   #app .main>.channel-header{flex-basis:76px!important;min-height:76px!important;height:76px!important;padding:7px 10px!important}
   #app #chat-view>.composer{width:calc(100% - 16px)!important;margin:0 auto max(9px,env(safe-area-inset-bottom))!important}
 }
