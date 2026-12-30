@@ -5035,3 +5035,15 @@ dialog input,dialog textarea,dialog select,
   display:none!important;
   content:none!important;
 }
+
+/* Doomspace unified navigation and workspace polish */
+.study-hub-view{background:radial-gradient(ellipse at 80% 0%,#24372b 0%,transparent 42%),linear-gradient(145deg,#111a14,#0d1510 62%,#111914)}
+.study-hub-brand{font-size:15px;letter-spacing:.035em}
+.study-hub-link{position:relative}
+.study-hub-link.is-active:before{content:"";position:absolute;left:-1px;top:9px;bottom:9px;width:3px;border-radius:0 4px 4px 0;background:#b9d2ad}
+.study-hub-heading{align-items:center}
+.study-hub-heading h1{font-size:clamp(27px,3.2vw,38px)}
+.study-hub-card,.study-hub-stat{box-shadow:0 12px 36px #00000012}
+.study-hub-text-button{transition:color .16s,background .16s}
+.study-hub-text-button:focus-visible,.study-hub-nav-item:focus-visible,.study-hub-action-button:focus-visible{outline:2px solid #b9d2ad;outline-offset:3px}
+@media(max-width:760px){.study-hub{padding:16px}.study-hub-shell{grid-template-columns:1fr;gap:16px}.study-hub-side{position:static;padding:10px;gap:10px}.study-hub-brand{display:none}.study-hub-nav{display:flex;overflow-x:auto;gap:6px;padding-bottom:2px}.study-hub-nav-item{flex:0 0 auto;width:auto;min-height:38px;padding:0 10px}.study-hub-nav-icon{width:20px;height:20px}.study-hub-side-tip{display:none}.study-hub-stats{grid-template-columns:repeat(2,minmax(0,1fr))}.study-hub-overview-grid{grid-template-columns:1fr}}
