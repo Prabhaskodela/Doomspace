@@ -5761,3 +5761,31 @@ body{
  #app .ds-home-action-v2{min-height:76px!important}
  #app .ds-home-section-head h2{font-size:20px!important}
 }
+
+
+/* Home-only color language: indigo, violet, coral and sky — no green tones. */
+#app .ds-home-hero-v2{
+ background:
+  radial-gradient(ellipse at 8% 5%,rgba(91,123,190,.28),transparent 34%),
+  radial-gradient(ellipse at 88% 8%,rgba(151,103,183,.25),transparent 32%),
+  radial-gradient(ellipse at 72% 100%,rgba(191,119,86,.13),transparent 38%),
+  linear-gradient(132deg,#272c3a 0%,#1d202b 52%,#20202a 100%)!important;
+ border-color:rgba(174,190,229,.24)!important;
+}
+#app .ds-home-signal{
+ background:linear-gradient(140deg,rgba(80,103,151,.34),rgba(56,48,76,.52))!important;
+ border-color:rgba(165,179,220,.24)!important;
+}
+#app .ds-home-signal-mark{color:#c8b5ed!important}
+#app .ds-home-stat-v2{position:relative!important;overflow:hidden!important}
+#app .ds-home-stat-v2:nth-child(1){background:linear-gradient(145deg,rgba(67,102,158,.28),rgba(35,39,50,.78))!important;border-color:rgba(125,158,214,.24)!important}
+#app .ds-home-stat-v2:nth-child(2){background:linear-gradient(145deg,rgba(153,91,83,.25),rgba(40,38,46,.8))!important;border-color:rgba(205,137,119,.23)!important}
+#app .ds-home-stat-v2:nth-child(3){background:linear-gradient(145deg,rgba(115,91,157,.28),rgba(39,38,50,.8))!important;border-color:rgba(164,139,208,.24)!important}
+#app .ds-home-stat-v2:nth-child(4){background:linear-gradient(145deg,rgba(70,119,139,.25),rgba(36,41,49,.8))!important;border-color:rgba(122,173,193,.23)!important}
+#app .ds-home-stat-v2:nth-child(1) .ds-home-metric-mark{color:#a9c8ff!important;background:rgba(88,133,201,.18)!important}
+#app .ds-home-stat-v2:nth-child(2) .ds-home-metric-mark{color:#ffc0a9!important;background:rgba(194,112,91,.17)!important}
+#app .ds-home-stat-v2:nth-child(3) .ds-home-metric-mark{color:#d4baff!important;background:rgba(139,104,194,.18)!important}
+#app .ds-home-stat-v2:nth-child(4) .ds-home-metric-mark{color:#a9d9ef!important;background:rgba(83,146,175,.18)!important}
+#app .ds-home-focus-v2{background:linear-gradient(145deg,rgba(54,65,88,.46),rgba(31,35,44,.76))!important}
+#app .ds-home-recent-v2{background:linear-gradient(145deg,rgba(71,57,82,.36),rgba(31,34,42,.78))!important}
+#app .ds-home-section-kicker{color:#b9c8e8!important}
