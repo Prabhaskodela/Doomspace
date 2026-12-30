@@ -8529,3 +8529,217 @@ body{
   }
   #app #messages{padding:14px 10px 20px!important}
 }
+
+
+/* MESSAGE TIMELINE — consistent, readable two-sided conversation layout. */
+#app #messages{
+  display:flex!important;
+  flex-direction:column!important;
+  align-items:stretch!important;
+  justify-content:flex-start!important;
+  gap:18px!important;
+  width:100%!important;
+  box-sizing:border-box!important;
+  padding:26px clamp(16px,4vw,56px) 30px!important;
+  scroll-padding-block:22px!important;
+}
+#app #messages > .message{
+  position:relative!important;
+  display:grid!important;
+  grid-template-columns:36px minmax(0,1fr)!important;
+  align-items:start!important;
+  gap:10px!important;
+  width:min(100%,900px)!important;
+  max-width:900px!important;
+  margin:0 auto!important;
+  padding:0!important;
+  box-sizing:border-box!important;
+  background:transparent!important;
+}
+#app #messages > .message > .avatar{
+  grid-column:1!important;
+  grid-row:1!important;
+  width:34px!important;
+  height:34px!important;
+  margin:2px 0 0!important;
+}
+#app #messages > .message > .msg-main{
+  grid-column:2!important;
+  grid-row:1!important;
+  display:flex!important;
+  flex-direction:column!important;
+  align-items:flex-start!important;
+  width:100%!important;
+  max-width:100%!important;
+  min-width:0!important;
+}
+#app #messages > .message .msg-meta{
+  display:flex!important;
+  align-items:center!important;
+  justify-content:flex-start!important;
+  gap:9px!important;
+  width:auto!important;
+  max-width:100%!important;
+  margin:0 0 6px 2px!important;
+  padding:0!important;
+  line-height:1.3!important;
+}
+#app #messages > .message .msg-meta strong{
+  display:inline!important;
+  color:#d8c0ef!important;
+  font-size:12px!important;
+  font-weight:650!important;
+}
+#app #messages > .message .msg-meta time{
+  color:#89848f!important;
+  font-size:10px!important;
+  white-space:nowrap!important;
+}
+#app #messages > .message .msg-content-row{
+  display:flex!important;
+  align-items:flex-end!important;
+  justify-content:flex-start!important;
+  width:fit-content!important;
+  max-width:100%!important;
+  min-width:0!important;
+  gap:6px!important;
+}
+#app #messages > .message .msg-content{
+  display:flex!important;
+  flex:0 1 auto!important;
+  flex-direction:column!important;
+  align-items:flex-start!important;
+  width:fit-content!important;
+  max-width:min(100%,700px)!important;
+  min-width:0!important;
+}
+#app #messages > .message .msg-body{
+  display:block!important;
+  width:fit-content!important;
+  max-width:100%!important;
+  padding:11px 15px!important;
+  border:1px solid #403b45!important;
+  border-radius:5px 16px 16px 16px!important;
+  background:#222126!important;
+  color:#eeeaf1!important;
+  line-height:1.6!important;
+  white-space:pre-wrap!important;
+  overflow-wrap:anywhere!important;
+  box-shadow:0 3px 12px #0002!important;
+}
+#app #messages > .message .msg-menu{
+  position:relative!important;
+  flex:0 0 28px!important;
+  align-self:center!important;
+  margin-bottom:2px!important;
+}
+#app #messages > .message .msg-menu-trigger{
+  width:28px!important;
+  height:28px!important;
+  border-radius:9px!important;
+  background:#242229!important;
+  border-color:#ffffff16!important;
+}
+#app #messages > .message .msg-actions{
+  z-index:20!important;
+}
+#app #messages > .message.own{
+  display:flex!important;
+  flex-direction:column!important;
+  align-items:flex-end!important;
+  width:min(100%,900px)!important;
+  max-width:900px!important;
+  margin:0 auto!important;
+  padding:0!important;
+}
+#app #messages > .message.own > .avatar,
+#app #messages > .message.own > .msg-time-gutter{
+  display:none!important;
+}
+#app #messages > .message.own > .msg-main{
+  display:flex!important;
+  flex-direction:column!important;
+  align-items:flex-end!important;
+  width:100%!important;
+  max-width:100%!important;
+}
+#app #messages > .message.own .msg-meta{
+  justify-content:flex-end!important;
+  width:auto!important;
+  margin:0 2px 6px!important;
+}
+#app #messages > .message.own .msg-meta strong{
+  display:inline!important;
+  color:#cdb5e7!important;
+}
+#app #messages > .message.own .msg-content-row{
+  align-self:flex-end!important;
+  flex-direction:row-reverse!important;
+  justify-content:flex-start!important;
+}
+#app #messages > .message.own .msg-content{
+  align-items:flex-end!important;
+  max-width:min(78%,700px)!important;
+}
+#app #messages > .message.own .msg-body{
+  border:1px solid #80618f!important;
+  border-radius:16px 5px 16px 16px!important;
+  background:#382b40!important;
+  color:#fff!important;
+  box-shadow:0 3px 12px #0002!important;
+}
+#app #messages > .message.own .quote{
+  align-self:flex-end!important;
+}
+#app #messages > .message .file-card{
+  width:min(100%,420px)!important;
+  max-width:100%!important;
+  box-sizing:border-box!important;
+}
+#app #messages > .message.own .file-card{
+  align-self:flex-end!important;
+}
+#app #messages > .message .reactions,
+#app #messages > .message .message-reactions{
+  max-width:100%!important;
+  flex-wrap:wrap!important;
+}
+#app #messages > .message .message-seen{
+  align-self:flex-end!important;
+  margin-top:4px!important;
+}
+#app #messages > .message.grouped{
+  margin-top:0!important;
+}
+#app #messages > .message.grouped .msg-meta{
+  display:flex!important;
+}
+#app #messages > .message.mentions-me .msg-body{
+  border-color:#a88bba!important;
+}
+#app #messages > .unread-divider{
+  width:min(100%,900px)!important;
+  align-self:center!important;
+  margin:8px auto!important;
+}
+@media(max-width:760px){
+  #app #messages{
+    gap:14px!important;
+    padding:18px 12px 22px!important;
+  }
+  #app #messages > .message{
+    grid-template-columns:30px minmax(0,1fr)!important;
+    gap:8px!important;
+  }
+  #app #messages > .message > .avatar{
+    width:28px!important;
+    height:28px!important;
+  }
+  #app #messages > .message.own .msg-content{
+    max-width:min(86%,560px)!important;
+  }
+  #app #messages > .message .msg-body{
+    padding:9px 12px!important;
+    font-size:13px!important;
+  }
+}
