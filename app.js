@@ -6,7 +6,7 @@ import { SUPABASE_URL, SUPABASE_ANON_KEY } from "./config.js?v=20261102-startup-
 import { markdown, readForAi, summarizeFile, askGemini } from "./gemini.js?v=20261229-gemini-groq-provider-final";
 import * as backup from "./backup.js?v=20261102-startup-repair";
 import { createPet } from "./pet.js?v=20261103-ask-ai-pets-1";
-import { SPIRIT_AI_MAX_FILE_BYTES, spiritAiMimeType, askSpiritAi as requestSpiritAi, getSpiritAiSettings, saveSpiritAiSettings, setSpiritAiProvider, removeSpiritAiKey } from "./spirit-ai.js?v=20261230-multi-document-v11";
+import { SPIRIT_AI_MAX_FILE_BYTES, spiritAiMimeType, askSpiritAi as requestSpiritAi, getSpiritAiSettings, saveSpiritAiSettings, setSpiritAiProvider, removeSpiritAiKey } from "./spirit-ai.js?v=20261230-multi-document-v12";
 import { renderStudyHub } from "./study-hub.js?v=20261230-charcoal-home-v12";
 
 const BUCKET = "hub-files";
@@ -3362,8 +3362,12 @@ async function loadSpiritAiThread(workspaceId) {
       const match = String(row.content || "").match(/\n\n\[Answered by (Groq|Gemini)\]$/);
       return { role: row.role, text: match ? row.content.slice(0, match.index) : row.content, ...(match ? { provider: match[1].toLowerCase() } : {}), ...(row.attachment_name ? { attachmentName: row.attachment_name } : {}) };
     });
-    state.spiritAiThreads.set(threadId, thread);
-    local.set(spiritAiKey(workspaceId), thread);
+    // A user may start chatting while cloud history is still loading. Never replace
+    // a longer local thread (including an in-flight message) with an older cloud snapshot.
+    const localThread = spiritAiThreadFor(workspaceId);
+    const resolvedThread = localThread.length > thread.length ? localThread : thread;
+    state.spiritAiThreads.set(threadId, resolvedThread);
+    local.set(spiritAiKey(workspaceId), resolvedThread.slice(-40));
     if (state.workspace?.id === workspaceId && state.view === "spirit-ai") renderSpiritAiThread();
   } catch (error) {
     console.warn("Spirit AI history is unavailable; using this device's saved chat:", error);
@@ -3829,8 +3833,22 @@ function renderSpiritAiThread() {
   if (!box || !workspace || state.view !== "spirit-ai") return;
   const thread = spiritAiThreadFor(workspace.id);
   if (!thread.length) {
-    box.replaceChildren(el("div", { class: "spirit-ai-empty-state" },
-      el("p", { text: "Start a conversation with Doomspace AI. Ask about work, learning, coding, research, writing or a new idea." })));
+    const suggestions = [
+      ["Think with me", "Help me break down a difficult problem and find a clear next step."],
+      ["Research", "Research this topic, compare reliable viewpoints and summarize the key findings."],
+      ["Write", "Help me turn a rough idea into a clear, polished piece of writing."],
+      ["Build", "Help me plan and implement a feature, including the technical steps."],
+    ];
+    const welcome = el("section", { class: "spirit-ai-welcome" },
+      el("span", { class: "spirit-ai-welcome-mark", text: "✦" }),
+      el("p", { class: "spirit-ai-welcome-kicker", text: "YOUR PERSONAL INTELLIGENCE LAYER" }),
+      el("h2", { text: "What are we thinking through?" }),
+      el("p", { class: "spirit-ai-welcome-copy", text: "Bring a question, a document or an unfinished idea. Doomspace AI can help you reason, research, write and build." }),
+      el("div", { class: "spirit-ai-suggestions" }, ...suggestions.map(([label, prompt]) => el("button", {
+        class: "spirit-ai-suggestion", type: "button",
+        onclick: () => { const field = $("spirit-ai-input"); if (field) { field.value = prompt; field.focus(); } },
+      }, el("strong", { text: label }), el("span", { text: prompt })))));
+    box.replaceChildren(welcome);
     return;
   }
   box.replaceChildren(...thread.map((message, index) => {
@@ -3874,13 +3892,21 @@ async function sendSpiritAi(prompt, files = []) {
   state.spiritAiBusy = true;
   renderSpiritAiThread();
   try {
+    let approvedMemories = [];
+    try {
+      const memoryResult = await supabase.from("spirit_ai_memories").select("memory")
+        .eq("user_id", state.user.id).order("created_at", { ascending: false }).limit(20);
+      if (!memoryResult.error) approvedMemories = relevantApprovedMemories((memoryResult.data || []).map((item) => item.memory), prompt);
+    } catch (memoryError) {
+      console.warn("Doomspace AI is continuing without optional saved memory context:", memoryError?.message || memoryError);
+    }
     const result = await requestSpiritAi(supabase, {
       workspaceId: workspace.id,
       prompt,
       history,
       files,
       provider: state.ai.provider || "gemini",
-      approvedMemories: relevantApprovedMemories((await supabase.from("spirit_ai_memories").select("memory").eq("user_id", state.user.id).order("created_at", { ascending: false }).limit(20)).data?.map((item) => item.memory) || [], prompt),
+      approvedMemories,
       onProgress: files.length ? ({ stage, percent = 0 }) => {
         const progress = Math.floor(percent / 5) * 5;
         const status = stage === "preparing"
