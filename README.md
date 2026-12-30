@@ -20,7 +20,7 @@ Doomspace is a personal AI-powered workspace that brings conversations, knowledg
 - **Schedule** — maintain a personal weekly timetable.
 - **Quick actions** — press `Ctrl+K` or `⌘K` to jump between destinations and channels.
 
-Tasks, notes and the weekly timetable are currently saved privately in the browser on the device where they are created. Shared workspace content and AI settings use Supabase.
+Tasks, notes, agenda items and the weekly timetable are cached locally for fast, offline-friendly access and synced to a private, owner-only Supabase record across devices. Shared workspace content and AI settings also use Supabase. Personal-data sync is eventual (on open, after edits and when connectivity returns), not live real-time sync.
 
 ## Technology
 
