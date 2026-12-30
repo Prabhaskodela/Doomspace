@@ -10027,6 +10027,7 @@ body > #account-settings .account-settings-item{
 #chat-view .message .msg-actions button:hover{background:#49352F!important}
 #chat-view .message .file-card{
   display:flex!important;
+  flex-wrap:wrap!important;
   align-items:center!important;
   gap:12px!important;
   width:min(100%,560px)!important;
