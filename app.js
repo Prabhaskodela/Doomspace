@@ -1,4 +1,4 @@
-// Doom Space workspaces: Discord-style class spaces (workspace → semesters → subject channels) on Supabase.
+// Doomspace workspaces: flexible shared spaces, sections and channels on Supabase.
 // Supabase is loaded from this site's own origin by index.html. A remote module import here could
 // leave the entire app waiting forever when a CDN is blocked or slow.
 const createClient = window.supabase?.createClient || null;
@@ -263,7 +263,7 @@ function openRecovery() {
   if (recoveryEmail) $("auth-email").value = recoveryEmail;
   setRecoveryStage("email");
   $("auth-title").textContent = "Forgot your password?";
-  $("auth-sub").textContent = "Recover access to your Doom Space account.";
+  $("auth-sub").textContent = "Recover access to your Doomspace account.";
 }
 
 function closeRecovery() {
@@ -370,7 +370,7 @@ function friendlyAuthError(error) {
   }
   if (/already (been )?registered/i.test(message)) return "That email already has an account. Sign in instead.";
   if (/email not confirmed/i.test(message)) return "This account isn't confirmed yet. Check your email, or ask your admin to turn off email confirmation in Supabase.";
-  if (/signups? (are )?(not allowed|disabled)/i.test(message)) return "New accounts are turned off for this Doom Space.";
+  if (/signups? (are )?(not allowed|disabled)/i.test(message)) return "New accounts are turned off for this Doomspace.";
   if (/rate limit|too many/i.test(message)) return "Too many attempts. Wait a minute and try again.";
   if (/failed to fetch|network/i.test(message)) return "Can't reach the server. Check your internet connection.";
   return message;
@@ -988,7 +988,7 @@ function renderSidebar() {
   const admin = state.role === "admin";
   const workspace = state.workspace;
   const count = state.members.size;
-  $("ws-name").textContent = workspace?.name || "Doom Space";
+  $("ws-name").textContent = workspace?.name || "Doomspace";
   $("ws-sub").textContent = workspace ? `${count} member${count === 1 ? "" : "s"}` : "";
   const channelRow = (channel, subjectNumber) => {
     const isUnsemesteredChitChat = !channel.semester_id && String(channel.name || "").trim().toLocaleLowerCase() === "chit chat";
@@ -1090,7 +1090,7 @@ function renderHeader() {
     : 0;
   channelMark.classList.toggle("team-logo", isUnsemesteredChitChat);
   if (special?.[0] === "camera") channelMark.replaceChildren(memoriesIcon());
-  else if (special?.[0] === "doom") channelMark.replaceChildren(el("img", { class: "doom-channel-logo", src: new URL("./assets/doom-space-logo.webp", import.meta.url).href, alt: "Spirit AI", onerror: (event) => { event.currentTarget.replaceWith(el("span", { class: "doom-logo-fallback", text: "✦", "aria-hidden": "true" })); } }));
+  else if (special?.[0] === "doom") channelMark.replaceChildren(el("img", { class: "doom-channel-logo", src: new URL("./assets/doom-space-logo.webp", import.meta.url).href, alt: "AI Assistant", onerror: (event) => { event.currentTarget.replaceWith(el("span", { class: "doom-logo-fallback", text: "✦", "aria-hidden": "true" })); } }));
   else if (special) channelMark.textContent = special[0];
   else if (isUnsemesteredChitChat) channelMark.replaceChildren(workspaceIcon(state.workspace));
   else if (channel) channelMark.textContent = String(channelNumber).padStart(2, "0");
@@ -1137,8 +1137,8 @@ function showEmpty(kind) {
     el("p", {
       class: "muted",
       text: kind === "workspace"
-        ? "Create one for your class, or join one with an invite link or code."
-        : admin ? "Add a semester or channel from the ▾ menu next to the workspace name." : "An admin hasn't added any channels yet.",
+        ? "Create a space for a project, team, community or your personal work."
+        : admin ? "Add a section or channel from the ▾ menu next to the workspace name." : "An admin hasn't added any channels yet.",
     }),
     kind === "workspace"
       ? el("div", { class: "empty-actions" },
@@ -1416,12 +1416,12 @@ function renderMembers() {
 /* ---------- Workspace actions ---------- */
 
 async function createWorkspace() {
-  const name = el("input", { class: "input", maxlength: 60, placeholder: "e.g. Kalvium Squad 12", required: true });
+  const name = el("input", { class: "input", maxlength: 60, placeholder: "e.g. Product launch, Research team or Personal", required: true });
   const year = el("input", { class: "input", maxlength: 40, placeholder: "e.g. 2026–27" });
   const body = el("div", { class: "dialog-fields" },
-    el("p", { class: "muted", text: "A workspace is your class space, like a Discord server. You'll be its admin and can invite people with a link or code." }),
+    el("p", { class: "muted", text: "A workspace is a shared space for a team, project, community or group. You'll be its admin and can invite people with a link or code." }),
     field("Workspace name", name),
-    field("Academic year (optional)", year));
+    field("Workspace period (optional)", year));
   if (!(await ask({ title: "Create a workspace", body, okLabel: "Create" }))) return;
   const { data, error } = await supabase.rpc("hub_create_workspace", { workspace_name: name.value.trim() });
   if (error) return toast(error.message);
@@ -1569,21 +1569,21 @@ async function deleteWorkspace() {
 }
 
 async function addSemester() {
-  const name = await ask({ title: "Add a semester", input: { placeholder: "e.g. Sem 2", maxLength: 40 }, okLabel: "Add" });
+  const name = await ask({ title: "Add a section", input: { placeholder: "e.g. Projects or Topics", maxLength: 40 }, okLabel: "Add" });
   if (!name) return;
   const position = Math.max(0, ...state.semesters.map((semester) => semester.position)) + 1;
   const { data, error } = await supabase.from("hub_semesters").insert({ workspace_id: state.workspace.id, name, position }).select().single();
   if (error) return toast(error.message);
   state.semesters.push(data);
   renderSidebar();
-  toast(`${name} added. Use + next to it to add subject channels.`);
+  toast(`${name} added. Use + next to it to add channels.`);
 }
 
 async function renameSemester(semester) {
-  const name = await ask({ title: "Rename semester", input: { value: semester.name, maxLength: 40 }, okLabel: "Save" });
+  const name = await ask({ title: "Rename section", input: { value: semester.name, maxLength: 40 }, okLabel: "Save" });
   if (!name || name === semester.name) return;
   const result = await supabase.from("hub_semesters").update({ name }).eq("id", semester.id).select("id");
-  if (failed(result, "Only admins can rename semesters.")) return;
+  if (failed(result, "Only admins can rename sections.")) return;
   semester.name = name;
   renderSidebar();
   renderHeader();
@@ -1605,7 +1605,7 @@ async function deleteSemester(semester) {
   if (!(await ask({ title: `Delete ${semester.name}?`, body, okLabel: "Delete", danger: true }))) return;
   const paths = channels.length ? await filePaths((query) => query.in("channel_id", channels.map((channel) => channel.id))) : [];
   const result = await supabase.from("hub_semesters").delete().eq("id", semester.id).select("id");
-  if (failed(result, "Only admins can delete semesters.")) return;
+  if (failed(result, "Only admins can delete sections.")) return;
   await removePaths(paths);
   state.semesters = state.semesters.filter((candidate) => candidate !== semester);
   state.channels = state.channels.filter((channel) => channel.semester_id !== semester.id);
@@ -1614,12 +1614,12 @@ async function deleteSemester(semester) {
 
 // Name and course code, like the original app's subjects. Resolves to null when cancelled.
 async function channelDetails({ title, okLabel, channel = null }) {
-  const name = el("input", { class: "input", maxlength: 40, value: channel ? channelDisplayName(channel.name) : "", placeholder: "e.g. Data Structures or Web Design", required: true });
+  const name = el("input", { class: "input", maxlength: 40, value: channel ? channelDisplayName(channel.name) : "", placeholder: "e.g. Product updates or Design", required: true });
   const code = el("input", { class: "input", maxlength: 20, value: channel?.course_code || "", placeholder: "e.g. CS201" });
   const body = el("div", { class: "dialog-fields" },
-    el("p", { class: "muted", text: "A channel holds the chat and files for one subject." }),
+    el("p", { class: "muted", text: "A channel keeps conversations and shared files together around one topic or team." }),
     field("Channel name", name),
-    field("Course code (optional)", code));
+    field("Short label (optional)", code));
   if (!(await ask({ title, body, okLabel }))) return null;
   const cleanName = channelName(name.value);
   if (!cleanName) {
@@ -2116,13 +2116,13 @@ async function openBackup() {
   const record = await backup.syncRecord(workspace.id).catch(() => null);
   const persisted = await navigator.storage?.persisted?.().catch(() => false);
   const body = el("div", { class: "backup-info" },
-    el("p", { text: `Doom Space keeps a copy of ${workspace.name} in this browser. On this phone, tap the backup button when you want to save messages, files and Memories photos. Files an admin moves off the online storage still open from here.` }),
+    el("p", { text: `Doomspace keeps a copy of ${workspace.name} in this browser. On this phone, tap the backup button when you want to save messages, files and Memories photos. Files an admin moves off the online storage still open from here.` }),
     el("p", { class: "muted", text: record?.synced_at
       ? `${countOf(record.messages, "message")}, ${countOf(record.files, "file")} and ${countOf(record.photos, "photo")} (${record.bytes ? formatSize(record.bytes) : "0 MB"}) · updated ${timeLabel(record.synced_at)}`
       : "The first backup is still running." }),
     el("p", { class: "muted small", text: persisted
       ? "This browser keeps it even when the device runs low on space."
-      : "Browsers may clear it when a device runs low on space, and Safari clears it after a week without opening Doom Space. Adding Doom Space to your home screen keeps it safer." }));
+      : "Browsers may clear it when a device runs low on space, and Safari clears it after a week without opening Doomspace. Adding Doomspace to your home screen keeps it safer." }));
   await ask({ title: "Backup on this device", body, okLabel: "Close", cancelLabel: null });
 }
 
@@ -2801,7 +2801,7 @@ function scheduleChannelUnreadRefresh(workspaceId) {
   }, 180);
 }
 
-// Coming back to Doom Space counts as reading the channel that's open.
+// Coming back to Doomspace counts as reading the channel that's open.
 function readOpenChannel() {
   updateSeenPresence();
   if (state.unread && state.channel && document.visibilityState === "visible") markChannelRead(state.channel.id);
@@ -2844,11 +2844,11 @@ async function markChannelRead(channelId) {
 
 function browserNotificationControl() {
   if (!("Notification" in window)) return null;
-  if (Notification.permission === "granted") return el("span", { class: "muted small", text: "Browser notifications are on while Doom Space is open." });
+  if (Notification.permission === "granted") return el("span", { class: "muted small", text: "Browser notifications are on while Doomspace is open." });
   if (Notification.permission === "denied") return el("span", { class: "muted small", text: "Browser notifications are blocked in this browser's settings." });
   return el("button", { class: "btn small", type: "button", onclick: async (event) => {
     const permission = await Notification.requestPermission();
-    event.target.replaceWith(el("span", { class: "muted small", text: permission === "granted" ? "Browser notifications are on while Doom Space is open." : "Browser notifications stay off." }));
+    event.target.replaceWith(el("span", { class: "muted small", text: permission === "granted" ? "Browser notifications are on while Doomspace is open." : "Browser notifications stay off." }));
   } }, "Turn on browser notifications");
 }
 
@@ -2872,7 +2872,7 @@ async function openNotifications() {
   await ask({ title: "Notifications", body, okLabel: "Close", cancelLabel: null });
 }
 
-// Like the original app: when you open Doom Space on a classmate's birthday, you get a reminder for each shared workspace.
+// Like the original app: when you open Doomspace on a workspace member's birthday, you get a reminder for each shared workspace.
 async function checkBirthdays() {
   const ids = state.workspaces.map((workspace) => workspace.id);
   if (!ids.length) return;
@@ -3222,14 +3222,14 @@ function freeUpSection(live) {
     const files = picked();
     go.disabled = !files.length;
     go.textContent = files.length ? `Free up ${formatSize(sizeOf(files))}` : "Free up space";
-    summary.textContent = files.length ? `${countOf(files.length, "file")} will move off Doom Space's online storage.` : "No files that old.";
+    summary.textContent = files.length ? `${countOf(files.length, "file")} will move off Doomspace's online storage.` : "No files that old.";
   };
   age.addEventListener("change", update);
   go.addEventListener("click", () => freeUpSpace(picked()));
   update();
   return el("section", { id: "free-up" },
     el("h4", { text: "Free up space" }),
-    el("p", { class: "muted small", text: "Moves files off Doom Space's online storage. They're saved on this device first, they stay on classmates' devices that backed them up, and their names and AI summaries stay in the chat." }),
+    el("p", { class: "muted small", text: "Moves files off Doomspace's online storage. They're saved on this device first, they stay on other members' devices that backed them up, and their names and AI summaries stay in the chat." }),
     el("div", { class: "free-controls" }, age, go),
     summary);
 }
@@ -3239,7 +3239,7 @@ async function freeUpSpace(files) {
   if (!(await hasArchiveColumn())) return toast("Ask the Supabase project owner to run update 004 (supabase/updates/004-free-up-space-and-mentions.sql) first.");
   const total = formatSize(sizeOf(files));
   const one = files.length === 1;
-  const body = `${countOf(files.length, "file")} will be saved on this device, then removed from Doom Space's online storage. ${one
+  const body = `${countOf(files.length, "file")} will be saved on this device, then removed from Doomspace's online storage. ${one
     ? "It stays in the chat as an archived file, with its AI summary, and opens on devices that backed it up."
     : "They stay in the chat as archived files, with their AI summaries, and open on devices that backed them up."}`;
   if (!(await ask({ title: `Free up ${total}?`, body, okLabel: `Free up ${total}`, danger: true }))) return;
@@ -3374,7 +3374,7 @@ async function openStudyHub(page = "overview") {
     const activity = (messages.data || []).map((message) => ({
       id: message.id,
       channelId: message.channel_id,
-      channelName: channelById.get(message.channel_id)?.name || "Class channel",
+      channelName: channelById.get(message.channel_id)?.name || "Workspace channel",
       author: nameOf(message.user_id),
       content: String(message.content || "").slice(0, 220),
       createdAt: message.created_at,
@@ -3388,7 +3388,7 @@ async function openStudyHub(page = "overview") {
     }));
     renderHub(activity, resources);
   } catch (error) {
-    console.warn("Study Hub shared activity could not load:", error);
+    console.warn("Workspace overview activity could not load:", error);
     // Keep the personal planner and notes available even if optional shared data fails.
   }
 }
