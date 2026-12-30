@@ -5284,3 +5284,7 @@ dialog input,dialog textarea,dialog select,
 @media(prefers-reduced-motion:reduce){
  *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
 }
+
+.personal-data-tools{display:grid;gap:10px;max-width:520px}
+.personal-data-tools p{margin:0 0 6px;line-height:1.55}
+.personal-data-tools .btn{justify-self:start}
