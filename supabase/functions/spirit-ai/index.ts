@@ -213,7 +213,8 @@ Deno.serve(async (req) => {
     .filter((item) => item && (item.role === "user" || item.role === "model") && typeof item.text === "string")
     .map((item) => ({ role: item.role, parts: [{ text: item.text.slice(0, 1200) }] }));
   const parts = [];
-  const attachments = Array.isArray(body.attachments) ? body.attachments.slice(0, 3) : body.attachment ? [body.attachment] : [];
+  if (Array.isArray(body.attachments) && body.attachments.length > 3) return response(req, { error: "Attach up to 3 documents at a time." }, 413);
+  const attachments = Array.isArray(body.attachments) ? body.attachments : body.attachment ? [body.attachment] : [];
   if (attachments.length) {
     if (provider === "groq") return response(req, { error: "Groq currently supports text only here. Switch to Smart Auto or Gemini to analyze documents." }, 415);
     let totalBytes = 0;
