@@ -6,8 +6,8 @@ import { SUPABASE_URL, SUPABASE_ANON_KEY } from "./config.js?v=20261102-startup-
 import { markdown, readForAi, summarizeFile, askGemini } from "./gemini.js?v=20261229-gemini-groq-provider-final";
 import * as backup from "./backup.js?v=20261102-startup-repair";
 import { createPet } from "./pet.js?v=20261103-ask-ai-pets-1";
-import { SPIRIT_AI_MAX_FILE_BYTES, spiritAiMimeType, askSpiritAi as requestSpiritAi, getSpiritAiSettings, saveSpiritAiSettings, setSpiritAiProvider, removeSpiritAiKey } from "./spirit-ai.js?v=20261229-groq-provider-final";
-import { renderStudyHub } from "./study-hub.js?v=20261230-quality-pass-v9";
+import { SPIRIT_AI_MAX_FILE_BYTES, spiritAiMimeType, askSpiritAi as requestSpiritAi, getSpiritAiSettings, saveSpiritAiSettings, setSpiritAiProvider, removeSpiritAiKey } from "./spirit-ai.js?v=20261230-multi-document-v10";
+import { renderStudyHub } from "./study-hub.js?v=20261230-cloud-sync-v10";
 
 const BUCKET = "hub-files";
 const FILE_TYPES = ["application/pdf", "image/png", "image/jpeg", "image/webp", "image/gif"];
@@ -4116,6 +4116,7 @@ $("free-space").addEventListener("click", async () => {
   $("free-up")?.scrollIntoView({ behavior: "smooth", block: "start" });
 });
 window.addEventListener("focus", readOpenChannel);
+window.addEventListener("online", () => { if (state.view === "study-hub" && state.workspace) void openStudyHub(state.hubPage); });
 document.addEventListener("visibilitychange", readOpenChannel);
 $("reply-cancel").addEventListener("click", clearReply);
 $("mention-button").addEventListener("click", startMention);
