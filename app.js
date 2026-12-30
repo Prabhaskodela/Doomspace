@@ -677,8 +677,7 @@ async function openWorkspace(id) {
   const lastChannelId = last.channels?.[id];
   const lastChannel = state.channels.find((candidate) => candidate.id === lastChannelId);
   if (lastChannel) await openChannel(lastChannel.id);
-  else if (orderedChannels().length) await openStudyHub();
-  else showEmpty("channel");
+  else await openStudyHub();
 }
 
 async function openChannel(id) {
