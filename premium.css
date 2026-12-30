@@ -9681,3 +9681,54 @@ html,body{
   #app:has(#spirit-ai-view:not([hidden])).app.nav-open>#nav.nav{transform:translateX(0)!important}
   #app:has(#spirit-ai-view:not([hidden]))>main.main{grid-column:1!important;grid-row:1!important}
 }
+
+/* Remove the leftover green Spirit AI canvas; restore the graphite/brown app surface. */
+#app:has(#spirit-ai-view:not([hidden]))>main.main{
+  background:linear-gradient(145deg,#1b1718 0%,#151314 58%,#1b1718 100%)!important;
+  background-image:linear-gradient(145deg,#1b1718 0%,#151314 58%,#1b1718 100%)!important;
+}
+#app:has(#spirit-ai-view:not([hidden]))>main.main>#spirit-ai-view,
+#app:has(#spirit-ai-view:not([hidden]))>main.main>#spirit-ai-view:not([hidden]){
+  background:#171516!important;
+  background-image:linear-gradient(145deg,#1b1718 0%,#151314 58%,#191516 100%)!important;
+  background-color:#171516!important;
+  color:#f2eeee!important;
+}
+#app:has(#spirit-ai-view:not([hidden]))>main.main>#spirit-ai-view>.spirit-ai-thread{
+  background:transparent!important;
+}
+#app:has(#spirit-ai-view:not([hidden]))>main.main>#spirit-ai-view .spirit-ai-welcome{
+  background:transparent!important;
+  box-shadow:none!important;
+}
+#app:has(#spirit-ai-view:not([hidden]))>main.main>#spirit-ai-view .spirit-ai-welcome-mark{
+  background:radial-gradient(circle at 35% 30%,#d8b7ff,#a875df 68%,#68468e)!important;
+  border-color:#d9baff70!important;
+  color:#21152d!important;
+  box-shadow:0 0 34px #a875df45!important;
+}
+#app:has(#spirit-ai-view:not([hidden]))>main.main>#spirit-ai-view .spirit-ai-welcome-kicker{
+  color:#c4a0e8!important;
+}
+#app:has(#spirit-ai-view:not([hidden]))>main.main>#spirit-ai-view .spirit-ai-welcome h2{
+  color:#f4f0f5!important;
+}
+#app:has(#spirit-ai-view:not([hidden]))>main.main>#spirit-ai-view .spirit-ai-welcome-copy{
+  color:#a9a3aa!important;
+}
+#app:has(#spirit-ai-view:not([hidden]))>main.main>#spirit-ai-view .spirit-ai-suggestion{
+  background:linear-gradient(145deg,#28272b,#222125)!important;
+  border-color:#ffffff16!important;
+  color:#f0edf1!important;
+}
+#app:has(#spirit-ai-view:not([hidden]))>main.main>#spirit-ai-view .spirit-ai-suggestion p,
+#app:has(#spirit-ai-view:not([hidden]))>main.main>#spirit-ai-view .spirit-ai-suggestion span{
+  color:#aaa5ad!important;
+}
+#app:has(#spirit-ai-view:not([hidden]))>main.main>#spirit-ai-view .spirit-ai-composer-wrap{
+  background:linear-gradient(180deg,transparent,#171516 20%)!important;
+}
+#app:has(#spirit-ai-view:not([hidden]))>main.main>#spirit-ai-view .spirit-ai-form{
+  background:linear-gradient(145deg,#252326,#1d1b1e)!important;
+  border-color:#8b6b584d!important;
+}
