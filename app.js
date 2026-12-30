@@ -3384,6 +3384,85 @@ async function loadSpiritAiThread(workspaceId) {
   }
 }
 
+
+function renderSpiritAiEmergencyFallback() {
+  const root = $("spirit-ai-view");
+  if (!root) return;
+  const thread = document.createElement("div");
+  thread.className = "ai-thread spirit-ai-thread";
+  thread.id = "spirit-ai-thread";
+  const welcome = document.createElement("section");
+  welcome.className = "spirit-ai-welcome";
+  const mark = document.createElement("span");
+  mark.className = "spirit-ai-welcome-mark";
+  mark.textContent = "✦";
+  const kicker = document.createElement("p");
+  kicker.className = "spirit-ai-welcome-kicker";
+  kicker.textContent = "WELCOME TO DOOMSPACE AI";
+  const heading = document.createElement("h2");
+  heading.textContent = "How can I assist you?";
+  const copy = document.createElement("p");
+  copy.className = "spirit-ai-welcome-copy";
+  copy.textContent = "Ask anything, explore an idea, or get help moving your work forward.";
+  const suggestions = document.createElement("div");
+  suggestions.className = "spirit-ai-suggestions";
+  for (const [label, prompt] of [
+    ["Make a plan", "Turn my goals into a practical plan with clear next steps."],
+    ["Research a topic", "Research this topic and explain the most useful findings."],
+    ["Write something", "Help me write, edit or improve a piece of content."]
+  ]) {
+    const card = document.createElement("button");
+    card.type = "button";
+    card.className = "spirit-ai-suggestion";
+    const strong = document.createElement("strong");
+    strong.textContent = label;
+    const detail = document.createElement("span");
+    detail.textContent = prompt;
+    card.append(strong, detail);
+    card.addEventListener("click", () => {
+      const input = $("spirit-ai-input");
+      if (input) { input.value = prompt; input.focus(); }
+    });
+    suggestions.append(card);
+  }
+  welcome.append(mark, kicker, heading, copy, suggestions);
+  thread.append(welcome);
+  const composerWrap = document.createElement("div");
+  composerWrap.className = "spirit-ai-composer-wrap";
+  const form = document.createElement("form");
+  form.className = "composer spirit-ai-form";
+  const line = document.createElement("div");
+  line.className = "spirit-ai-compose-line";
+  const input = document.createElement("input");
+  input.id = "spirit-ai-input";
+  input.autocomplete = "off";
+  input.maxLength = 4000;
+  input.placeholder = "Ask Spirit AI anything…";
+  input.setAttribute("aria-label", "Ask Spirit AI");
+  line.append(input);
+  const tools = document.createElement("div");
+  tools.className = "spirit-ai-compose-tools";
+  const hint = document.createElement("span");
+  hint.className = "spirit-ai-compose-hint";
+  hint.textContent = "＋ Add context";
+  const send = document.createElement("button");
+  send.className = "send spirit-ai-send";
+  send.type = "submit";
+  send.setAttribute("aria-label", "Send message");
+  send.textContent = "↗";
+  tools.append(hint, send);
+  form.append(line, tools);
+  form.addEventListener("submit", event => {
+    event.preventDefault();
+    const prompt = input.value.trim();
+    if (!prompt || state.spiritAiBusy) return;
+    input.value = "";
+    sendSpiritAi(prompt);
+  });
+  composerWrap.append(form);
+  root.replaceChildren(thread, composerWrap);
+}
+
 function openSpiritAi() {
   if (!state.workspace) return;
   unsubscribe();
@@ -3400,7 +3479,8 @@ function openSpiritAi() {
   renderSidebar();
   renderHeader();
   refreshStorage();
-  renderSpiritAiView();
+  try { renderSpiritAiView(); } catch (error) { console.error('Spirit AI view render failed:', error); }
+  if (!$('spirit-ai-thread') || !$('spirit-ai-input')) renderSpiritAiEmergencyFallback();
   void loadSpiritAiThread(state.workspace.id);
 }
 
