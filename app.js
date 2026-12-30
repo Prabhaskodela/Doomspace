@@ -4056,6 +4056,43 @@ main.addEventListener("drop", (event) => {
   else uploadFiles(files);
 });
 
+function openCommandPalette() {
+  const dialog = $("command-palette");
+  const input = $("command-palette-input");
+  const results = $("command-palette-results");
+  if (!dialog || !input || !results) return;
+  const commands = [
+    ["Home", "Go to your overview", "⌂", () => openStudyHub("overview")],
+    ["AI Assistant", "Start or continue an AI conversation", "✦", openSpiritAi],
+    ["Workbench", "Open tasks and deadlines", "✓", () => openStudyHub("planner")],
+    ["Knowledge", "Open notes and shared resources", "▤", () => openStudyHub("notes")],
+    ["Connect", "Open workspace activity and channels", "◷", () => openStudyHub("activity")],
+    ["Schedule", "Open your weekly schedule", "▦", () => openStudyHub("timetable")],
+    ["Shared memories", "Browse photos shared in this workspace", "▧", openMemories],
+  ];
+  for (const channel of state.channels) commands.push([channelDisplayName(channel.name), "Open workspace channel", "#", () => openChannel(channel.id)]);
+  const draw = () => {
+    const query = input.value.trim().toLocaleLowerCase();
+    const matches = commands.filter(([label, hint]) => (label + " " + hint).toLocaleLowerCase().includes(query)).slice(0, 12);
+    results.replaceChildren(...matches.map(([label, hint, mark, run]) => el("button", {
+      class: "command-palette-item", type: "button", onclick: () => { dialog.close(); run(); },
+    }, el("span", { class: "command-palette-mark", text: mark }), el("span", { class: "command-palette-copy" }, el("strong", { text: label }), el("small", { text: hint })), el("span", { class: "command-palette-enter", text: "↵" }))));
+    if (!matches.length) results.append(el("p", { class: "command-palette-empty", text: "No matching pages or channels." }));
+  };
+  input.value = "";
+  draw();
+  if (!dialog.open) dialog.showModal();
+  input.oninput = draw;
+  requestAnimationFrame(() => input.focus());
+}
+$("command-palette-toggle")?.addEventListener("click", openCommandPalette);
+document.addEventListener("keydown", (event) => {
+  if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === "k") {
+    event.preventDefault();
+    openCommandPalette();
+  }
+});
+
 window.addEventListener("hashchange", async () => {
   if (!readInviteFromUrl()) return;
   if (!state.profile) return showInvitePreview();
