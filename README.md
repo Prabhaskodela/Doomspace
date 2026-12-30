@@ -2,11 +2,7 @@
 
 **Think. Organize. Create. Connect.**
 
-Doomspace is a personal AI-powered workspace that brings conversations, knowledge, everyday planning and collaboration together.
-
-## Preview
-
-<img width="100%" alt="Doomspace app preview" src="https://github.com/user-attachments/assets/9541022b-14ee-4be6-bd3e-fcd658bb6d2c" />
+Doomspace is a personal AI-powered workspace for conversations, knowledge, planning, projects and collaboration.
 
 [Open Doomspace on GitHub Pages](https://prabhaskodela.github.io/Doomspace/)
 
