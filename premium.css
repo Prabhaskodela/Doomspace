@@ -6938,3 +6938,124 @@ body{background:radial-gradient(ellipse at 15% 0%,rgba(192,120,40,.10),transpare
  #auth .auth-card .auth-switch{padding:13px 10px!important;margin-top:17px!important}
  #auth .auth-card .auth-switch #auth-switch{min-height:34px!important}
 }
+
+
+/* DOOMSPACE GLOBAL THEME — pure black and charcoal, applied across every workspace. */
+:root{
+ color-scheme:dark!important;
+ --bg:#08090b!important;
+ --rail:#090a0c!important;
+ --side:#101215!important;
+ --main:#0c0e11!important;
+ --raised:#191c20!important;
+ --line:#ffffff18!important;
+ --text:#f3f4f6!important;
+ --muted:#a7abb2!important;
+ --subtle:#777d86!important;
+ --pink:#d7d9de!important;
+ --violet:#aeb4bd!important;
+ --mint:#c2c6cc!important;
+ --amber:#d5d8de!important;
+ --danger:#e18b8b!important;
+ --shadow:0 22px 70px #000b!important;
+ accent-color:#c8ccd2!important;
+}
+html,body,#app,.app,.main,.content,.workspace,.workspace-main{
+ background-color:#08090b!important;color:#f3f4f6!important;
+}
+body{
+ background:
+  radial-gradient(ellipse at 50% -20%,#ffffff08,transparent 55%),
+  #08090b!important;
+}
+.nav,.rail,.sidebar,.members,.workspace-sidebar,.channel-sidebar,.topbar,.header,
+#nav,#sidebar,#members,.global-header,.global-nav{
+ background-color:#0b0d10!important;
+ border-color:#ffffff14!important;
+}
+.main,.main-content,.content-area,.chat-view,.chat-layout,#chat-view,
+#spirit-ai-view,.spirit-ai-view,.study-hub,.study-hub-view,
+#study-hub-view,.panel,.page-content{
+ background-color:#0d0f12!important;
+ color:#f0f1f3!important;
+}
+.card,.panel-card,.surface,.modal,.dialog,.popover,.dropdown-menu,
+.context-menu,.command-palette,.settings-card,.stat-card,.task-card,
+.note-card,.event-card,.project-card,.ds-home-action-v2{
+ background-color:#171a1e!important;
+ border-color:#ffffff18!important;
+ color:#eff0f2!important;
+ box-shadow:0 12px 34px #0005!important;
+}
+input,textarea,select,.input,.composer,.command-palette-input{
+ background-color:#101317!important;
+ border-color:#343941!important;
+ color:#f3f4f6!important;
+ caret-color:#e2e4e8!important;
+}
+input::placeholder,textarea::placeholder,.input::placeholder{
+ color:#777e88!important;opacity:1!important;
+}
+input:focus,textarea:focus,select:focus,.input:focus,
+.composer:focus-within,.command-palette-input:focus{
+ border-color:#9299a3!important;
+ box-shadow:0 0 0 3px #bfc4cc18!important;
+ outline:0!important;
+}
+button,.btn,.link,.nav button,.sidebar button,.rail button,
+[role="button"],.tab,.chip,.filter-chip{
+ transition:background-color .16s ease,border-color .16s ease,color .16s ease,box-shadow .16s ease!important;
+}
+button:hover,.btn:hover,.link:hover,.nav button:hover,.sidebar button:hover,
+.rail button:hover,[role="button"]:hover,.tab:hover,.chip:hover,.filter-chip:hover{
+ background-color:#292d33!important;
+ border-color:#626a75!important;
+ color:#fff!important;
+}
+.btn.primary,.primary,.button-primary,.send-btn,.composer-send,
+#auth-submit,.ds-primary{
+ background:linear-gradient(145deg,#e2e4e8,#bfc4cc)!important;
+ border:1px solid #f0f1f3!important;color:#111317!important;
+ box-shadow:0 8px 24px #0005!important;
+}
+.btn.primary:hover,.primary:hover,.button-primary:hover,.send-btn:hover,
+.composer-send:hover,.ds-primary:hover{
+ background:#fff!important;border-color:#fff!important;color:#08090b!important;
+}
+a,.link{color:#cbd0d7}
+a:hover,.link:hover{color:#fff!important}
+.badge,.tag,.pill,.status,.label-chip{
+ border-color:#ffffff24!important;
+ background:#25292f!important;color:#dce0e5!important;
+}
+hr,.divider,.separator,.auth-divider::before,.auth-divider::after{
+ border-color:#ffffff18!important;background-color:#ffffff18!important;
+}
+.message .msg-body,.message:not(.own) .msg-body{
+ background:#1b1e23!important;border-color:#343941!important;color:#f0f1f3!important;
+}
+.message.own .msg-body{
+ background:#343941!important;border-color:#59616d!important;color:#fff!important;
+}
+#chat-view .composer{background:#14171b!important;border-color:#343941!important}
+#chat-view .composer:focus-within{border-color:#9299a3!important;box-shadow:0 0 0 3px #bfc4cc18!important}
+#chat-view .message .msg-meta strong{color:#d5d9df!important}
+#chat-view .message .message-seen{color:#c5cbd3!important}
+.ds-home-action-v2:hover,.task-card:hover,.note-card:hover,.event-card:hover,
+.project-card:hover,.settings-card:hover{
+ background:#20242a!important;border-color:#737b86!important;
+}
+.ds-home-action-icon,.auth-feature-icon,.nav-icon,.tool-icon{
+ background:#252a30!important;border-color:#414852!important;color:#e1e4e8!important;
+}
+.progress,.progress-bar,.meter-fill{background-color:#c4c9d0!important}
+::selection{background:#aeb5bf55!important;color:#fff!important}
+:focus-visible{outline-color:#bfc5ce!important}
+dialog{background:#15181c!important;color:#f3f4f6!important;border:1px solid #424850!important}
+.toast{background:#20242a!important;border-color:#515965!important;color:#f4f5f6!important}
+@media(max-width:760px){
+ body,.app,.main,.main-content,.content-area,#chat-view,#spirit-ai-view{
+  background-color:#08090b!important;
+ }
+ .rail,.sidebar,.members,.nav{background-color:#0b0d10!important}
+}
