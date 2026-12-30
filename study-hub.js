@@ -3,90 +3,24 @@ const days=["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunda
 const hours=Array.from({length:13},(_,i)=>i+8);
 const node=(tag,cls,text)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(text!==undefined)n.textContent=text;return n;};
 const uid=()=>globalThis.crypto?.randomUUID?.()||String(Date.now())+Math.random().toString(16).slice(2);
-export function renderStudyHub({workspace,user,channels=[],activityItems=[],resourceItems=[],onOpenChannel,onOpenMemories,onDataChange,initialPage="overview"}){
+export function renderStudyHub({workspace,user,channels=[],activityItems=[],resourceItems=[],onOpenChannel,onOpenMemories,onDataChange,initialPage="planner"}){
  const key="doomspace:study-hub:"+user.id+":"+workspace.id;
  let stored={};try{stored=JSON.parse(localStorage.getItem(key)||"{}")||{};}catch{}
  const data={tasks:Array.isArray(stored.tasks)?stored.tasks:[],notes:Array.isArray(stored.notes)?stored.notes:[],timetable:stored.timetable||{},events:Array.isArray(stored.events)?stored.events:[],deleted:stored.deleted&&typeof stored.deleted==="object"?stored.deleted:{tasks:[],notes:[],events:[]},timetableUpdatedAt:Number(stored.timetableUpdatedAt)||0};
- const dashboardKey=key+":dashboard";
- let dashboardPrefs={metrics:true,nextSteps:true,shortcuts:true,pinned:true,recent:true};
- try{const saved=JSON.parse(localStorage.getItem(dashboardKey)||"null");if(saved&&typeof saved==="object")dashboardPrefs={...dashboardPrefs,...saved};}catch{}
- const setDashboardPref=(name,value)=>{dashboardPrefs[name]=!!value;try{localStorage.setItem(dashboardKey,JSON.stringify(dashboardPrefs));}catch{}render();};
  const markDeleted=(kind,id)=>{const rows=Array.isArray(data.deleted[kind])?data.deleted[kind]:[];data.deleted[kind]=[...rows.filter(x=>x.id!==id),{id,deletedAt:Date.now()}].slice(-2000);};
  const save=()=>{try{localStorage.setItem(key,JSON.stringify(data));}catch{}try{onDataChange?.(JSON.parse(JSON.stringify(data)));}catch(error){console.warn("Cloud sync callback failed:",error);}};
- const pages=[["overview","⌂","Home"],["planner","✓","Workbench"],["notes","▤","Knowledge"],["activity","◷","Connect"],["timetable","▦","Schedule"]];
- let page=pages.some(p=>p[0]===initialPage)?initialPage:"overview";const root=node("section","study-hub");const content=node("div","study-hub-content");
+ const pages=[["planner","✓","Workbench"],["notes","▤","Knowledge"],["activity","◷","Connect"],["timetable","▦","Schedule"]];
+ let page=pages.some(p=>p[0]===initialPage)?initialPage:"planner";const root=node("section","study-hub");const content=node("div","study-hub-content");
  const empty=(a,b)=>{const n=node("div","study-hub-empty");n.append(node("strong","",a),node("p","",b));return n;};
  const card=(cls)=>node("section","study-hub-card "+(cls||""));
  const go=(id)=>{page=id;render();};
  function render(){
-  content.replaceChildren();const titles={overview:"Your space, at a glance",planner:"Workbench",timetable:"Your schedule",notes:"Knowledge",activity:"Connect"};
-  const subs={overview:"A clear starting point for your projects, ideas, people and next steps.",planner:"Capture tasks, track deadlines and keep your next actions moving.",timetable:"Give your week a shape with a simple, editable schedule.",notes:"Keep useful notes and shared resources close at hand.",activity:"Pick up conversations and see what is happening across your spaces."};
-  const head=node("header","study-hub-heading");const copy=node("div","");copy.append(node("p","study-hub-eyebrow","YOUR PERSONAL WORKSPACE"),node("h1","",titles[page]),node("p","study-hub-subtitle",subs[page]));head.append(copy);if(page==="overview")head.append(node("span","study-hub-date",new Date().toLocaleDateString([],{weekday:"long",month:"long",day:"numeric"})));content.append(head);
-  if(page==="overview")overview();if(page==="planner")planner();if(page==="timetable")timetable();if(page==="notes")notes();if(page==="activity")activity();
+  content.replaceChildren();const titles={planner:"Workbench",timetable:"Your schedule",notes:"Knowledge",activity:"Connect"};
+  const subs={planner:"Capture tasks, track deadlines and keep your next actions moving.",timetable:"Give your week a shape with a simple, editable schedule.",notes:"Keep useful notes and shared resources close at hand.",activity:"Pick up conversations and see what is happening across your spaces."};
+  const head=node("header","study-hub-heading");const copy=node("div","");copy.append(node("p","study-hub-eyebrow","YOUR PERSONAL WORKSPACE"),node("h1","",titles[page]),node("p","study-hub-subtitle",subs[page]));head.append(copy);content.append(head);
+  if(page==="planner")planner();if(page==="timetable")timetable();if(page==="notes")notes();if(page==="activity")activity();
  }
- function overview(){
-  const now=new Date(), pad=n=>String(n).padStart(2,"0");
-  const localDate=d=>d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate());
-  const todayKey=localDate(now), pending=data.tasks.filter(t=>!t.done);
-  const overdue=pending.filter(t=>t.due&&t.due<todayKey), dueToday=pending.filter(t=>t.due===todayKey);
-  const first=(user.email||"").split("@")[0]||"there";
-  const rawName=user.user_metadata?.full_name||user.user_metadata?.name||first;
-  const name=String(rawName).trim().split(/[ ._-]/)[0]||"there";
-  const date=now.toLocaleDateString([],{weekday:"long",month:"long",day:"numeric"});
-  const hero=node("section","ds-home-hero ds-home-hero-v2");
-  const mast=node("div","ds-home-masthead");
-  mast.append(node("span","ds-home-kicker","DOOMSPACE  /  PERSONAL WORKSPACE"),node("span","ds-home-date",date));
-  const intro=node("div","ds-home-intro");
-  intro.append(node("span","ds-home-overline","YOUR SPACE. YOUR PACE."),node("h1","","Welcome back, "+name+"."),node("p","","A calmer place to think clearly, keep your momentum and make today count."));
-  const signal=node("div","ds-home-signal");
-  const signalTop=node("div","ds-home-signal-top");
-  signalTop.append(node("span","","TODAY'S BRIEFING"),node("span","ds-home-signal-mark","✦"));
-  const message=overdue.length?overdue.length+" overdue "+(overdue.length===1?"task needs":"tasks need")+" your attention. Start with the most important one.":dueToday.length?dueToday.length+" "+(dueToday.length===1?"task is":"tasks are")+" due today. Give one a focused start.":pending.length?pending.length+" open "+(pending.length===1?"task is":"tasks are")+" on your list. Pick a meaningful next step.":"Nothing urgent is waiting. This is a good moment to plan, create or focus.";
-  signal.append(signalTop,node("strong","",message),node("small","","A little progress, made consistently, adds up."));
-  hero.append(mast,intro,signal);
-  const capture=node("form","ds-capture ds-home-capture-v2");
-  const capLabel=node("label","ds-home-capture-label","QUICK CAPTURE");
-  const field=node("input","");field.placeholder="What do you want to get done?";field.maxLength=120;field.setAttribute("aria-label","Quick-add a task");
-  const add=node("button","study-hub-primary","＋ Add to Workbench");add.type="submit";capture.append(capLabel,field,add);
-  capture.onsubmit=e=>{e.preventDefault();let title=field.value.trim();if(!title)return;let due="";if(/\btoday\b/i.test(title))due=localDate(now);else if(/\btomorrow\b/i.test(title)){const d=new Date(now);d.setDate(d.getDate()+1);due=localDate(d);}const priority=/\b(urgent|asap|high priority)\b/i.test(title)?"high":"normal";title=title.replace(/\b(today|tomorrow|high priority|urgent|asap)\b/gi,"").replace(/\s+/g," ").trim();if(!title){toast("Add a task description first.");return;}data.tasks.unshift({id:uid(),title,subject:"",due,priority,done:false,createdAt:Date.now(),updatedAt:Date.now()});save();render();};
-  hero.append(capture);content.append(hero);
-  const metrics=node("div","ds-home-stats ds-home-stats-v2");
-  [[pending.length,"In progress","↗"],[overdue.length,"Need attention","!"],[data.tasks.length-pending.length,"Completed","✓"],[data.notes.length,"In Knowledge","▤"]].forEach(([value,label,mark])=>{const tile=node("article","ds-home-stat ds-home-stat-v2");tile.append(node("span","ds-home-metric-mark",mark),node("strong","",String(value)),node("small","",label));metrics.append(tile);});
-  metrics.hidden=!dashboardPrefs.metrics;
-  content.append(metrics);
-  const customizeBar=node("div","ds-home-customize-bar");
-  const customizeButton=node("button","ds-home-customize-button","⚙  Customize Home");
-  customizeButton.type="button";customizeButton.setAttribute("aria-expanded","false");
-  const customizePanel=node("div","ds-home-customize-panel");customizePanel.hidden=true;
-  customizeButton.onclick=()=>{customizePanel.hidden=!customizePanel.hidden;customizeButton.setAttribute("aria-expanded",String(!customizePanel.hidden));};
-  customizeBar.append(customizeButton,customizePanel);
-  [["metrics","Progress overview"],["nextSteps","Next steps"],["shortcuts","Quick actions"],["pinned","Pinned knowledge"],["recent","Recent activity"]].forEach(([id,label])=>{
-   const wrap=node("label","ds-home-customize-option");const check=node("input","");check.type="checkbox";check.checked=dashboardPrefs[id];check.onchange=()=>setDashboardPref(id,check.checked);wrap.append(check,node("span","",label));customizePanel.append(wrap);
-  });
-  content.append(customizeBar);
-  const sectionTitle=(eyebrow,title,action,fn)=>{const bar=node("div","ds-home-section-head");const copy=node("div","");copy.append(node("span","ds-home-section-kicker",eyebrow),node("h2","",title));bar.append(copy);if(action){const b=node("button","ds-home-section-link",action);b.type="button";b.onclick=fn;bar.append(b);}return bar;};
-  const layout=node("div","ds-home-layout-v2");
-  const focus=card("ds-home-panel ds-home-focus-v2");
-  focus.append(sectionTitle("KEEP YOUR MOMENTUM","Your next steps","View Workbench →",()=>go("planner")));
-  focus.hidden=!dashboardPrefs.nextSteps;
-  const sorted=pending.slice().sort((a,b)=>(a.due||"9999").localeCompare(b.due||"9999")).slice(0,5);
-  if(!sorted.length)focus.append(empty("Room to breathe","Your task list is clear. Capture a next step above whenever you're ready."));
-  sorted.forEach((t,i)=>{const row=node("div","ds-home-task ds-home-task-v2");row.append(node("span","ds-home-task-index",String(i+1).padStart(2,"0")),node("strong","",t.title),node("small","",t.due?(t.due<todayKey?"Overdue · ":"Due · ")+new Date(t.due+"T12:00:00").toLocaleDateString([],{month:"short",day:"numeric"}):"No date"));focus.append(row);});
-  const side=node("div","ds-home-side-v2");
-  const shortcuts=card("ds-home-panel ds-home-shortcuts-v2");
-  shortcuts.append(sectionTitle("YOUR TOOLS","Make a move"));
-  const actions=node("div","ds-home-actions ds-home-actions-v2");
-  [["planner","＋","Add a task","Keep work moving"],["notes","✎","Write a note","Save a useful thought"],["timetable","◷","Plan your time","Make room to focus"],["activity","↗","Open Connect","Pick up a conversation"]].forEach(([id,mark,label,sub])=>{const b=node("button","ds-home-action ds-home-action-v2");b.type="button";const icon=node("span","ds-home-action-icon",mark),copy=node("span","ds-home-action-copy");copy.append(node("strong","",label),node("small","",sub));b.append(icon,copy,node("span","ds-home-action-arrow","↗"));b.onclick=()=>go(id);actions.append(b);});
-  shortcuts.append(actions);shortcuts.hidden=!dashboardPrefs.shortcuts;side.append(shortcuts);
-  const pinned=data.notes.filter(n=>n.pinned).slice(0,3);
-  if(pinned.length){const pins=card("ds-home-panel ds-home-pinned ds-home-pinned-v2");pins.append(sectionTitle("QUICK REFERENCE","Pinned knowledge","Open Knowledge →",()=>go("notes")));pinned.forEach(n=>{const b=node("button","ds-home-pin",n.title||"Untitled note");b.type="button";b.onclick=()=>go("notes");pins.append(b);});pins.hidden=!dashboardPrefs.pinned;side.append(pins);}
-  layout.append(focus,side);content.append(layout);
-  const recent=card("ds-home-panel ds-home-recent ds-home-recent-v2");recent.append(sectionTitle("FROM YOUR WORKSPACE","Recent activity","Open Connect →",()=>go("activity")));
-  if(activityItems.length){activityItems.slice(0,4).forEach(a=>{const item=node("div","study-hub-feed-item");const meta=node("div","ds-home-activity-meta");meta.append(node("strong","",a.channelName||"Workspace"),node("small","",a.author||"Member"));item.append(meta,node("p","",a.content||"A shared update"));recent.append(item);});}
-  else recent.append(empty("Your space is just getting started","Messages and shared updates from your workspace will show up here."));
-  recent.hidden=!dashboardPrefs.recent;
-  content.append(recent);
- } function taskRow(t){const r=node("div","study-hub-task-row"+(t.done?" is-done":""));const check=node("input","");check.type="checkbox";check.checked=t.done;check.setAttribute("aria-label","Mark task complete");check.onchange=()=>{t.done=check.checked;save();render();};const copy=node("div","study-hub-task-copy");copy.append(node("strong","",t.title),node("small","",[t.subject,t.due||"No due date",t.priority+" priority"].filter(Boolean).join(" · ")));const del=node("button","study-hub-icon-button","×");del.type="button";del.title="Delete task";del.onclick=()=>{data.tasks=data.tasks.filter(x=>x.id!==t.id);save();render();};r.append(check,copy,del);return r;}
+ function taskRow(t){const r=node("div","study-hub-task-row"+(t.done?" is-done":""));const check=node("input","");check.type="checkbox";check.checked=t.done;check.setAttribute("aria-label","Mark task complete");check.onchange=()=>{t.done=check.checked;save();render();};const copy=node("div","study-hub-task-copy");copy.append(node("strong","",t.title),node("small","",[t.subject,t.due||"No due date",t.priority+" priority"].filter(Boolean).join(" · ")));const del=node("button","study-hub-icon-button","×");del.type="button";del.title="Delete task";del.onclick=()=>{data.tasks=data.tasks.filter(x=>x.id!==t.id);save();render();};r.append(check,copy,del);return r;}
  function planner(){
   const toolbar=node("div","ds-workbench-toolbar");
   const search=node("input","study-hub-search");search.placeholder="Search tasks and projects…";search.setAttribute("aria-label","Search tasks and projects");
