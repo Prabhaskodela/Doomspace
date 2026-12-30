@@ -697,10 +697,10 @@ async function openChannel(id) {
   closePanels();
   const last = local.get(LAST_KEY) || {};
   local.set(LAST_KEY, { ...last, workspace: state.workspace.id, channels: { ...(last.channels || {}), [state.workspace.id]: id } });
-  $("empty-main").hidden = true;
-  $("memories-view").hidden = true;
-  $("admin-view").hidden = true;
-  $("study-hub-view").hidden = true;
+  // A channel owns the main canvas exclusively. Hide every other view before
+  // showing chat so no AI/dashboard panel can remain layered underneath it.
+  for (const id of ["empty-main", "files-view", "ai-view", "spirit-ai-view", "memories-view", "admin-view", "study-hub-view"]) $(id).hidden = true;
+  $("chat-view").hidden = false;
   refreshStorage();
   setTab("chat");
   renderSidebar();
