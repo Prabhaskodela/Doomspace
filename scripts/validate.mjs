@@ -5,6 +5,10 @@ import { dirname, resolve } from "node:path";
 const read = (path) => readFileSync(path, "utf8");
 const app = read("app.js");
 const schema = read("supabase/schema.sql");
+const studyHub = read("study-hub.js");
+const spiritAi = read("spirit-ai.js");
+const edgeAi = read("supabase/functions/spirit-ai/index.ts");
+const serviceWorker = read("sw.js");
 
 function inspectHtml(path) {
   const html = read(path);
@@ -52,5 +56,16 @@ assert.match(app, /getSpiritAiSettings/, "Spirit AI settings must load from the 
 assert.match(schema, /create table if not exists public\.spirit_ai_settings/i, "schema must include private Spirit AI settings");
 assert.match(read("supabase/functions/spirit-ai/index.ts"), /AES-GCM/, "Spirit AI credentials must be encrypted server-side");
 assert.match(schema, /create table if not exists public\.spirit_ai_messages/i, "schema must include private Spirit AI history");
-assert.match(schema, /create table if not exists public\.spirit_ai_memories/i, "schema must include user-approved Spirit AI memories");
+assert.match(schema, /create table if not exists public\\.spirit_ai_memories/i, "schema must include user-approved Spirit AI memories");
+assert.match(schema, /create table if not exists public\\.doomspace_personal_data/i, "schema must include private personal workspace sync");
+assert.match(schema, /doomspace personal data belongs to its owner/i, "personal workspace sync must have an owner-only RLS policy");
+assert.match(app, /function mergePersonalWorkspaceData/i, "personal data must merge local and cloud snapshots");
+assert.match(app, /function loadPersonalWorkspaceData/i, "personal data must load from Supabase");
+assert.match(app, /queuePersonalWorkspaceSync/i, "personal data changes must queue cloud sync");
+assert.match(studyHub, /onDataChange\\?\\./, "personal workspace edits must notify the cloud-sync callback");
+assert.match(spiritAi, /attachments/, "Spirit AI client must support multiple attachments");
+assert.match(edgeAi, /maxFiles\\s*=\\s*3|length\\s*>\\s*3/, "Spirit AI server must limit multi-document uploads");
+assert.match(serviceWorker, /doomspace-shell-v7/, "offline shell cache must be versioned");
+assert.match(serviceWorker, /ignoreSearch:\\s*true/, "offline shell must handle versioned asset URLs");
+assert.match(read("README.md"), /synced to a private, owner-only Supabase record/i, "README must accurately describe private cloud sync");
 console.log("Doomspace shared AI static validation passed.");
