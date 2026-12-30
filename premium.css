@@ -6616,3 +6616,34 @@ body{background:radial-gradient(ellipse at 15% 0%,rgba(192,120,40,.10),transpare
  #app #chat-view .message.own>.msg-main{width:90%!important}
  #app #chat-view .message .msg-body{max-width:100%!important}
 }
+
+
+/* FINAL CHAT + WORKSPACE BACKGROUND REPAIR — warm Afterhours brown. */
+#app .main:has(#chat-view:not([hidden])),#app .main:has(#ai-view:not([hidden])),#app .main:has(#spirit-ai-view:not([hidden])){background:#1b1718!important}
+#app #chat-view{background:linear-gradient(180deg,rgba(27,23,24,.76),rgba(27,23,24,.88)),var(--workspace-chat-background,none) center/cover fixed!important;background-color:#1b1718!important}
+#app #chat-view .messages{background:transparent!important;background-image:none!important}
+#app #ai-view.ai-view{background:linear-gradient(180deg,rgba(27,23,24,.70),rgba(27,23,24,.88)),var(--workspace-chat-background,none) center/cover no-repeat!important;border-color:#68554b55!important}
+#app #spirit-ai-view.spirit-ai-view{background:linear-gradient(180deg,rgba(27,23,24,.68),rgba(27,23,24,.90)),var(--workspace-chat-background,none) center/cover no-repeat!important;color:#f0e8e8!important}
+#app #spirit-ai-view .spirit-ai-thread{background:transparent!important}
+#app #spirit-ai-view .spirit-ai-top{background:rgba(32,29,30,.82)!important;border-color:#68554b55!important}
+#app #spirit-ai-view .spirit-ai-top h3{color:#f0e8e8!important}
+#app #spirit-ai-view .spirit-ai-top p{color:#b5aaa4!important}
+#app #spirit-ai-view .spirit-ai-disclosure{border-left-color:#c07828!important;color:#b5aaa4!important}
+#app #spirit-ai-view .spirit-ai-user{background:#34271e!important;border:1px solid #c0782870!important;color:#fff0df!important;box-shadow:0 8px 24px rgba(0,0,0,.20)!important}
+#app #spirit-ai-view .spirit-ai-answer{background:rgba(40,32,32,.94)!important;border:1px solid #68554b66!important;border-left:3px solid #c07828!important;color:#f0e8e8!important;box-shadow:0 8px 24px rgba(0,0,0,.20)!important}
+#app #spirit-ai-view .spirit-ai-answer a,#app #spirit-ai-view .spirit-ai-attachment-name{color:#e4ac69!important}
+#app #spirit-ai-view .spirit-ai-answer pre{background:#171415!important;border-color:#68554b55!important}
+#app #spirit-ai-view .spirit-ai-answer :not(pre)>code{background:#c0782820!important;border-color:#c0782855!important;color:#ffd29a!important}
+#app #spirit-ai-view .spirit-ai-form,#app #spirit-ai-view .spirit-ai-file-row{background:rgba(32,29,30,.96)!important;border-color:#68554b66!important;color:#f0e8e8!important}
+#app #spirit-ai-view .spirit-ai-form:focus-within{border-color:#c07828!important;box-shadow:0 0 0 3px rgba(192,120,40,.15)!important}
+#app #spirit-ai-view .spirit-ai-attach{background:#282020!important;color:#e4ac69!important;border:1px solid #68554b55!important}
+#app #spirit-ai-view .spirit-ai-form .send{background:#c07828!important;color:#171313!important;border:1px solid #e4ac69!important}
+#app :where(.spirit-ai-link,.spirit-ai-link>span,.spirit-ai-free-label,.account-settings-toggle,.account-settings-icon,.channel-sem,.channel-link,.rail-btn,.channel,.memories-link,.tab,.icon-btn,.tool,.attach,.send,.btn,.study-hub-primary,.study-hub-secondary,.ds-home-action-v2,.ds-home-section-link,.ds-home-customize-button,.account-settings-item,.ws-menu button,.member,.reaction,.file-card,.tile,.notification,.memory,.admin-card,.spirit-ai-attach,.spirit-ai-file-row){--hover-accent:#c07828!important}
+#app :where(.spirit-ai-link,.spirit-ai-link:hover,.spirit-ai-link.is-active,.spirit-ai-link:focus-visible){background:#34271e!important;border-color:#c0782870!important;color:#fff0df!important;box-shadow:none!important}
+#app .spirit-ai-link>span{background:#383030!important;border-color:#c0782860!important;color:#e4ac69!important}
+#app .spirit-ai-free-label{background:#34271e!important;border-color:#c0782860!important;color:#e4ac69!important}
+#app :where(.account-settings-toggle:hover,.account-settings-toggle[aria-expanded=true],.account-settings-item:hover,.ws-menu button:hover,.rail-btn:hover,.rail-btn.is-active,.rail-btn.add:hover,.channel:hover,.channel.is-active,.memories-link:hover,.memories-link.is-active,.tab:hover,.tab.is-active,.icon-btn:hover,.tool:hover,.attach:hover,.send:hover,.btn:hover,.study-hub-primary:hover,.study-hub-secondary:hover,.ds-home-action-v2:hover,.ds-home-section-link:hover,.ds-home-customize-button:hover,.member:hover,.reaction:hover,.file-card:hover,.tile:hover,.notification:hover,.memory:hover,.admin-card:hover,.spirit-ai-attach:hover){background-color:#383030!important;border-color:#c07828!important;color:#fff7ed!important;box-shadow:0 0 0 1px rgba(192,120,40,.10)!important}
+#app :where(.account-settings-toggle,.spirit-ai-link,.channel,.memories-link,.rail-btn,.tab,.icon-btn,.tool,.attach,.send,.btn,.study-hub-primary,.study-hub-secondary,.ds-home-action-v2,.ds-home-section-link,.ds-home-customize-button){transition:background-color .16s ease,border-color .16s ease,color .16s ease,box-shadow .16s ease!important}
+#app :where(.channel-sem,.channel-link,.account-settings-icon){background:#34271e!important;color:#e4ac69!important;border-color:#c0782855!important}
+#app :where(.tab.is-active,.channel.is-active,.memories-link.is-active){background:#34271e!important;color:#fff0df!important;border-color:#c0782860!important}
+@media(max-width:760px){#app #chat-view{background-attachment:scroll!important}#app #chat-view .messages{background:transparent!important}#app #spirit-ai-view.spirit-ai-view{background-attachment:scroll!important}}
