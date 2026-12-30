@@ -1372,7 +1372,7 @@ function renderMessages(toBottom = false) {
   let previous = null;
   for (const message of visibleMessages) {
     // A reply always shows its author, so its quote reads naturally.
-    const grouped = !message.reply_to_id && previous?.user_id === message.user_id && new Date(message.created_at) - new Date(previous.created_at) < 5 * 60 * 1000;
+    const grouped = false; // Keep each author's name and timestamp visible above every message.
     if (message.id === state.unreadMarker) nodes.push(el("div", { class: "unread-divider", role: "separator" }, el("span", { text: "Unread messages" })));
     nodes.push(messageNode(message, grouped, reactionsByMessage.get(message.id)));
     previous = message;
@@ -1445,27 +1445,25 @@ async function editWorkspace() {
   const name = el("input", { class: "input", maxlength: 60, value: workspace.name, required: true });
   const year = el("input", { class: "input", maxlength: 40, value: workspace.academic_year || "", placeholder: "e.g. 2026–27" });
   const icon = photoField("Workspace photo (shown in the left bar instead of its initials)", workspace.icon_path);
-  const background = photoField("Chat background (shows faintly behind every channel's chat)", workspace.background_path);
-  const body = el("div", { class: "dialog-fields" }, field("Workspace name", name), field("Academic year (optional)", year), icon.node, background.node);
+  const body = el("div", { class: "dialog-fields" }, field("Workspace name", name), field("Academic year (optional)", year), icon.node);
   if (!(await ask({ title: "Workspace settings", body, okLabel: "Save" }))) return;
   const changes = { name: name.value.trim() || workspace.name, academic_year: year.value.trim() || null };
   let photos;
   try {
     photos = await savePhotos(`${workspace.id}/workspace`, [
       { key: "icon_path", picker: icon, kind: "icon", edge: 256, square: true },
-      { key: "background_path", picker: background, kind: "background", edge: 1600, square: false },
     ]);
   } catch (error) {
     return toast(`Couldn't upload the photo: ${error.message}`);
   }
   Object.assign(changes, photos.values);
   const result = await supabase.from("hub_workspaces").update(changes).eq("id", workspace.id).select("id");
-  if (result.error && /icon_path|background_path/.test(result.error.message)) {
+  if (result.error && /icon_path/.test(result.error.message)) {
     removeUploads(photos.uploaded);
     return toast("Workspace photos need update 005. Ask the Supabase project owner to run it.");
   }
   if (failed(result, "Only admins can change workspace settings.")) return removeUploads(photos.uploaded);
-  removeUploads(Object.keys(photos.values).map((key) => workspace[key]).filter(Boolean)); // the photos they replaced
+  removeUploads(Object.keys(photos.values).map((key) => workspace[key]).filter(Boolean));
   Object.assign(workspace, changes);
   renderRail();
   renderSidebar();
@@ -2190,22 +2188,13 @@ function workspaceIcon(workspace) {
 
 // Share one workspace wallpaper across channel chat, Spirit AI, and Memories.
 function renderBackground() {
-  const path = state.workspace?.background_path;
+  // Workspace wallpaper support is intentionally disabled: keep every channel
+  // on the same clean, solid chat canvas regardless of legacy saved settings.
   const view = $("chat-view");
   const main = document.querySelector(".main");
-  view.classList.toggle("has-background", Boolean(path));
-  view.style.removeProperty("--chat-background");
+  view?.classList.remove("has-background");
+  view?.style.removeProperty("--chat-background");
   main?.style.removeProperty("--workspace-chat-background");
-  if (!path) return;
-  loadPhoto(path).then((url) => {
-    if (state.workspace?.background_path !== path) return;
-    const image = `url("${url}")`;
-    view.style.setProperty("--chat-background", image);
-    main?.style.setProperty("--workspace-chat-background", image);
-  }).catch(() => {
-    view.classList.remove("has-background");
-    main?.style.removeProperty("--workspace-chat-background");
-  });
 }
 
 // A dialog row that shows the current photo and lets you choose another or remove it.
