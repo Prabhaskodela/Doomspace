@@ -62,7 +62,7 @@
   <link rel="stylesheet" href="app.css?v=20261230-charcoal-spirit-v21">
   <link rel="stylesheet" href="premium.css?v=20261230-charcoal-spirit-v21">
   <script src="vendor/supabase-2.117.3.min.js?v=20261102-logo-nav-cleanup"></script>
-  <script type="module" src="app.js?v=20261230-shell-grid-v7"></script>
+  <script type="module" src="app.js?v=20261230-spirit-canvas-v8"></script>
   <script>
     // Register at the app root so the installed web app and its cache share one canonical URL.
     if (!navigator.userAgent.includes("SpiritHUBAndroid") && "serviceWorker" in navigator && location.protocol === "https:") {
@@ -70,7 +70,7 @@
       if (previous && !previous.scriptURL.endsWith("/sw.js")) {
         navigator.serviceWorker.addEventListener("controllerchange", () => location.reload(), { once: true });
       }
-      navigator.serviceWorker.register("./sw.js?v=85", { updateViaCache: "none" }).catch(() => {});
+      navigator.serviceWorker.register("./sw.js?v=86", { updateViaCache: "none" }).catch(() => {});
     }
   </script>
 </head>
@@ -241,7 +241,27 @@
       <section class="files" id="files-view" hidden></section>
 
       <section class="ai-view" id="ai-view" hidden></section>
-      <section class="ai-view spirit-ai-view" id="spirit-ai-view" hidden></section>
+      <section class="ai-view spirit-ai-view" id="spirit-ai-view" hidden>
+        <div class="ai-thread spirit-ai-thread" id="spirit-ai-thread">
+          <section class="spirit-ai-welcome">
+            <span class="spirit-ai-welcome-mark" aria-hidden="true">✦</span>
+            <p class="spirit-ai-welcome-kicker">WELCOME TO DOOMSPACE AI</p>
+            <h2>How can I assist you?</h2>
+            <p class="spirit-ai-welcome-copy">Ask anything, explore an idea, or get help moving your work forward.</p>
+            <div class="spirit-ai-suggestions">
+              <div class="spirit-ai-suggestion"><strong>Make a plan</strong><span>Turn my goals into a practical plan with clear next steps.</span></div>
+              <div class="spirit-ai-suggestion"><strong>Research a topic</strong><span>Research this topic and explain the most useful findings.</span></div>
+              <div class="spirit-ai-suggestion"><strong>Write something</strong><span>Help me write, edit or improve a piece of content.</span></div>
+            </div>
+          </section>
+        </div>
+        <div class="spirit-ai-composer-wrap">
+          <div class="composer spirit-ai-form">
+            <div class="spirit-ai-compose-line"><input aria-label="Ask Spirit AI" placeholder="Ask Spirit AI anything…" disabled></div>
+            <div class="spirit-ai-compose-tools"><span class="spirit-ai-compose-hint">＋ Add context</span><button class="send spirit-ai-send" type="button" disabled>↗</button></div>
+          </div>
+        </div>
+      </section>
 
       <section class="memories" id="memories-view" hidden></section>
       <section class="study-hub-view" id="study-hub-view" hidden></section>
