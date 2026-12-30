@@ -126,7 +126,7 @@
         </div>
         <p class="invite-note" id="invite-note" hidden></p>
         <label class="field" id="name-field" hidden><span>Display name</span><input class="input" id="auth-name" maxlength="40" autocomplete="nickname" placeholder="What your class calls you"></label>
-        <label class="field"><span>Email address</span><input class="input" id="auth-email" type="email" required autocomplete="email" placeholder="you@example.com"></label>
+        <label class="field"><span>Email address</span><div class="auth-input-icon-wrap"><svg class="auth-input-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"></rect><path d="m4 7 8 6 8-6"></path></svg><input class="input" id="auth-email" type="email" required autocomplete="email" placeholder="you@example.com"></div></label>
         <label class="field"><span>Password</span><div class="auth-password-wrap"><input class="input" id="auth-password" type="password" required minlength="8" autocomplete="current-password" placeholder="Enter your password"><button class="auth-password-toggle" id="auth-password-toggle" type="button" aria-controls="auth-password" aria-label="Show password" aria-pressed="false">Show</button></div></label>
         <div class="auth-forgot-row" id="auth-forgot-row"><button class="link" id="forgot-password-link" type="button">Forgot password?</button></div>
         <section class="auth-recovery" id="auth-recovery" hidden aria-live="polite">
