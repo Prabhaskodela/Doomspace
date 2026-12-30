@@ -75,7 +75,8 @@ const state = {
   signedUrls: new Map(),
   openSummaries: new Set(),
   storageUsed: 0,
-  view: "channel", // or "memories" or "admin"
+  view: "channel", // current main workspace destination
+  hubPage: "overview",
   replyTo: null,
   reactions: [],
   memories: [],
@@ -1012,11 +1013,20 @@ function renderSidebar() {
   if (workspace) {
     tree.push(el("button", { class: `spirit-ai-link${state.view === "spirit-ai" ? " is-active" : ""}`, type: "button", onclick: openSpiritAi },
       el("img", { class: "spirit-ai-doom-logo", src: new URL("./assets/doom-space-logo.webp", import.meta.url).href, alt: "", onerror: (event) => { event.currentTarget.replaceWith(el("span", { class: "doom-logo-fallback", text: "✦", "aria-hidden": "true" })); } }), "AI Assistant"));
-    tree.push(el("button", { class: `memories-link${state.view === "memories" ? " is-active" : ""}`, type: "button", onclick: openMemories },
-      el("span", { class: "memories-mark", "aria-hidden": "true" }, memoriesIcon()), "Memories"));
+    const destinations = [
+      ["overview", "⌂", "Home"],
+      ["planner", "✓", "Workbench"],
+      ["notes", "▤", "Knowledge"],
+      ["activity", "◷", "Connect"],
+      ["timetable", "▦", "Schedule"],
+    ];
+    for (const [page, mark, label] of destinations) {
+      tree.push(el("button", {
+        class: `study-hub-link${state.view === "study-hub" && state.hubPage === page || page === "notes" && state.view === "memories" ? " is-active" : ""}`,
+        type: "button", onclick: () => openStudyHub(page), "aria-current": state.view === "study-hub" && state.hubPage === page ? "page" : null,
+      }, el("span", { class: "study-hub-link-mark", "aria-hidden": "true", text: mark }), label));
+    }
   }
-  if (workspace) tree.push(el("button", { class: `study-hub-link${state.view === "study-hub" ? " is-active" : ""}`, type: "button", onclick: openStudyHub },
-    el("span", { class: "study-hub-link-mark", "aria-hidden": "true", text: "▦" }), "Workspace overview"));
   const loose = state.channels.filter((channel) => !channel.semester_id);
   if (loose.length) tree.push(el("div", { class: "category" }, ...loose.map((channel, index) => channelRow(channel, index + 1))));
   for (const [semesterIndex, semester] of state.semesters.entries()) {
@@ -1036,8 +1046,12 @@ function renderHeader() {
   const roomIndex = channel ? state.channels.filter((candidate) => candidate.semester_id === channel.semester_id).findIndex((candidate) => candidate.id === channel.id) : -1;
   const roomThemes = ["#65d6c8", "#b69cff", "#ff9c72", "#e4c76a", "#78b8ff", "#ef8fbd"];
   document.querySelector(".main")?.style.setProperty("--room-accent", roomThemes[Math.max(0, roomIndex) % roomThemes.length]);
-  const special = state.workspace && { "spirit-ai": ["doom", "AI Assistant"], memories: ["camera", "Memories"], admin: ["🛠", "Admin panel"], "study-hub": ["✦", "Workspace overview"] }[state.view];
-  document.querySelector(".channel-header")?.classList.toggle("special-view-header", state.view === "spirit-ai" || state.view === "memories" || state.view === "admin");
+  let special = state.workspace && { "spirit-ai": ["doom", "AI Assistant"], memories: ["camera", "Memories"], admin: ["🛠", "Admin panel"] }[state.view];
+  if (state.view === "study-hub") {
+    const labels = { overview: "Home", planner: "Workbench", notes: "Knowledge", activity: "Connect", timetable: "Schedule" };
+    special = ["✦", labels[state.hubPage] || "Home"];
+  }
+  document.querySelector(".channel-header")?.classList.toggle("special-view-header", ["spirit-ai", "memories", "admin", "study-hub"].includes(state.view));
   document.querySelector(".channel-title").hidden = !channel && !special;
   document.querySelector(".tabs").hidden = !channel;
   const toolbar = $("subject-toolbar");
@@ -3318,12 +3332,12 @@ function openSpiritAi() {
   void loadSpiritAiThread(state.workspace.id);
 }
 
-async function openStudyHub() {
+async function openStudyHub(page = "overview") {
   if (!state.workspace || !state.user) return;
   unsubscribe();
   clearReply();
   const workspaceId = state.workspace.id;
-  Object.assign(state, { view: "study-hub", channel: null, messages: [], files: [], reactions: [] });
+  Object.assign(state, { view: "study-hub", hubPage: page, channel: null, messages: [], files: [], reactions: [] });
   closePanels();
   for (const id of ["empty-main", "chat-view", "files-view", "ai-view", "spirit-ai-view", "memories-view", "admin-view"]) $(id).hidden = true;
   const panel = $("study-hub-view");
@@ -3337,6 +3351,8 @@ async function openStudyHub() {
     panel.replaceChildren(renderStudyHub({
       workspace: state.workspace,
       user: state.user,
+      initialPage: state.hubPage,
+      onOpenMemories: openMemories,
       channels,
       activityItems: activity,
       resourceItems: resources,
