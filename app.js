@@ -7,7 +7,7 @@ import { markdown, readForAi, summarizeFile, askGemini } from "./gemini.js?v=202
 import * as backup from "./backup.js?v=20261102-startup-repair";
 import { createPet } from "./pet.js?v=20261103-ask-ai-pets-1";
 import { SPIRIT_AI_MAX_FILE_BYTES, spiritAiMimeType, askSpiritAi as requestSpiritAi, getSpiritAiSettings, saveSpiritAiSettings, setSpiritAiProvider, removeSpiritAiKey } from "./spirit-ai.js?v=20261229-groq-provider-final";
-import { renderStudyHub } from "./study-hub.js?v=20261230-renderer-repair-v6";
+import { renderStudyHub } from "./study-hub.js?v=20261230-home-dashboard-v7";
 
 const BUCKET = "hub-files";
 const FILE_TYPES = ["application/pdf", "image/png", "image/jpeg", "image/webp", "image/gif"];
