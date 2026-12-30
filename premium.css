@@ -5643,3 +5643,72 @@ body{
   backdrop-filter:none!important;-webkit-backdrop-filter:none!important;background-color:#292e35!important;
  }
 }
+
+/* Legacy palette neutralizer: app.css contains older green/teal rules.
+   Keep every interactive state within the graphite + silver palette. */
+:root{
+ --mint:#c5c9d1!important;--accent:#c5c9d1!important;--accent-2:#b9bec8!important;
+}
+#app :where(.brand-hub,.invite-note,.setup-note,.auth-spark,.welcome-glyph,.empty-glyph){
+ color:#d8dbe1!important;border-color:#ffffff28!important;background:rgba(185,191,202,.09)!important;
+ box-shadow:none!important;
+}
+#app :where(a,.link){color:#d5d9e0!important}
+#app :where(.dot,#ai-status[data-state=ready] .dot){
+ background:#c5c9d1!important;box-shadow:0 0 0 3px #c5c9d11c!important;
+}
+#app :where(.rail-btn:hover,.rail-btn.add,.rail-btn.join,.rail-btn.add:hover,.rail-btn.join:hover){
+ border-color:#ffffff35!important;background:rgba(190,196,207,.12)!important;
+ color:#f0f2f5!important;box-shadow:0 8px 22px #0005!important;
+}
+#app :where(.rail-btn.is-active,.rail-btn.is-active:hover){
+ border:1px solid #d7dbe2!important;border-radius:13px!important;
+ background:linear-gradient(145deg,#d8dbe1,#858c98)!important;
+ color:#17191d!important;box-shadow:0 6px 20px #0005!important;
+}
+#app :where(.rail-btn.is-active::before){background:#e4e6eb!important;box-shadow:none!important}
+#app :where(.channel:hover,.channel.is-active){
+ border-color:#ffffff35!important;background:rgba(180,187,199,.11)!important;
+ box-shadow:inset 3px 0 #c9cdd5,0 7px 20px #0003!important;color:#f4f5f7!important;
+}
+#app :where(.channel.is-active .channel-link::before){
+ border-color:#ffffff35!important;background:#454a53!important;color:#f2f3f5!important;
+}
+#app :where(.channel.is-active .channel-code-mini,.channel-sem){
+ color:#d7dbe2!important;border-color:#ffffff2a!important;background:rgba(190,196,207,.1)!important;
+}
+#app :where(.category-head::after,.tab.is-active::after){
+ background:linear-gradient(90deg,#858c98,#d0d4dc,#858c98)!important;box-shadow:none!important;
+}
+#app :where(.memories-link,.spirit-ai-link,.memories-link:hover,.memories-link.is-active){
+ color:#e5e7eb!important;border-color:#ffffff25!important;
+ background:rgba(160,168,180,.1)!important;box-shadow:none!important;
+}
+#app :where(.memories-link>span,.spirit-ai-link>span){
+ color:#e5e7eb!important;border-color:#ffffff25!important;background:#343941!important;
+}
+#app :where(.send,.btn.primary){
+ border-color:#f0f1f4!important;
+ background:linear-gradient(135deg,#e2e4e9,#aeb4bf)!important;
+ color:#17191d!important;box-shadow:0 6px 18px #0005!important;
+}
+#app :where(.send:hover,.btn.primary:hover){background:#f0f1f4!important;color:#111!important}
+#app :where(.message.own .reaction.mine,.reaction,.sticker-bubble,.reply-bar){
+ color:#e8eaf0!important;border-color:#ffffff28!important;background:rgba(185,191,202,.1)!important;
+}
+#app :where(.reply-bar){border-left-color:#c4c8d0!important}
+#app :where(.file-chip.is-picked,.file-summary summary,.ai-check .ok){
+ color:#e4e6eb!important;border-color:#ffffff2b!important;background:rgba(185,191,202,.1)!important;
+}
+#app :where(.member:hover,.ws-menu button:hover,.mention-option:hover,.mention-option.is-active,.picker button:hover){
+ background:rgba(185,191,202,.12)!important;color:#f2f3f6!important;
+}
+#app :where(.icon-btn:hover,.attach:hover,.tool:hover,.tool[aria-expanded=true]){
+ background:rgba(185,191,202,.14)!important;color:#f4f5f7!important;border-color:#ffffff2b!important;
+}
+#app :where(.channel-title .hash){
+ color:#dfe2e8!important;border-color:#ffffff28!important;background:#ffffff0c!important;text-shadow:none!important;
+}
+#app :where(.message:not(.own) .msg-meta strong,.message .quote){
+ color:#dfe2e8!important;border-color:#ffffff22!important;background:rgba(185,191,202,.08)!important;
+}
