@@ -6871,3 +6871,13 @@ body{background:radial-gradient(ellipse at 15% 0%,rgba(192,120,40,.10),transpare
 #auth .auth-card .invite-note{background:#24272c!important;border-color:#454a52!important;color:#d9dce0!important}
 #auth .auth-card :focus-visible{outline:2px solid #c7cbd1!important;outline-offset:3px!important}
 @media(max-width:760px){#auth.auth-screen{background:#101113!important}#auth .auth-card{background:#1b1e22!important}}
+
+
+/* Password field lock icon, matching the email field treatment. */
+#auth .auth-password-wrap{position:relative!important;width:100%!important;min-width:0!important}
+#auth .auth-password-icon{
+ position:absolute;z-index:1;left:15px;top:50%;width:18px;height:18px;
+ transform:translateY(-50%);fill:none;stroke:#9298a1;stroke-width:1.7;
+ stroke-linecap:round;stroke-linejoin:round;pointer-events:none;
+}
+#auth .auth-password-wrap .input{width:100%!important;padding:0 68px 0 45px!important}
