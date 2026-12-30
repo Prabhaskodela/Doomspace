@@ -65,7 +65,7 @@ assert.match(app, /queuePersonalWorkspaceSync/i, "personal data changes must que
 assert.match(studyHub, /onDataChange\?\./, "personal workspace edits must notify the cloud-sync callback");
 assert.match(spiritAi, /attachments/, "Spirit AI client must support multiple attachments");
 assert.match(edgeAi, /maxFiles\s*=\s*3|length\s*>\s*3/, "Spirit AI server must limit multi-document uploads");
-assert.match(serviceWorker, /doomspace-shell-v7/, "offline shell cache must be versioned");
+assert.match(serviceWorker, /doomspace-shell-v8/, "offline shell cache must be versioned");
 assert.match(serviceWorker, /ignoreSearch:\s*true/, "offline shell must handle versioned asset URLs");
 assert.match(read("README.md"), /synced to a private, owner-only Supabase record/i, "README must accurately describe private cloud sync");
 console.log("Doomspace shared AI static validation passed.");
