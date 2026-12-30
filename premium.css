@@ -9141,3 +9141,46 @@ body{
   grid-column:1 / -1!important;grid-row:3!important;
  }
 }
+
+
+/* FINAL APP GRID FIX — keep the workspace rail, channel sidebar and main canvas
+   in separate desktop grid columns. Older two-column overrides caused Spirit AI
+   to expand across and cover the navigation. */
+@media (min-width: 761px){
+  #app.app{
+    display:grid!important;
+    grid-template-columns:72px 248px minmax(0,1fr)!important;
+    grid-template-rows:minmax(0,1fr)!important;
+    width:100%!important;max-width:100%!important;
+    overflow:hidden!important;
+  }
+  #app .nav{display:contents!important}
+  #app .rail{
+    grid-column:1!important;grid-row:1!important;
+    position:relative!important;inset:auto!important;
+    width:auto!important;min-width:0!important;z-index:3!important;
+  }
+  #app .sidebar{
+    grid-column:2!important;grid-row:1!important;
+    position:relative!important;inset:auto!important;
+    display:flex!important;width:auto!important;min-width:0!important;
+    height:100%!important;min-height:0!important;z-index:2!important;
+    transform:none!important;visibility:visible!important;
+  }
+  #app .main{
+    grid-column:3!important;grid-row:1!important;
+    position:relative!important;display:flex!important;
+    width:auto!important;min-width:0!important;max-width:none!important;
+    height:100%!important;min-height:0!important;overflow:hidden!important;
+    z-index:1!important;
+  }
+  #app #spirit-ai-view:not([hidden]){
+    position:relative!important;inset:auto!important;
+    width:100%!important;max-width:100%!important;min-width:0!important;
+    height:100%!important;min-height:0!important;
+    margin:0!important;transform:none!important;
+  }
+}
+/* Never allow standalone Spirit AI to show the channel-only segmented tabs. */
+#app .channel-header .tabs[hidden]{display:none!important}
+#app .channel-header:not(:has(.channel-title:not([hidden]))) .tabs{display:none!important}
