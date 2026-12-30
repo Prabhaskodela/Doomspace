@@ -9732,3 +9732,32 @@ html,body{
   background:linear-gradient(145deg,#252326,#1d1b1e)!important;
   border-color:#8b6b584d!important;
 }
+
+/* Remove the blank top-left rail cell in the sidebar header.
+   The workspace brand must span both navigation columns, not start beside an empty rail cell. */
+#app:has(#spirit-ai-view:not([hidden])) #nav.nav{
+  grid-template-columns:66px minmax(0,1fr)!important;
+  grid-template-rows:68px minmax(0,1fr)!important;
+}
+#app:has(#spirit-ai-view:not([hidden])) #nav.nav>.nav-brand{
+  grid-column:1 / 3!important;
+  grid-row:1!important;
+  width:100%!important;
+  min-width:0!important;
+  height:68px!important;
+  min-height:68px!important;
+  margin:0!important;
+  padding-left:18px!important;
+  box-sizing:border-box!important;
+  background:#151518!important;
+  border-bottom:1px solid #ffffff14!important;
+  z-index:2!important;
+}
+#app:has(#spirit-ai-view:not([hidden])) #nav.nav>.rail{
+  grid-column:1!important;
+  grid-row:2!important;
+}
+#app:has(#spirit-ai-view:not([hidden])) #nav.nav>.sidebar{
+  grid-column:2!important;
+  grid-row:2!important;
+}
