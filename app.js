@@ -680,9 +680,9 @@ async function openWorkspace(id) {
   subscribeWorkspace(id);
   showBackupStatus(id);
   setTimeout(() => backupNow(id), 2000); // keep this device's backup current without a sidebar button
-  // Start each workspace visit at the Doomspace Home dashboard.
-  // Previous channel remains saved and can be reopened from Spaces.
-  await openStudyHub("overview");
+  // Start each workspace visit in Spirit AI, matching the app’s primary landing experience.
+  // Home and the other workspace areas remain available from the sidebar.
+  await openSpiritAi();
 }
 
 async function openChannel(id) {
@@ -1017,7 +1017,7 @@ function renderSidebar() {
   const tree = [];
   if (workspace) {
     tree.push(el("button", { class: `spirit-ai-link${state.view === "spirit-ai" ? " is-active" : ""}`, type: "button", onclick: openSpiritAi },
-      el("img", { class: "spirit-ai-doom-logo", src: new URL("./assets/doom-space-logo.webp", import.meta.url).href, alt: "", onerror: (event) => { event.currentTarget.replaceWith(el("span", { class: "doom-logo-fallback", text: "✦", "aria-hidden": "true" })); } }), "AI Assistant"));
+      el("img", { class: "spirit-ai-doom-logo", src: new URL("./assets/doom-space-logo.webp", import.meta.url).href, alt: "", onerror: (event) => { event.currentTarget.replaceWith(el("span", { class: "doom-logo-fallback", text: "✦", "aria-hidden": "true" })); } }), "Spirit AI"));
     const destinations = [
       ["overview", "⌂", "Home"],
       ["planner", "✓", "Workbench"],
@@ -1051,7 +1051,7 @@ function renderHeader() {
   const roomIndex = channel ? state.channels.filter((candidate) => candidate.semester_id === channel.semester_id).findIndex((candidate) => candidate.id === channel.id) : -1;
   const roomThemes = ["#65d6c8", "#b69cff", "#ff9c72", "#e4c76a", "#78b8ff", "#ef8fbd"];
   document.querySelector(".main")?.style.setProperty("--room-accent", roomThemes[Math.max(0, roomIndex) % roomThemes.length]);
-  let special = state.workspace && { "spirit-ai": ["doom", "AI Assistant"], memories: ["camera", "Memories"], admin: ["🛠", "Admin panel"] }[state.view];
+  let special = state.workspace && { "spirit-ai": ["doom", "Spirit AI"], memories: ["camera", "Memories"], admin: ["🛠", "Admin panel"] }[state.view];
   if (state.view === "study-hub") {
     const labels = { overview: "Home", planner: "Workbench", notes: "Knowledge", activity: "Connect", timetable: "Schedule" };
     special = ["✦", labels[state.hubPage] || "Home"];
@@ -1079,8 +1079,8 @@ function renderHeader() {
         id: "spirit-ai-header-settings",
         class: "icon-btn spirit-ai-header-settings",
         type: "button",
-        title: "AI Assistant settings",
-        "aria-label": "AI Assistant settings",
+        title: "Spirit AI settings",
+        "aria-label": "Spirit AI settings",
         onclick: openSpiritAiSettings,
       }, "⚙");
     }
@@ -1095,7 +1095,7 @@ function renderHeader() {
     : 0;
   channelMark.classList.toggle("team-logo", isUnsemesteredChitChat);
   if (special?.[0] === "camera") channelMark.replaceChildren(memoriesIcon());
-  else if (special?.[0] === "doom") channelMark.replaceChildren(el("img", { class: "doom-channel-logo", src: new URL("./assets/doom-space-logo.webp", import.meta.url).href, alt: "AI Assistant", onerror: (event) => { event.currentTarget.replaceWith(el("span", { class: "doom-logo-fallback", text: "✦", "aria-hidden": "true" })); } }));
+  else if (special?.[0] === "doom") channelMark.replaceChildren(el("img", { class: "doom-channel-logo", src: new URL("./assets/doom-space-logo.webp", import.meta.url).href, alt: "Spirit AI", onerror: (event) => { event.currentTarget.replaceWith(el("span", { class: "doom-logo-fallback", text: "✦", "aria-hidden": "true" })); } }));
   else if (special) channelMark.textContent = special[0];
   else if (isUnsemesteredChitChat) channelMark.replaceChildren(workspaceIcon(state.workspace));
   else if (channel) channelMark.textContent = String(channelNumber).padStart(2, "0");
@@ -3748,7 +3748,7 @@ function renderSpiritAiView() {
     id: "spirit-ai-input",
     autocomplete: "off",
     maxlength: 4000,
-    placeholder: "Ask Doomspace AI anything…",
+    placeholder: "Ask Spirit AI anything…",
     "aria-label": "Ask Spirit AI",
   });
   const fileInput = el("input", {
