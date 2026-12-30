@@ -62,7 +62,7 @@ const isLocal = (path) => !/^(?:[a-z]+:|\/\/|#)/i.test(path);
 for (const [, path] of html.matchAll(/(?:src|href)=["']([^"']+)["']/g)) {
   if (isLocal(path) && !existsSync(resolve(webDir, path.split(/[?#]/)[0]))) missing.add(path);
 }
-for (const name of ["app.js", "gemini.js", "backup.js", "spirit-ai.js", "pet.js"]) {
+for (const name of ["app.js", "gemini.js", "backup.js", "spirit-ai.js", "pet.js", "study-hub.js"]) {
   const code = await readFile(resolve(webDir, name), "utf8");
   for (const [, path] of code.matchAll(/(?:\bfrom|\bimport\()\s*["'](\.\.?\/[^"']+)["']/g)) {
     if (!existsSync(resolve(webDir, path.split(/[?#]/)[0]))) missing.add(path);
