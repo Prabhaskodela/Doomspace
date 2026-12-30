@@ -5255,3 +5255,7 @@ dialog input,dialog textarea,dialog select,
 .ds-connect-space-copy{flex:1;font-weight:650}.ds-connect-space-arrow{margin-left:auto;opacity:.65;font-size:.88em}
 .ds-connect-message-copy{flex:1;min-width:0}.ds-connect-message-copy strong,.ds-connect-message-copy small{display:block}.ds-connect-message-copy small{opacity:.65;margin-top:2px}.ds-connect-message-copy p{margin:5px 0 0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;opacity:.82}
 @media(max-width:760px){.ds-schedule-form{grid-template-columns:1fr 1fr}.ds-schedule-form input:first-child{grid-column:1/-1}.ds-schedule-form input:last-of-type{grid-column:1/-1}.ds-schedule-form button{grid-column:1/-1;grid-row:auto}.ds-schedule-controls,.ds-connect-toolbar{flex-wrap:wrap}.ds-schedule-controls input,.ds-connect-toolbar input{flex-basis:100%}}
+
+/* One navigation system: the global bottom dock owns primary navigation. */
+.study-hub-shell{grid-template-columns:minmax(0,1fr);max-width:1240px}
+.study-hub-side{display:none}
