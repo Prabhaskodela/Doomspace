@@ -1174,19 +1174,27 @@ function summaryDetails(file) {
 function fileCard(file, full = false) {
   const archived = Boolean(file.archived_at);
   const image = file.mime.startsWith("image/") && !archived;
+  const extension = (file.name.split(".").pop() || "FILE").toUpperCase().slice(0, 5);
+  const isPdf = file.mime === "application/pdf" || extension === "PDF";
+  const isDocument = /doc|word|text|rtf|sheet|excel|presentation|powerpoint/i.test(file.mime) || /^(DOCX?|TXT|RTF|XLSX?|PPTX?)$/.test(extension);
+  const kindClass = image ? "is-image" : isPdf ? "is-pdf" : isDocument ? "is-document" : "is-generic";
   const details = full ? `${formatSize(file.size)} · ${nameOf(file.user_id)} · ${timeLabel(file.created_at)}` : formatSize(file.size);
   const note = el("small", { text: archived ? `${details} · archived to free up space` : details });
   const actions = el("div", { class: "file-actions" }, ...(archived ? [] : [
     el("button", { class: "btn small ghost", type: "button", onclick: () => openFile(file) }, "Open"),
     el("button", { class: "btn small", type: "button", onclick: () => summarize(file) }, file.summary ? "Summarize again" : "Summarize"),
   ]));
-  const card = el("div", { class: `file-card${full ? " full" : ""}${archived ? " is-archived" : ""}` },
-    archived ? el("span", { class: "file-icon", text: "📦", "aria-hidden": "true" })
-      : image ? el("img", { class: "file-thumb", alt: "", loading: "lazy" }) : el("span", { class: "file-icon", text: "PDF" }),
+  const previewNode = archived
+    ? el("span", { class: "file-icon", text: "SAVED", "aria-hidden": "true" })
+    : image
+      ? el("img", { class: "file-thumb", alt: file.name, loading: "lazy", role: "button", tabindex: "0", title: "Open image", onclick: () => openFile(file), onkeydown: (event) => { if (event.key === "Enter" || event.key === " ") openFile(file); } })
+      : el("span", { class: `file-icon ${kindClass}`, text: isPdf ? "PDF" : extension, "aria-hidden": "true" });
+  const card = el("div", { class: `file-card ${kindClass}${full ? " full" : ""}${archived ? " is-archived" : ""}` },
+    previewNode,
     el("div", { class: "file-info" }, el("strong", { text: file.name, title: file.name }), note),
     actions,
     file.summary ? summaryDetails(file) : null);
-  if (image) fileUrl(file).then((url) => { card.querySelector("img").src = url; }).catch(() => {});
+  if (image) fileUrl(file).then((url) => { const thumb = card.querySelector("img"); if (thumb) thumb.src = url; }).catch(() => {});
   if (archived) {
     backup.fileBlob(file.path).then((blob) => {
       if (!blob) return;
