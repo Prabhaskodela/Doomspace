@@ -60,7 +60,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Dancing+Script:wght@700&family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap">
   <link rel="stylesheet" href="app.css?v=20261230-nav-header-v22">
-  <link rel="stylesheet" href="premium.css?v=20261230-nav-header-v22">
+  <link rel="stylesheet" href="premium.css?v=20261230-nav-header-absolute-v23">
   <script src="vendor/supabase-2.117.3.min.js?v=20261102-logo-nav-cleanup"></script>
   <script type="module" src="app.js?v=20261230-spirit-canvas-v9"></script>
   <script>
@@ -70,7 +70,7 @@
       if (previous && !previous.scriptURL.endsWith("/sw.js")) {
         navigator.serviceWorker.addEventListener("controllerchange", () => location.reload(), { once: true });
       }
-      navigator.serviceWorker.register("./sw.js?v=88", { updateViaCache: "none" }).catch(() => {});
+      navigator.serviceWorker.register("./sw.js?v=90", { updateViaCache: "none" }).catch(() => {});
     }
   </script>
 </head>
