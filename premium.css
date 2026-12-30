@@ -5712,3 +5712,52 @@ body{
 #app :where(.message:not(.own) .msg-meta strong,.message .quote){
  color:#dfe2e8!important;border-color:#ffffff22!important;background:rgba(185,191,202,.08)!important;
 }
+
+
+/* Home refresh — vivid, balanced accents and reliable text hierarchy. */
+#app .ds-home-shortcuts-v2 .ds-home-section-head,
+#app .ds-home-recent-v2 .ds-home-section-head{
+  display:flex!important;flex-direction:column!important;align-items:flex-start!important;
+  justify-content:flex-start!important;gap:5px!important;margin:0 0 18px!important;
+}
+#app .ds-home-section-head>div{display:flex!important;flex-direction:column!important;align-items:flex-start!important;gap:5px!important;min-width:0}
+#app .ds-home-section-kicker{order:0!important;display:block!important;margin:0!important;color:#aeb8d2!important;font-size:10px!important;font-weight:800!important;letter-spacing:.16em!important;line-height:1.35!important}
+#app .ds-home-section-head h2{order:1!important;display:block!important;margin:0!important;color:#f7f7fb!important;font-size:22px!important;line-height:1.2!important;letter-spacing:-.035em!important}
+#app .ds-home-section-link{position:absolute;right:0;top:4px}
+#app .ds-home-shortcuts-v2 .ds-home-section-head,
+#app .ds-home-recent-v2 .ds-home-section-head{position:relative!important;padding-right:0!important}
+#app .ds-home-actions-v2{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important;margin-top:16px!important}
+#app .ds-home-action-v2{
+  display:grid!important;grid-template-columns:42px minmax(0,1fr)!important;grid-template-rows:auto auto!important;
+  align-items:center!important;gap:9px 11px!important;min-width:0!important;min-height:92px!important;
+  padding:13px!important;border:1px solid rgba(255,255,255,.12)!important;border-radius:17px!important;
+  background:linear-gradient(145deg,rgba(65,75,96,.46),rgba(33,37,47,.78))!important;
+  text-align:left!important;white-space:normal!important;overflow:hidden!important;
+  transition:transform .18s ease,border-color .18s ease,filter .18s ease!important;
+}
+#app .ds-home-action-v2:hover{transform:translateY(-2px)!important;border-color:rgba(220,226,255,.32)!important;filter:brightness(1.12)!important}
+#app .ds-home-action-icon{
+  grid-column:1!important;grid-row:1 / span 2!important;display:grid!important;place-items:center!important;
+  width:42px!important;height:42px!important;border:1px solid rgba(255,255,255,.2)!important;
+  border-radius:14px!important;color:#fff!important;font-size:19px!important;font-weight:650!important;
+  background:linear-gradient(145deg,#586b91,#35445f)!important;box-shadow:0 8px 18px rgba(0,0,0,.2)!important;
+}
+#app .ds-home-action-v2:nth-child(2) .ds-home-action-icon{background:linear-gradient(145deg,#8a6ca9,#55436f)!important}
+#app .ds-home-action-v2:nth-child(3) .ds-home-action-icon{background:linear-gradient(145deg,#b77c58,#76503e)!important}
+#app .ds-home-action-v2:nth-child(4) .ds-home-action-icon{background:linear-gradient(145deg,#657e9d,#3e526c)!important}
+#app .ds-home-action-copy{grid-column:2!important;grid-row:1 / span 2!important;display:flex!important;flex-direction:column!important;align-items:flex-start!important;justify-content:center!important;gap:5px!important;min-width:0!important}
+#app .ds-home-action-copy strong{display:block!important;color:#f7f7fb!important;font-size:13px!important;font-weight:750!important;line-height:1.25!important;white-space:normal!important}
+#app .ds-home-action-copy small{display:block!important;color:#c1c7d3!important;font-size:11px!important;line-height:1.4!important;white-space:normal!important}
+#app .ds-home-action-arrow{display:none!important}
+#app .ds-home-recent-v2{margin-top:16px!important}
+#app .ds-home-recent-v2 .study-hub-feed-item{padding:12px 0!important;border-top:1px solid rgba(255,255,255,.08)!important}
+#app .ds-home-recent-v2 .study-hub-feed-item:first-of-type{border-top:0!important}
+#app .ds-home-recent-v2 .ds-home-activity-meta{display:flex!important;flex-direction:column!important;align-items:flex-start!important;gap:3px!important}
+#app .ds-home-recent-v2 .ds-home-activity-meta strong{color:#f1f3f8!important;font-size:12px!important;line-height:1.35!important}
+#app .ds-home-recent-v2 .ds-home-activity-meta small{color:#aeb6c5!important;font-size:10px!important}
+#app .ds-home-recent-v2 .study-hub-feed-item p{color:#d0d4dd!important;font-size:12px!important;line-height:1.55!important}
+@media(max-width:620px){
+ #app .ds-home-actions-v2{grid-template-columns:1fr!important}
+ #app .ds-home-action-v2{min-height:76px!important}
+ #app .ds-home-section-head h2{font-size:20px!important}
+}
