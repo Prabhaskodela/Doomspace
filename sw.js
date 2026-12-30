@@ -14,7 +14,7 @@ self.addEventListener("activate", (event) => {
   event.waitUntil((async () => {
     // Remove old app caches so stale pages from either former entry point cannot take over.
     const oldCaches = (await caches.keys())
-      .filter((name) => /^(spirit|spirithub)-shell-/.test(name) && name !== CACHE_NAME);
+      .filter((name) => /^(?:spirit|spirithub|doomspace)-shell-/.test(name) && name !== CACHE_NAME);
     await Promise.all(oldCaches.map((name) => caches.delete(name)));
     await self.clients.claim();
   })());
