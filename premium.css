@@ -5190,3 +5190,48 @@ dialog input,dialog textarea,dialog select,
 @media (prefers-reduced-motion: reduce) {
   .global-bottom-item { transition: none; }
 }
+
+
+/* Workbench and Knowledge: practical, searchable personal systems. */
+.ds-workbench-toolbar,.ds-knowledge-tools{display:flex;align-items:center;gap:10px;margin:0 0 12px;flex-wrap:wrap}
+.ds-workbench-toolbar .study-hub-search,.ds-knowledge-tools .study-hub-search{flex:1 1 260px;margin:0}
+.ds-workbench-filter{min-width:130px;padding:11px 12px;border:1px solid #a9bea02a;border-radius:9px;background:#0e1711;color:#e4ece1;font-size:12px}
+.ds-workbench-form{grid-template-columns:minmax(0,1.5fr) minmax(120px,.9fr) minmax(130px,.7fr) auto auto}
+.ds-workbench-summary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:0 0 12px}
+.ds-workbench-metric{display:flex;align-items:baseline;gap:8px;padding:12px 14px;border:1px solid #a9bea020;border-radius:12px;background:#a9bea008}
+.ds-workbench-metric strong{font-size:20px;color:#e3eddf}
+.ds-workbench-metric span,.ds-knowledge-meta{font-size:11px;color:#98a693}
+.ds-workbench-list{display:grid;gap:4px}
+.ds-workbench-task{grid-template-columns:18px minmax(0,1fr) auto}
+.ds-workbench-task-actions{display:flex;gap:5px}
+.ds-knowledge-form{grid-template-columns:repeat(3,minmax(0,1fr))}
+.ds-knowledge-form textarea{grid-column:1/-1}
+.ds-knowledge-form button{justify-self:start}
+.ds-knowledge-tools{margin-top:12px}
+.ds-knowledge-tools .study-hub-text-button{white-space:nowrap}
+.ds-knowledge-meta{margin:0 0 10px}
+.ds-knowledge-card{display:flex;flex-direction:column;min-width:0}
+.ds-knowledge-card .study-hub-note-body{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:7;overflow:hidden}
+.ds-knowledge-collection{margin:7px 0 0;color:#a9bea0;font-size:10px}
+.ds-knowledge-tags{display:flex;flex-wrap:wrap;gap:5px;margin:4px 0 10px}
+.ds-knowledge-tag{padding:4px 7px;border:1px solid #a9bea020;border-radius:6px;background:#a9bea00b;color:#aebfa7;font-size:9px}
+.ds-knowledge-foot{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:auto;padding-top:10px;border-top:1px solid #ffffff0c}
+.ds-knowledge-foot>small{color:#829080;font-size:9px;white-space:nowrap}
+.ds-knowledge-foot .study-hub-note-actions{flex-wrap:wrap;justify-content:flex-end;gap:9px;padding:0;border:0}
+@media(max-width:760px){
+ .ds-workbench-form,.ds-knowledge-form{grid-template-columns:1fr 1fr}
+ .ds-workbench-form>input:first-child,.ds-knowledge-form>textarea{grid-column:1/-1}
+ .ds-workbench-form button,.ds-knowledge-form button{width:100%}
+ .ds-workbench-toolbar,.ds-knowledge-tools{align-items:stretch}
+ .ds-workbench-filter{flex:1}
+ .ds-knowledge-foot{align-items:flex-start;flex-direction:column}
+ .ds-knowledge-foot .study-hub-note-actions{justify-content:flex-start}
+}
+@media(max-width:460px){
+ .ds-workbench-form,.ds-knowledge-form{grid-template-columns:1fr}
+ .ds-workbench-form>* ,.ds-knowledge-form>*{grid-column:1/-1}
+ .ds-workbench-summary{gap:6px}
+ .ds-workbench-metric{padding:9px;gap:4px;flex-direction:column}
+ .ds-workbench-metric strong{font-size:17px}
+ .ds-knowledge-notes-grid{grid-template-columns:1fr}
+}
