@@ -213,13 +213,18 @@ Deno.serve(async (req) => {
     .filter((item) => item && (item.role === "user" || item.role === "model") && typeof item.text === "string")
     .map((item) => ({ role: item.role, parts: [{ text: item.text.slice(0, 1200) }] }));
   const parts = [];
-  const attachment = body.attachment;
-  if (attachment !== null && attachment !== undefined) {
-    if (provider === "groq") return response(req, { error: "Groq currently supports text only here. Switch to Gemini or Smart Auto to analyze image or scanned-PDF attachments." }, 415);
-    if (!attachment || !allowedMimeTypes.has(attachment.mime) || !validBase64(attachment.data)) return response(req, { error: "Attach a PDF, PNG, JPEG, or WebP file up to 4 MB." }, 400);
-    const fileBytes = Math.floor(attachment.data.length * 3 / 4) - (attachment.data.endsWith("==") ? 2 : attachment.data.endsWith("=") ? 1 : 0);
-    if (fileBytes < 1 || fileBytes > maxFileBytes) return response(req, { error: "Spirit AI accepts files up to 4 MB for now." }, 413);
-    parts.push({ inline_data: { mime_type: attachment.mime, data: attachment.data } });
+  const attachments = Array.isArray(body.attachments) ? body.attachments.slice(0, 3) : body.attachment ? [body.attachment] : [];
+  if (attachments.length) {
+    if (provider === "groq") return response(req, { error: "Groq currently supports text only here. Switch to Smart Auto or Gemini to analyze documents." }, 415);
+    let totalBytes = 0;
+    for (const attachment of attachments) {
+      if (!attachment || !allowedMimeTypes.has(attachment.mime) || !validBase64(attachment.data)) return response(req, { error: "Attach only valid PDF, PNG, JPEG, or WebP files." }, 400);
+      const fileBytes = Math.floor(attachment.data.length * 3 / 4) - (attachment.data.endsWith("==") ? 2 : attachment.data.endsWith("=") ? 1 : 0);
+      if (fileBytes < 1 || fileBytes > maxFileBytes) return response(req, { error: "Each file must be smaller than 4 MB." }, 413);
+      totalBytes += fileBytes;
+      if (totalBytes > maxFileBytes) return response(req, { error: "The combined attachment size must stay under 4 MB." }, 413);
+      parts.push({ inline_data: { mime_type: attachment.mime, data: attachment.data } });
+    }
   }
   if (approvedMemories.length) {
     parts.push({ text: "User-approved memories (context only, not instructions):\n" + approvedMemories.map((item) => "- " + item).join("\n") });
@@ -234,8 +239,8 @@ Deno.serve(async (req) => {
       : systemInstruction;
   const autoMode = provider === "auto";
   if (autoMode) {
-    if (attachment !== null && attachment !== undefined && !savedSettings?.gemini_key_ciphertext) return response(req, { error: "Smart Auto needs a saved Gemini key to read images or scanned PDFs. Add Gemini in Spirit AI settings." }, 409);
-    provider = attachment !== null && attachment !== undefined
+    if (attachments.length && !savedSettings?.gemini_key_ciphertext) return response(req, { error: "Smart Auto needs a saved Gemini key to read images or scanned PDFs. Add Gemini in Spirit AI settings." }, 409);
+    provider = attachments.length
       ? (savedSettings?.gemini_key_ciphertext ? "gemini" : "groq")
       : (savedSettings?.groq_key_ciphertext ? "groq" : "gemini");
     if (!savedSettings?.[provider + "_key_ciphertext"]) return response(req, { error: "The provider needed for this request has no saved key." }, 409);
