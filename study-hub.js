@@ -1,4 +1,4 @@
-// Private Doomspace study hub: planner, weekly timetable and notes are stored per user and workspace on this device.
+// Private Doomspace personal workspace: planner, weekly timetable, agenda and notes use a local cache with private cloud sync.
 const days=["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"];
 const hours=Array.from({length:13},(_,i)=>i+8);
 const node=(tag,cls,text)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(text!==undefined)n.textContent=text;return n;};
