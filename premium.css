@@ -9761,3 +9761,36 @@ html,body{
   grid-column:2!important;
   grid-row:2!important;
 }
+
+/* FINAL SIDEBAR HEADER FIX:
+   Position the brand header across the entire nav shell, independent of
+   conflicting legacy grid-column rules that left the rail's header cell empty. */
+#app.app>#nav.nav{
+  position:relative!important;
+  display:grid!important;
+  grid-template-columns:66px minmax(0,1fr)!important;
+  grid-template-rows:68px minmax(0,1fr)!important;
+}
+#app.app>#nav.nav>.nav-brand{
+  position:absolute!important;
+  top:0!important;left:0!important;right:0!important;
+  grid-column:auto!important;grid-row:auto!important;
+  display:flex!important;
+  width:100%!important;min-width:0!important;max-width:none!important;
+  height:68px!important;min-height:68px!important;max-height:68px!important;
+  margin:0!important;padding:0 18px!important;
+  box-sizing:border-box!important;
+  background:#151518!important;
+  border-bottom:1px solid #ffffff14!important;
+  z-index:20!important;
+}
+#app.app>#nav.nav>.rail{
+  grid-column:1!important;grid-row:1 / -1!important;
+  padding-top:80px!important;
+  box-sizing:border-box!important;
+}
+#app.app>#nav.nav>.sidebar{
+  grid-column:2!important;grid-row:1 / -1!important;
+  padding-top:68px!important;
+  box-sizing:border-box!important;
+}
