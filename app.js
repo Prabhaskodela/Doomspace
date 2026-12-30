@@ -4119,21 +4119,21 @@ function openCommandPalette() {
     const key = "doomspace:study-hub:" + state.user.id + ":" + state.workspace.id;
     const saved = JSON.parse(localStorage.getItem(key) || "{}") || {};
     for (const task of (Array.isArray(saved.tasks) ? saved.tasks : [])) {
-      commands.push([task.title || "Untitled task", "Workbench · " + (task.subject || "Task") + (task.done ? " · completed" : ""), "✓", () => openStudyHub("planner")]);
+      commands.push([task.title || "Untitled task", "Workbench · " + (task.subject || "Task") + (task.done ? " · completed" : ""), "✓", () => openStudyHub("planner"), [task.title, task.subject].join(" ")]);
     }
     for (const note of (Array.isArray(saved.notes) ? saved.notes : [])) {
-      commands.push([note.title || "Untitled note", "Knowledge · " + (note.collection || note.type || "Note"), "▤", () => openStudyHub("notes")]);
+      commands.push([note.title || "Untitled note", "Knowledge · " + (note.subject || note.kind || "Note"), "▤", () => openStudyHub("notes"), [note.title, note.subject, note.body, (note.tags || []).join(" ")].join(" ")]);
     }
   } catch (error) { console.warn("Local search index unavailable:", error); }
   for (const message of state.messages.slice(-80)) {
     const channel = state.channel?.name || "Current conversation";
-    commands.push([String(message.content || "").slice(0, 100) || "Message", "Message · " + channel, "↗", () => openChannel(message.channel_id || state.channel?.id)]);
+    commands.push([String(message.content || "").slice(0, 100) || "Message", "Message · " + channel, "↗", () => openChannel(message.channel_id || state.channel?.id), message.content || ""]);
   }
-  for (const file of state.files) commands.push([file.name, "File · " + formatSize(file.size), "▧", () => openFile(file)]);
+  for (const file of state.files) commands.push([file.name, "File · " + formatSize(file.size), "▧", () => openFile(file), file.name]);
   const draw = () => {
     const query = input.value.trim().toLocaleLowerCase();
     const matches = (query
-      ? commands.filter(([label, hint]) => (label + " " + hint).toLocaleLowerCase().includes(query))
+      ? commands.filter(([label, hint, , , searchable]) => (label + " " + hint + " " + (searchable || "")).toLocaleLowerCase().includes(query))
       : commands.slice(0, 12)).slice(0, 12);
     results.replaceChildren(...matches.map(([label, hint, mark, run]) => el("button", {
       class: "command-palette-item", type: "button", onclick: () => { dialog.close(); run(); },
