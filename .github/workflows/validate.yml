@@ -19,7 +19,7 @@ jobs:
           node-version: 22
       - name: Check website JavaScript syntax
         run: |
-          for file in app.js gemini.js backup.js spirit-ai.js config.js; do
+          for file in app.js gemini.js backup.js spirit-ai.js config.js pet.js study-hub.js; do
             node --input-type=module --check < "$file"
           done
       - name: Check Spirit AI edge function syntax
