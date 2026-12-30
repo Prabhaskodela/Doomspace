@@ -3816,11 +3816,18 @@ function renderSpiritAiView() {
       fileInput.value = "";
       sendSpiritAi(prompt, files);
     },
-  }, fileLabel, input, el("button", {
-    class: "send",
-    type: "submit",
-    "aria-label": "Ask Spirit AI",
-  }, "↗"));
+  },
+    el("div", { class: "spirit-ai-compose-line" }, input),
+    el("div", { class: "spirit-ai-compose-tools" },
+      el("div", { class: "spirit-ai-compose-left" },
+        el("span", { class: "spirit-ai-compose-hint", text: "＋ Add context" }),
+        fileLabel),
+      el("button", {
+        class: "send spirit-ai-send",
+        type: "submit",
+        "aria-label": "Send message",
+        title: "Send message",
+      }, "↗")));
   $("spirit-ai-view").replaceChildren(
     el("div", { class: "ai-thread spirit-ai-thread", id: "spirit-ai-thread" }),
     el("div", { class: "spirit-ai-composer-wrap" }, fileRow, form));
@@ -3834,20 +3841,19 @@ function renderSpiritAiThread() {
   const thread = spiritAiThreadFor(workspace.id);
   if (!thread.length) {
     const suggestions = [
-      ["Think with me", "Help me break down a difficult problem and find a clear next step."],
-      ["Research", "Research this topic, compare reliable viewpoints and summarize the key findings."],
-      ["Write", "Help me turn a rough idea into a clear, polished piece of writing."],
-      ["Build", "Help me plan and implement a feature, including the technical steps."],
+      ["Make a plan", "Turn my goals into a practical plan with clear next steps."],
+      ["Research a topic", "Research this topic and explain the most useful findings."],
+      ["Write something", "Help me write, edit or improve a piece of content."],
     ];
     const welcome = el("section", { class: "spirit-ai-welcome" },
-      el("span", { class: "spirit-ai-welcome-mark", text: "✦" }),
-      el("p", { class: "spirit-ai-welcome-kicker", text: "YOUR PERSONAL INTELLIGENCE LAYER" }),
-      el("h2", { text: "What are we thinking through?" }),
-      el("p", { class: "spirit-ai-welcome-copy", text: "Bring a question, a document or an unfinished idea. Doomspace AI can help you reason, research, write and build." }),
+      el("span", { class: "spirit-ai-welcome-mark", "aria-hidden": "true", text: "✦" }),
+      el("p", { class: "spirit-ai-welcome-kicker", text: "WELCOME TO DOOMSPACE AI" }),
+      el("h2", { text: "How can I assist you?" }),
+      el("p", { class: "spirit-ai-welcome-copy", text: "Ask anything, explore an idea, or get help moving your work forward." }),
       el("div", { class: "spirit-ai-suggestions" }, ...suggestions.map(([label, prompt]) => el("button", {
         class: "spirit-ai-suggestion", type: "button",
         onclick: () => { const field = $("spirit-ai-input"); if (field) { field.value = prompt; field.focus(); } },
-      }, el("strong", { text: label }), el("span", { text: prompt })))));
+      }, el("strong", { text: label }), el("span", { text: prompt }), el("span", { class: "spirit-ai-suggestion-icon", "aria-hidden": "true", text: "↗" })))));
     box.replaceChildren(welcome);
     return;
   }
