@@ -5349,3 +5349,18 @@ body{background-image:radial-gradient(ellipse at 50% -24%,#85879b16,transparent 
 .ds-home-action{border-color:#ffffff17!important;background:#ffffff06!important;color:#e9e9ef!important}.ds-home-action:hover{border-color:#c4c5d04d!important;background:#ffffff0c!important}
 .ds-home-action span{background:#c4c5d015!important;color:#d5d6df!important}.ds-home-recent .study-hub-feed-item{border-top-color:#ffffff12!important}.ds-home-pin{color:#d9dae3!important}
 @media(max-width:760px){.ds-home-hero{min-height:0;padding:25px 19px!important;border-radius:22px!important}.ds-home-top{margin-bottom:34px!important}.ds-home-live{display:inline-flex!important;font-size:8px!important}.ds-home-hero h1{font-size:clamp(36px,11vw,52px)!important}.ds-home-briefing{align-items:flex-start;flex-direction:column;gap:6px}.ds-capture{margin-top:17px!important}.ds-capture button{min-width:0!important;padding-inline:12px!important}.ds-home-stats{gap:8px!important}.ds-home-stat{min-height:90px;padding:14px!important}.ds-home-grid{grid-template-columns:1fr!important}.ds-home-panel{padding:17px!important}}
+
+/* Header search — quiet circular icon button. */
+.command-palette-toggle{
+  display:inline-grid!important;place-items:center!important;flex:0 0 38px!important;
+  width:38px!important;height:38px!important;min-width:38px!important;padding:0!important;
+  border:1px solid #ffffff1c!important;border-radius:50%!important;
+  background:linear-gradient(145deg,#20222b,#14151b)!important;
+  color:#d8d9e3!important;box-shadow:inset 0 1px #ffffff0a,0 4px 14px #0005!important;
+  font-size:0!important;line-height:0!important;
+  transition:background .18s ease,border-color .18s ease,transform .18s ease!important;
+}
+.command-palette-toggle:hover{background:#292b36!important;border-color:#c4c5d05c!important;transform:translateY(-1px)}
+.command-palette-toggle:active{transform:scale(.96)}
+.command-palette-toggle .search-trigger-icon{width:18px!important;height:18px!important;fill:none!important;stroke:currentColor!important;stroke-width:1.8!important;stroke-linecap:round!important;stroke-linejoin:round!important}
+@media(max-width:560px){.command-palette-toggle{flex-basis:36px!important;width:36px!important;height:36px!important;min-width:36px!important}}
