@@ -4158,28 +4158,34 @@ function positionNavigationPopup(menu, trigger, placement) {
   if (!menu || !trigger || menu.hidden) return;
   const viewportWidth = document.documentElement.clientWidth;
   const viewportHeight = window.innerHeight;
-  const width = Math.min(320, Math.max(220, viewportWidth - 24));
+  const margin = 12;
+  const width = Math.min(320, Math.max(220, viewportWidth - margin * 2));
   menu.style.position = "fixed";
-  menu.style.zIndex = "1200";
-  menu.style.width = `min(320px, calc(100vw - 24px))`;
-  menu.style.maxHeight = `min(70dvh, ${Math.max(180, viewportHeight - 24)}px)`;
+  menu.style.zIndex = "2147483000";
+  menu.style.boxSizing = "border-box";
+  menu.style.width = `${width}px`;
+  menu.style.maxWidth = `calc(100vw - ${margin * 2}px)`;
+  menu.style.maxHeight = `${Math.max(160, viewportHeight - margin * 2)}px`;
+  menu.style.overflowX = "hidden";
   menu.style.overflowY = "auto";
-  menu.style.left = "0px";
-  menu.style.top = "0px";
+  menu.style.left = `${margin}px`;
+  menu.style.top = `${margin}px`;
   const rect = trigger.getBoundingClientRect();
-  const measured = menu.getBoundingClientRect();
-  const popupHeight = Math.min(measured.height || 240, viewportHeight - 24);
-  const maxLeft = Math.max(12, viewportWidth - width - 12);
-  const left = placement === "above"
-    ? Math.min(maxLeft, Math.max(12, rect.right - width))
-    : Math.min(maxLeft, Math.max(12, rect.left));
-  let top = placement === "above" ? rect.top - popupHeight - 8 : rect.bottom + 8;
-  if (top + popupHeight > viewportHeight - 12) top = rect.top - popupHeight - 8;
-  top = Math.min(Math.max(12, top), Math.max(12, viewportHeight - popupHeight - 12));
+  const measuredHeight = Math.min(menu.scrollHeight || menu.getBoundingClientRect().height || 240, viewportHeight - margin * 2);
+  const left = Math.min(Math.max(margin, rect.left), Math.max(margin, viewportWidth - width - margin));
+  const below = viewportHeight - rect.bottom - margin;
+  const above = rect.top - margin;
+  const preferAbove = placement === "above";
+  const useAbove = preferAbove ? (above >= Math.min(measuredHeight, 240) || above > below) : (below < Math.min(measuredHeight, 240) && above > below);
+  const available = Math.max(120, useAbove ? above - 8 : below - 8);
+  menu.style.maxHeight = `${Math.min(viewportHeight - margin * 2, available)}px`;
+  const popupHeight = Math.min(menu.scrollHeight || measuredHeight, available);
+  const top = useAbove
+    ? Math.max(margin, rect.top - popupHeight - 8)
+    : Math.min(viewportHeight - popupHeight - margin, rect.bottom + 8);
   menu.style.left = `${left}px`;
-  menu.style.top = `${top}px`;
+  menu.style.top = `${Math.max(margin, top)}px`;
 }
-
 function repositionNavigationPopups() {
   if (!$("ws-menu").hidden) positionNavigationPopup($("ws-menu"), $("workspace-channel-settings"), "below");
   if (!$("account-settings").hidden) positionNavigationPopup($("account-settings"), $("account-settings-toggle"), "above");
