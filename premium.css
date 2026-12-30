@@ -10112,3 +10112,120 @@ body > #account-settings .account-settings-item{
   #chat-view .message .file-info{flex:1 1 calc(100% - 80px)!important}
   #chat-view .message .file-actions{width:100%!important;margin-left:67px!important}
 }
+
+
+/* Premium account + workspace menus: warm charcoal surfaces with clear hierarchy. */
+body > #ws-menu,
+body > #account-settings{
+  position:fixed!important;
+  z-index:2147483000!important;
+  width:min(320px,calc(100vw - 24px))!important;
+  max-width:calc(100vw - 24px)!important;
+  box-sizing:border-box!important;
+  padding:9px!important;
+  border:1px solid #80624d!important;
+  border-radius:17px!important;
+  background:linear-gradient(155deg,#292527 0%,#201d1e 100%)!important;
+  color:#f2eeee!important;
+  box-shadow:0 22px 65px #000b,0 0 0 1px #c7a46b12!important;
+  backdrop-filter:blur(18px);
+}
+body > #ws-menu{
+  display:grid!important;
+  gap:5px!important;
+}
+body > #account-settings{
+  display:grid!important;
+  gap:5px!important;
+}
+body > #ws-menu[hidden],
+body > #account-settings[hidden]{display:none!important}
+body > #account-settings .account-settings-heading{
+  margin:5px 9px 8px!important;
+  color:#c7a46b!important;
+  font-size:10px!important;
+  font-weight:750!important;
+  letter-spacing:.16em!important;
+}
+body > #account-settings .account-settings-item,
+body > #ws-menu .ws-menu-item{
+  display:grid!important;
+  grid-template-columns:38px minmax(0,1fr) 16px!important;
+  align-items:center!important;
+  gap:11px!important;
+  width:100%!important;
+  min-height:58px!important;
+  padding:9px 10px!important;
+  border:1px solid transparent!important;
+  border-radius:12px!important;
+  background:transparent!important;
+  color:#eee9e7!important;
+  text-align:left!important;
+  transition:background .16s ease,border-color .16s ease,transform .16s ease!important;
+}
+body > #account-settings .account-settings-item:hover,
+body > #ws-menu .ws-menu-item:hover{
+  border-color:#a77b454d!important;
+  background:#49352f!important;
+  transform:translateX(2px);
+}
+body > #account-settings .account-settings-icon,
+body > #ws-menu .ws-action-icon{
+  display:grid!important;
+  width:36px!important;height:36px!important;
+  place-items:center!important;
+  border:1px solid #a77b454d!important;
+  border-radius:11px!important;
+  background:#49352f!important;
+  color:#d4ad79!important;
+}
+body > #account-settings .account-settings-item strong,
+body > #ws-menu .ws-menu-item span:last-child{
+  color:#f2eeee!important;
+  font-size:13px!important;
+  font-weight:650!important;
+}
+body > #account-settings .account-settings-item small{
+  margin-top:3px!important;
+  color:#aaa0a0!important;
+  font-size:11px!important;
+  line-height:1.35!important;
+  white-space:normal!important;
+}
+body > #account-settings .account-settings-chevron{stroke:#a99a8c!important}
+body > #account-settings .account-settings-divider{
+  height:1px!important;
+  margin:5px 7px!important;
+  background:#80624d66!important;
+}
+body > #account-settings .account-settings-item.is-danger{
+  color:#e8a6a4!important;
+}
+body > #account-settings .account-settings-item.is-danger .account-settings-icon{
+  border-color:#a85c5c55!important;
+  background:#4a292b!important;
+  color:#e8a6a4!important;
+}
+body > #account-settings .account-settings-item.is-danger:hover{
+  background:#48282a!important;
+}
+body > #ws-menu .ws-menu-workspace{
+  display:grid!important;
+  grid-template-columns:minmax(0,1fr) auto!important;
+  gap:4px 8px!important;
+  padding:12px!important;
+  margin-bottom:3px!important;
+  border:1px solid #80624d55!important;
+  border-radius:12px!important;
+  background:#302829!important;
+  color:#f2eeee!important;
+}
+body > #ws-menu .ws-menu-workspace small{
+  color:#b5a8a3!important;
+}
+@media(max-width:760px){
+  body > #ws-menu,body > #account-settings{
+    width:min(320px,calc(100vw - 24px))!important;
+    max-height:calc(100dvh - 24px)!important;
+  }
+}
