@@ -5453,3 +5453,118 @@ body{background-image:radial-gradient(ellipse at 50% -24%,#85879b16,transparent 
 .ds-home-action-v2,.ds-home-pin{color:#ededf3!important}
 .ds-home-action-v2 .ds-home-action-copy strong{color:#f1f1f5!important}
 .ds-home-action-v2 .ds-home-action-copy small{color:#aeb0bc!important}
+
+
+/* Doomspace graphite system — unified tokens and calm contrast. */
+:root{
+  color-scheme:dark;
+  --bg:#101114;--rail:#121318;--side:#17191f;--main:#14161b;--raised:#1d2027;
+  --line:#ffffff16;--text:#f1f2f5;--muted:#a5a8b2;--subtle:#777b87;
+  --pink:#c9cbd4;--violet:#aeb3c2;--mint:#b8bdc9;--amber:#c8cbd4;
+  --danger:#e19a9a;--shadow:0 24px 70px #0009;
+}
+html,body{background:#101114;color:#f1f2f5}
+a{color:#d4d6df}
+:focus-visible{outline:2px solid #c5c9d4!important;outline-offset:3px}
+button,input,textarea,select{accent-color:#c5c9d4}
+input,textarea,select{background-color:#171a20;color:#f1f2f5;border-color:#ffffff20}
+input::placeholder,textarea::placeholder{color:#858a96}
+button:disabled{opacity:.48;cursor:not-allowed}
+.main,.nav,.members,.channel-header{background-color:#14161b}
+.nav,.members{border-color:#ffffff12}
+.channel-header{border-bottom-color:#ffffff12}
+.btn.primary,.send,.study-hub-primary{
+  background:linear-gradient(145deg,#e3e5eb,#b9bdc8)!important;
+  border:1px solid #f1f2f5!important;color:#14161b!important;
+  box-shadow:0 7px 22px #0004!important;font-weight:700;
+}
+.btn.primary:hover,.send:hover,.study-hub-primary:hover{background:#f2f3f6!important;color:#101114!important}
+.btn:not(.primary):not(:disabled),.icon-btn,.tab,.rail-btn,.channel,.memories-link,.spirit-ai-link{
+  color:#d9dbe2;
+}
+.btn:not(.primary):hover,.icon-btn:hover,.tab:hover,.rail-btn:hover,.channel:hover,
+.memories-link:hover,.spirit-ai-link:hover{background:#ffffff0d;color:#fff;border-color:#ffffff28}
+.memories-link.is-active,.spirit-ai-link.is-active{background:#ffffff12!important;border-color:#ffffff24!important;color:#fff!important}
+.spirit-ai-link{background:#ffffff07!important;border:1px solid #ffffff14!important}
+.spirit-ai-link>span{background:#ffffff0d!important;border-color:#ffffff20!important;color:#e2e4eb!important}
+.spirit-ai-primary-tag,.ask-ai-provider-dot,.spirit-ai-welcome-mark{color:#d9dce5!important}
+.spirit-ai-primary-tag{background:#ffffff0b!important;border-color:#ffffff20!important}
+.channel-header,.study-hub-heading,.study-hub-card,.study-hub-view,.study-hub{color:#f1f2f5}
+.study-hub-card,.ds-home-panel,.ds-home-stat-v2,.ds-home-signal{
+  background:linear-gradient(145deg,#1d2027,#17191f)!important;
+  border-color:#ffffff16!important;box-shadow:0 16px 40px #0003;
+}
+.ds-home-hero-v2{
+  background:radial-gradient(ellipse at 82% 0%,#62697725,transparent 42%),
+    linear-gradient(135deg,#242730 0%,#17191f 58%,#121419 100%)!important;
+  border:1px solid #ffffff1c!important;
+}
+.ds-home-kicker,.ds-home-overline,.ds-home-section-kicker{color:#bfc3ce!important}
+.ds-home-date,.ds-home-signal small,.ds-home-action-v2 .ds-home-action-copy small{color:#a4a8b3!important}
+.ds-home-intro h1,.ds-home-intro p,.ds-home-signal strong{color:#f3f4f7!important}
+.ds-home-metric-mark,.ds-home-task-index,.ds-home-signal-mark{color:#cbd0dc!important}
+.ds-home-action-v2,.ds-home-pin,.ds-home-section-link{
+  background:#ffffff08!important;border-color:#ffffff18!important;color:#f0f1f5!important;
+}
+.ds-home-action-v2:hover,.ds-home-pin:hover,.ds-home-section-link:hover{background:#ffffff12!important}
+.ds-home-customize-bar{display:flex;justify-content:flex-end;margin:0 0 12px}
+.ds-home-customize-button{
+  min-height:36px;padding:7px 12px;border:1px solid #ffffff20;border-radius:999px;
+  background:#1c1f26;color:#dfe1e8;font-size:12px;font-weight:650;
+}
+.ds-home-customize-panel{
+  display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;margin-top:8px;padding:12px 14px;
+  border:1px solid #ffffff1b;border-radius:14px;background:#1a1d24;
+}
+.ds-home-customize-option{display:inline-flex;align-items:center;gap:7px;color:#d5d7df;font-size:12px;cursor:pointer}
+.ds-home-customize-option input{width:15px;height:15px;margin:0}
+.ds-home-customize-panel[hidden]{display:none!important}
+
+/* AI Assistant welcome, prompt starters and readable response surfaces. */
+.spirit-ai-thread{scrollbar-color:#454a56 transparent}
+.spirit-ai-welcome{
+  width:min(760px,100%);min-height:100%;margin:auto;padding:clamp(28px,6vw,72px) 20px;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;
+}
+.spirit-ai-welcome-mark{
+  width:58px;height:58px;display:grid;place-items:center;border-radius:20px;
+  border:1px solid #ffffff24;background:linear-gradient(145deg,#30343e,#1c1f26);
+  color:#f2f3f6!important;font-size:28px;box-shadow:0 18px 42px #0005;
+}
+.spirit-ai-welcome-kicker{margin:22px 0 8px;color:#aeb3bf;font-size:10px;font-weight:750;letter-spacing:.2em}
+.spirit-ai-welcome h2{margin:0;color:#f3f4f7;font:600 clamp(30px,5vw,46px)/1.08 "Space Grotesk",sans-serif;letter-spacing:-.045em}
+.spirit-ai-welcome-copy{max-width:520px;margin:14px auto 26px;color:#aeb2bd;font-size:14px;line-height:1.75}
+.spirit-ai-suggestions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;width:min(620px,100%);text-align:left}
+.spirit-ai-suggestion{
+  display:flex;flex-direction:column;gap:6px;min-height:92px;padding:14px 15px;
+  border:1px solid #ffffff1c!important;border-radius:14px;background:#1b1e25!important;
+  color:#e8eaf0!important;text-align:left;white-space:normal;
+}
+.spirit-ai-suggestion:hover{background:#252933!important;border-color:#ffffff38!important;transform:translateY(-1px)}
+.spirit-ai-suggestion strong{font-size:13px;color:#f4f5f8}
+.spirit-ai-suggestion span{font-size:11px;line-height:1.5;color:#aeb2bd}
+.spirit-ai-answer,.ask-msg.md{color:#e7e9ef}
+.spirit-ai-answer a,.ask-msg.md a{color:#d4d8e2;text-decoration:underline;text-underline-offset:3px}
+.spirit-ai-composer-wrap{border-top:1px solid #ffffff12;background:#14161beF}
+.spirit-ai-form{border:1px solid #ffffff20!important;background:#1b1e25!important;box-shadow:0 12px 34px #0005!important}
+.spirit-ai-form input{background:transparent!important;color:#f4f5f8!important}
+.spirit-ai-attach{background:#252933!important;color:#e5e7ed!important;border-color:#ffffff20!important}
+.spirit-ai-retry{background:#292d37!important;color:#f0f1f5!important;border:1px solid #ffffff20!important}
+
+/* Responsive and low-cost rendering refinements. */
+.ds-home-layout-v2,.ds-home-stats-v2,.ds-home-panel,.spirit-ai-welcome{contain:layout style}
+@media(max-width:640px){
+  .spirit-ai-welcome{padding:34px 14px;justify-content:flex-start}
+  .spirit-ai-welcome h2{font-size:32px}
+  .spirit-ai-suggestions{grid-template-columns:1fr}
+  .spirit-ai-suggestion{min-height:72px}
+  .ds-home-customize-bar{justify-content:stretch}
+  .ds-home-customize-button{width:100%}
+  .ds-home-customize-panel{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:380px){
+  .ds-home-customize-panel{grid-template-columns:1fr}
+}
+@media(prefers-reduced-motion:reduce){
+  .spirit-ai-suggestion{transform:none!important;transition:none!important}
+}
