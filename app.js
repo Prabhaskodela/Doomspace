@@ -3414,6 +3414,62 @@ function openSpiritAi() {
   void loadSpiritAiThread(state.workspace.id);
 }
 
+/* ---------- Private personal workspace cloud sync ---------- */
+const personalSyncTimers = new Map();
+function personalWorkspaceKey(workspaceId, userId = state.user?.id) { return "doomspace:study-hub:" + userId + ":" + workspaceId; }
+function mergePersonalWorkspaceData(localData = {}, cloudData = {}) {
+  const merged = { tasks: [], notes: [], events: [], timetable: {}, deleted: { tasks: [], notes: [], events: [] }, timetableUpdatedAt: 0 };
+  for (const kind of ["tasks", "notes", "events"]) {
+    const tombstones = new Map();
+    for (const item of [...(Array.isArray(localData.deleted?.[kind]) ? localData.deleted[kind] : []), ...(Array.isArray(cloudData.deleted?.[kind]) ? cloudData.deleted[kind] : [])]) {
+      if (item?.id) tombstones.set(item.id, Math.max(tombstones.get(item.id) || 0, Number(item.deletedAt) || 0));
+    }
+    merged.deleted[kind] = [...tombstones].map(([id, deletedAt]) => ({ id, deletedAt })).slice(-2000);
+    const items = new Map();
+    for (const item of [...(Array.isArray(cloudData[kind]) ? cloudData[kind] : []), ...(Array.isArray(localData[kind]) ? localData[kind] : [])]) {
+      if (!item?.id) continue;
+      const stamp = Number(item.updatedAt || item.updated || item.completedAt || item.createdAt) || 0;
+      const previous = items.get(item.id);
+      if (!previous || stamp >= previous.stamp) items.set(item.id, { item, stamp });
+    }
+    merged[kind] = [...items].filter(([id, row]) => (tombstones.get(id) || 0) < row.stamp).map(([, row]) => row.item);
+  }
+  const lt = Number(localData.timetableUpdatedAt) || 0, ct = Number(cloudData.timetableUpdatedAt) || 0;
+  merged.timetable = lt >= ct ? (localData.timetable || {}) : (cloudData.timetable || {});
+  merged.timetableUpdatedAt = Math.max(lt, ct);
+  return merged;
+}
+function queuePersonalWorkspaceSync(workspaceId, snapshot) {
+  if (!state.user?.id || !workspaceId) return;
+  const userId = state.user.id;
+  clearTimeout(personalSyncTimers.get(workspaceId));
+  const timer = setTimeout(async () => {
+    try {
+      const { data: remote, error: readError } = await supabase.from("doomspace_personal_data").select("data")
+        .eq("user_id", userId).eq("workspace_id", workspaceId).maybeSingle();
+      if (readError) throw readError;
+      const merged = mergePersonalWorkspaceData(snapshot, remote?.data || {});
+      const { error } = await supabase.from("doomspace_personal_data").upsert({
+        user_id: userId, workspace_id: workspaceId, data: merged, updated_at: new Date().toISOString(),
+      }, { onConflict: "user_id,workspace_id" });
+      if (error) throw error;
+      localStorage.setItem(personalWorkspaceKey(workspaceId, userId), JSON.stringify(merged));
+    } catch (error) { console.warn("Doomspace personal data cloud sync failed:", error?.message || error); }
+  }, 900);
+  personalSyncTimers.set(workspaceId, timer);
+}
+async function loadPersonalWorkspaceData(workspaceId) {
+  const userId = state.user.id, key = personalWorkspaceKey(workspaceId, userId);
+  let localData = {};
+  try { localData = JSON.parse(localStorage.getItem(key) || "{}") || {}; } catch {}
+  const { data: remote, error } = await supabase.from("doomspace_personal_data").select("data,updated_at")
+    .eq("user_id", userId).eq("workspace_id", workspaceId).maybeSingle();
+  if (error) throw error;
+  const merged = mergePersonalWorkspaceData(localData, remote?.data || {});
+  localStorage.setItem(key, JSON.stringify(merged));
+  return { data: merged, needsUpload: !remote || JSON.stringify(merged) !== JSON.stringify(remote.data || {}) };
+}
+
 async function openStudyHub(page = "overview") {
   if (!state.workspace || !state.user) return;
   unsubscribe();
@@ -3429,20 +3485,22 @@ async function openStudyHub(page = "overview") {
   renderHeader();
   refreshStorage();
   const channels = orderedChannels();
+  let cloudSnapshot = null;
+  try { cloudSnapshot = await loadPersonalWorkspaceData(workspaceId); }
+  catch (error) { console.warn("Using local Doomspace data; cloud sync could not load:", error?.message || error); toast("Personal data is available on this device; cloud sync is temporarily unavailable."); }
+  if (state.workspace?.id !== workspaceId || state.view !== "study-hub") return;
   const renderHub = (activity = [], resources = []) => {
     if (state.workspace?.id !== workspaceId || state.view !== "study-hub") return;
     panel.replaceChildren(renderStudyHub({
-      workspace: state.workspace,
-      user: state.user,
-      initialPage: state.hubPage,
+      workspace: state.workspace, user: state.user, initialPage: state.hubPage,
       onOpenMemories: openMemories,
-      channels,
-      activityItems: activity,
-      resourceItems: resources,
+      onDataChange: (snapshot) => queuePersonalWorkspaceSync(workspaceId, snapshot),
+      channels, activityItems: activity, resourceItems: resources,
       onOpenChannel: (id) => { void openChannel(id); },
     }));
   };
   renderHub();
+  if (cloudSnapshot?.needsUpload) queuePersonalWorkspaceSync(workspaceId, cloudSnapshot.data);
   const ids = channels.map((channel) => channel.id);
   if (!ids.length) return;
   try {
