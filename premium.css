@@ -9852,3 +9852,54 @@ html,body{
     min-height:0!important;
   }
 }
+
+
+/* Navigation popups live at the document root and are anchored to their own triggers.
+   This avoids clipping by the fixed-width navigation grid and keeps the active popup
+   above the app shell without competing with native modal dialogs. */
+body > #ws-menu,
+body > #account-settings{
+  position:fixed!important;
+  z-index:1200!important;
+  box-sizing:border-box!important;
+  width:min(320px,calc(100vw - 24px))!important;
+  max-width:calc(100vw - 24px)!important;
+  max-height:min(70dvh,calc(100dvh - 24px))!important;
+  overflow-x:hidden!important;
+  overflow-y:auto!important;
+  overscroll-behavior:contain!important;
+}
+body > #ws-menu{
+  display:grid!important;
+  gap:3px!important;
+  padding:8px!important;
+  border-radius:13px!important;
+}
+body > #account-settings{
+  display:grid!important;
+  gap:4px!important;
+  padding:9px!important;
+  border-radius:14px!important;
+}
+body > #account-settings[hidden],
+body > #ws-menu[hidden]{display:none!important}
+body > #account-settings .account-settings-heading{
+  margin:3px 8px 5px!important;
+}
+body > #account-settings .account-settings-item{
+  display:flex!important;
+  align-items:center!important;
+  width:100%!important;
+  min-width:0!important;
+  gap:10px!important;
+  box-sizing:border-box!important;
+  padding:10px!important;
+  text-align:left!important;
+}
+@media(max-width:760px){
+  body > #ws-menu,
+  body > #account-settings{
+    width:min(320px,calc(100vw - 24px))!important;
+    max-height:calc(100dvh - 24px)!important;
+  }
+}
