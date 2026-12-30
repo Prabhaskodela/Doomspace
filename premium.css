@@ -10505,41 +10505,35 @@ body>#ws-menu button:hover,body>#account-settings button:hover{
 }
 body>#account-settings .account-settings-heading{color:#C7A46B!important}
 
-/* Unified sidebar controls: Spirit AI bronze base and light-pink hover glow. */
-#app .sidebar .spirit-ai-link,
-#app .sidebar .memories-link,
-#app .sidebar .channel,
-#app .sidebar .add-semester,
-#app .sidebar .category-head .row-actions button,
-#app .sidebar .channel .row-actions button,
+/* Entire sidebar: charcoal and bronze only, including hover and focus states. */
+#app .sidebar .spirit-ai-link,#app .sidebar .memories-link,#app .sidebar .channel,
+#app .sidebar .add-semester,#app .sidebar .category-head button,
+#app .sidebar .channel-tree button,#app .sidebar .sidebar-section button,
+#app .sidebar .sidebar-actions button,#app .sidebar .sidebar-footer button,
+#app .sidebar .category-head .row-actions button,#app .sidebar .channel .row-actions button,
 #app .rail .rail-btn{
-  background:#49352F!important;border:1px solid #695044!important;color:#F2F0EE!important;
-  border-radius:11px!important;transition:background .18s ease,border-color .18s ease,color .18s ease,box-shadow .18s ease,transform .18s ease!important;
+  background:#49352F!important;background-image:none!important;
+  border:1px solid #695044!important;border-radius:11px!important;color:#F2F0EE!important;
+  box-shadow:none!important;
+  transition:background .18s ease,border-color .18s ease,color .18s ease,box-shadow .18s ease,transform .18s ease!important;
 }
-#app .sidebar .channel{background:#49352F!important}
-#app .sidebar .channel-link{background:transparent!important;color:inherit!important;border:0!important}
-#app .sidebar .spirit-ai-link>span,
-#app .sidebar .memories-link>span{background:#382F30!important;border-color:#695044!important;color:#C7A46B!important}
-#app .sidebar .channel.is-active,
-#app .sidebar .spirit-ai-link.is-active,
-#app .sidebar .memories-link.is-active,
-#app .rail .rail-btn.is-active{
-  background:#49352F!important;border-color:#C7A46B!important;color:#fff!important;
+#app .sidebar .channel-link{background:transparent!important;color:inherit!important;border:0!important;box-shadow:none!important}
+#app .sidebar .spirit-ai-link>span,#app .sidebar .memories-link>span{
+  background:#382F30!important;border-color:#695044!important;color:#C7A46B!important;
+}
+#app .sidebar .channel.is-active,#app .sidebar .spirit-ai-link.is-active,
+#app .sidebar .memories-link.is-active,#app .rail .rail-btn.is-active{
+  background:#382F30!important;border-color:#C7A46B!important;color:#F2F0EE!important;
   box-shadow:inset 3px 0 #C7A46B,0 0 0 1px #C7A46B22!important;
 }
-#app .sidebar .spirit-ai-link:hover,
-#app .sidebar .memories-link:hover,
-#app .sidebar .channel:hover,
-#app .sidebar .add-semester:hover,
-#app .sidebar .category-head .row-actions button:hover,
-#app .sidebar .channel .row-actions button:hover,
-#app .rail .rail-btn:hover,
-#app .sidebar button:focus-visible,
-#app .rail button:focus-visible{
-  background:#f0a9c2!important;background-image:none!important;
-  border-color:#ffd0df!important;color:#30232a!important;
-  box-shadow:0 0 0 1px #f0a9c266,0 0 18px #f0a9c255!important;
-  transform:translateY(-1px);
+#app .sidebar .spirit-ai-link:hover,#app .sidebar .memories-link:hover,
+#app .sidebar .channel:hover,#app .sidebar .add-semester:hover,
+#app .sidebar .category-head button:hover,#app .sidebar .channel-tree button:hover,
+#app .sidebar .sidebar-section button:hover,#app .sidebar .sidebar-actions button:hover,
+#app .sidebar .sidebar-footer button:hover,#app .rail .rail-btn:hover,
+#app .sidebar button:focus-visible,#app .rail button:focus-visible{
+  background:#594238!important;border-color:#A77B45!important;color:#F2F0EE!important;
+  box-shadow:0 0 0 1px #A77B4533,0 0 14px #A77B4522!important;transform:translateY(-1px);
 }
 @media(max-width:760px){
   #app #ai-view .ai-thread,#app #spirit-ai-view .spirit-ai-thread{padding:14px 12px!important}
