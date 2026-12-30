@@ -37,7 +37,7 @@ const redirect = read("hub/index.html");
 assert.match(redirect, /location\.replace\(destination\.href\)/, "legacy /hub/ URL must redirect to the root app");
 assert.match(redirect, /destination\.search = location\.search/, "legacy redirect must preserve query parameters");
 JSON.parse(read("manifest.json"));
-assert.match(html, /Doom Space/);
+assert.match(html, /Doomspace/);
 assert.match(html, /doom-space-logo|assets\/icons/);
 for (const table of ["hub_profiles", "hub_workspaces", "hub_members", "hub_channels", "hub_files", "hub_messages"]) {
   assert.match(schema, new RegExp("create table(?: if not exists)? public\\." + table + "\\b", "i"), "schema must define public." + table);
@@ -53,4 +53,4 @@ assert.match(schema, /create table if not exists public\.spirit_ai_settings/i, "
 assert.match(read("supabase/functions/spirit-ai/index.ts"), /AES-GCM/, "Spirit AI credentials must be encrypted server-side");
 assert.match(schema, /create table if not exists public\.spirit_ai_messages/i, "schema must include private Spirit AI history");
 assert.match(schema, /create table if not exists public\.spirit_ai_memories/i, "schema must include user-approved Spirit AI memories");
-console.log("Doom Space shared Gemini AI static validation passed.");
+console.log("Doomspace shared AI static validation passed.");
