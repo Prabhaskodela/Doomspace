@@ -1057,7 +1057,16 @@ function renderHeader() {
   document.querySelector(".channel-header")?.classList.toggle("special-view-header", ["spirit-ai", "memories", "admin", "study-hub"].includes(state.view));
   document.querySelector(".channel-title").hidden = !channel && !special;
   // These tabs belong only to channel spaces (Chit Chat and semester subjects), never Spirit AI or other standalone views.
-  document.querySelector(".tabs").hidden = !channel || state.view !== "channel";
+  const channelTabs = document.querySelector(".channel-header .tabs");
+  const channelIsChitChat = Boolean(channel && !channel.semester_id && String(channel.name || "").trim().toLocaleLowerCase() === "chit chat");
+  const channelIsSubject = Boolean(channel?.semester_id);
+  const showChannelTabs = state.view === "channel" && (channelIsChitChat || channelIsSubject);
+  document.querySelector("#app")?.classList.toggle("spirit-ai-open", state.view === "spirit-ai");
+  if (channelTabs) {
+    channelTabs.hidden = !showChannelTabs;
+    channelTabs.setAttribute("aria-hidden", String(!showChannelTabs));
+    channelTabs.style.setProperty("display", showChannelTabs ? "flex" : "none", "important");
+  }
   const toolbar = $("subject-toolbar");
   if (toolbar) {
     const subjects = state.semesters.flatMap((semester) => state.channels
@@ -3380,6 +3389,7 @@ function openSpiritAi() {
   unsubscribe();
   clearReply();
   Object.assign(state, { view: "spirit-ai", channel: null, messages: [], files: [], reactions: [] });
+  document.querySelector("#app")?.classList.add("spirit-ai-open");
   renderGlobalBottomNav();
   closePanels();
   // Enforce one active main-canvas view; no hidden section may remain layered.
