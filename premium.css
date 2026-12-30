@@ -10630,3 +10630,26 @@ body>#ws-menu[hidden],body>#account-settings[hidden]{display:none!important}
   color:#F2F0EE!important;
   border-color:#C7A46B!important;
 }
+
+/* Match legacy selector specificity for channel, Spirit AI and rail hover/active states. */
+#app .sidebar .spirit-ai-link:hover,#app .sidebar .memories-link:hover,
+#app .sidebar .channel:hover,#app .sidebar .add-semester:hover,
+#app .sidebar .category-head button:hover,#app .sidebar .channel-tree button:hover,
+#app .sidebar .sidebar-section button:hover,#app .sidebar .sidebar-actions button:hover,
+#app .sidebar .sidebar-footer button:hover,#app .sidebar .category-head .row-actions button:hover,
+#app .sidebar .channel .row-actions button:hover,#app .rail .rail-btn:hover,
+#app .sidebar .spirit-ai-link:focus-visible,#app .sidebar .memories-link:focus-visible,
+#app .sidebar .channel:focus-visible,#app .sidebar .add-semester:focus-visible,
+#app .rail .rail-btn:focus-visible{
+  background:#594238!important;background-image:none!important;
+  border-color:#A77B45!important;color:#F2F0EE!important;
+  box-shadow:0 0 0 1px #A77B4533,0 0 14px #A77B4522!important;
+}
+#app .sidebar .channel.is-active,#app .sidebar .spirit-ai-link.is-active,
+#app .sidebar .memories-link.is-active,#app .rail .rail-btn.is-active{
+  background:#382F30!important;border-color:#C7A46B!important;color:#F2F0EE!important;
+  box-shadow:inset 3px 0 #C7A46B,0 0 0 1px #C7A46B22!important;
+}
+#app .sidebar .spirit-ai-link>span,#app .sidebar .memories-link>span{
+  background:#382F30!important;border-color:#695044!important;color:#C7A46B!important;
+}
