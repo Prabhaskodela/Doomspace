@@ -7,7 +7,7 @@ import { markdown, readForAi, summarizeFile, askGemini } from "./gemini.js?v=202
 import * as backup from "./backup.js?v=20261102-startup-repair";
 import { createPet } from "./pet.js?v=20261103-ask-ai-pets-1";
 import { SPIRIT_AI_MAX_FILE_BYTES, spiritAiMimeType, askSpiritAi as requestSpiritAi, getSpiritAiSettings, saveSpiritAiSettings, setSpiritAiProvider, removeSpiritAiKey } from "./spirit-ai.js?v=20261229-groq-provider-final";
-import { renderStudyHub } from "./study-hub.js?v=20261230-home-dashboard-v7";
+import { renderStudyHub } from "./study-hub.js?v=20261230-quality-pass-v8";
 
 const BUCKET = "hub-files";
 const FILE_TYPES = ["application/pdf", "image/png", "image/jpeg", "image/webp", "image/gif"];
@@ -572,7 +572,8 @@ function renderGlobalBottomNav() {
   nav.replaceChildren(...items.map(([id, mark, label, action]) => {
     const active = id === "home" && state.view === "study-hub" && state.hubPage === "overview"
       || id === "ai" && state.view === "spirit-ai"
-      || id === "spaces" && (state.view === "channel" || state.view === "memories")
+      || id === "spaces" && state.view === "channel"
+      || id === "knowledge" && state.view === "memories"
       || id === "workbench" && state.view === "study-hub" && state.hubPage === "planner"
       || id === "knowledge" && state.view === "study-hub" && state.hubPage === "notes"
       || id === "connect" && state.view === "study-hub" && state.hubPage === "activity"
@@ -3737,7 +3738,7 @@ function renderSpiritAiThread() {
       el("p", { text: "Start a conversation with Doomspace AI. Ask about work, learning, coding, research, writing or a new idea." })));
     return;
   }
-  box.replaceChildren(...thread.map((message) => {
+  box.replaceChildren(...thread.map((message, index) => {
     if (message.role === "user") {
       return el("div", { class: "ask-msg own spirit-ai-user" },
         message.attachmentName ? el("span", { class: "spirit-ai-attachment-name", text: "📎 " + message.attachmentName }) : null,
@@ -3748,7 +3749,19 @@ function renderSpiritAiThread() {
       html: message.text ? markdown(message.text) : '<span class="busy-dot"></span>',
     });
     if (message.provider) node.append(el("div", { class: "ai-provider-stamp", text: "Answered by " + (message.provider === "groq" ? "Groq" : "Gemini") + (message.fallbackFrom ? " · fallback from " + (message.fallbackFrom === "groq" ? "Groq" : "Gemini") : "") }));
-    if (message.failed) node.setAttribute("role", "alert");
+    if (message.failed) {
+      node.setAttribute("role", "alert");
+      const previous = thread[index - 1];
+      if (previous?.role === "user" && !previous.attachmentName) {
+        const retry = el("button", { class: "spirit-ai-retry", type: "button", text: "↻ Retry answer", onclick: () => {
+          if (state.spiritAiBusy) return;
+          thread.splice(index - 1, 2);
+          local.set(spiritAiKey(workspace.id), thread.slice(-40));
+          sendSpiritAi(previous.text, null);
+        } });
+        node.append(retry);
+      }
+    }
     return node;
   }));
   box.scrollTop = box.scrollHeight;
@@ -4101,9 +4114,27 @@ function openCommandPalette() {
     ["Shared memories", "Browse photos shared in this workspace", "▧", openMemories],
   ];
   for (const channel of state.channels) commands.push([channelDisplayName(channel.name), "Open workspace channel", "#", () => openChannel(channel.id)]);
+  // Search the user's existing local Workbench and Knowledge data without creating a second manager.
+  try {
+    const key = "doomspace:study-hub:" + state.user.id + ":" + state.workspace.id;
+    const saved = JSON.parse(localStorage.getItem(key) || "{}") || {};
+    for (const task of (Array.isArray(saved.tasks) ? saved.tasks : [])) {
+      commands.push([task.title || "Untitled task", "Workbench · " + (task.subject || "Task") + (task.done ? " · completed" : ""), "✓", () => openStudyHub("planner")]);
+    }
+    for (const note of (Array.isArray(saved.notes) ? saved.notes : [])) {
+      commands.push([note.title || "Untitled note", "Knowledge · " + (note.collection || note.type || "Note"), "▤", () => openStudyHub("notes")]);
+    }
+  } catch (error) { console.warn("Local search index unavailable:", error); }
+  for (const message of state.messages.slice(-80)) {
+    const channel = state.channel?.name || "Current conversation";
+    commands.push([String(message.content || "").slice(0, 100) || "Message", "Message · " + channel, "↗", () => openChannel(message.channel_id || state.channel?.id)]);
+  }
+  for (const file of state.files) commands.push([file.name, "File · " + formatSize(file.size), "▧", () => openFile(file)]);
   const draw = () => {
     const query = input.value.trim().toLocaleLowerCase();
-    const matches = commands.filter(([label, hint]) => (label + " " + hint).toLocaleLowerCase().includes(query)).slice(0, 12);
+    const matches = (query
+      ? commands.filter(([label, hint]) => (label + " " + hint).toLocaleLowerCase().includes(query))
+      : commands.slice(0, 12)).slice(0, 12);
     results.replaceChildren(...matches.map(([label, hint, mark, run]) => el("button", {
       class: "command-palette-item", type: "button", onclick: () => { dialog.close(); run(); },
     }, el("span", { class: "command-palette-mark", text: mark }), el("span", { class: "command-palette-copy" }, el("strong", { text: label }), el("small", { text: hint })), el("span", { class: "command-palette-enter", text: "↵" }))));
