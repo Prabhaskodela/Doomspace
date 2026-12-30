@@ -74,7 +74,7 @@ export function renderStudyHub({workspace,user,channels=[],activityItems=[],reso
   sorted.forEach((t,i)=>{const row=node("div","ds-home-task ds-home-task-v2");row.append(node("span","ds-home-task-index",String(i+1).padStart(2,"0")),node("strong","",t.title),node("small","",t.due?(t.due<todayKey?"Overdue · ":"Due · ")+new Date(t.due+"T12:00:00").toLocaleDateString([],{month:"short",day:"numeric"}):"No date"));focus.append(row);});
   const side=node("div","ds-home-side-v2");
   const shortcuts=card("ds-home-panel ds-home-shortcuts-v2");
-  shortcuts.append(sectionTitle("QUICK ACTIONS","Your tools"));
+  shortcuts.append(sectionTitle("YOUR TOOLS","Make a move"));
   const actions=node("div","ds-home-actions ds-home-actions-v2");
   [["planner","＋","Add a task","Keep work moving"],["notes","✎","Write a note","Save a useful thought"],["timetable","◷","Plan your time","Make room to focus"],["activity","↗","Open Connect","Pick up a conversation"]].forEach(([id,mark,label,sub])=>{const b=node("button","ds-home-action ds-home-action-v2");b.type="button";const icon=node("span","ds-home-action-icon",mark),copy=node("span","ds-home-action-copy");copy.append(node("strong","",label),node("small","",sub));b.append(icon,copy,node("span","ds-home-action-arrow","↗"));b.onclick=()=>go(id);actions.append(b);});
   shortcuts.append(actions);shortcuts.hidden=!dashboardPrefs.shortcuts;side.append(shortcuts);
