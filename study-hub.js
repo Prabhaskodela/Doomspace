@@ -7,6 +7,10 @@ export function renderStudyHub({workspace,user,channels=[],activityItems=[],reso
  const key="doomspace:study-hub:"+user.id+":"+workspace.id;
  let stored={};try{stored=JSON.parse(localStorage.getItem(key)||"{}")||{};}catch{}
  const data={tasks:Array.isArray(stored.tasks)?stored.tasks:[],notes:Array.isArray(stored.notes)?stored.notes:[],timetable:stored.timetable||{},events:Array.isArray(stored.events)?stored.events:[],deleted:stored.deleted&&typeof stored.deleted==="object"?stored.deleted:{tasks:[],notes:[],events:[]},timetableUpdatedAt:Number(stored.timetableUpdatedAt)||0};
+ const dashboardKey=key+":dashboard";
+ let dashboardPrefs={metrics:true,nextSteps:true,shortcuts:true,pinned:true,recent:true};
+ try{const saved=JSON.parse(localStorage.getItem(dashboardKey)||"null");if(saved&&typeof saved==="object")dashboardPrefs={...dashboardPrefs,...saved};}catch{}
+ const setDashboardPref=(name,value)=>{dashboardPrefs[name]=!!value;try{localStorage.setItem(dashboardKey,JSON.stringify(dashboardPrefs));}catch{}render();};
  const markDeleted=(kind,id)=>{const rows=Array.isArray(data.deleted[kind])?data.deleted[kind]:[];data.deleted[kind]=[...rows.filter(x=>x.id!==id),{id,deletedAt:Date.now()}].slice(-2000);};
  const save=()=>{try{localStorage.setItem(key,JSON.stringify(data));}catch{}try{onDataChange?.(JSON.parse(JSON.stringify(data)));}catch(error){console.warn("Cloud sync callback failed:",error);}};
  const pages=[["overview","⌂","Home"],["planner","✓","Workbench"],["notes","▤","Knowledge"],["activity","◷","Connect"],["timetable","▦","Schedule"]];
@@ -48,11 +52,23 @@ export function renderStudyHub({workspace,user,channels=[],activityItems=[],reso
   hero.append(capture);content.append(hero);
   const metrics=node("div","ds-home-stats ds-home-stats-v2");
   [[pending.length,"In progress","↗"],[overdue.length,"Need attention","!"],[data.tasks.length-pending.length,"Completed","✓"],[data.notes.length,"In Knowledge","▤"]].forEach(([value,label,mark])=>{const tile=node("article","ds-home-stat ds-home-stat-v2");tile.append(node("span","ds-home-metric-mark",mark),node("strong","",String(value)),node("small","",label));metrics.append(tile);});
+  metrics.hidden=!dashboardPrefs.metrics;
   content.append(metrics);
+  const customizeBar=node("div","ds-home-customize-bar");
+  const customizeButton=node("button","ds-home-customize-button","⚙  Customize Home");
+  customizeButton.type="button";customizeButton.setAttribute("aria-expanded","false");
+  const customizePanel=node("div","ds-home-customize-panel");customizePanel.hidden=true;
+  customizeButton.onclick=()=>{customizePanel.hidden=!customizePanel.hidden;customizeButton.setAttribute("aria-expanded",String(!customizePanel.hidden));};
+  customizeBar.append(customizeButton,customizePanel);
+  [["metrics","Progress overview"],["nextSteps","Next steps"],["shortcuts","Quick actions"],["pinned","Pinned knowledge"],["recent","Recent activity"]].forEach(([id,label])=>{
+   const wrap=node("label","ds-home-customize-option");const check=node("input","");check.type="checkbox";check.checked=dashboardPrefs[id];check.onchange=()=>setDashboardPref(id,check.checked);wrap.append(check,node("span","",label));customizePanel.append(wrap);
+  });
+  content.append(customizeBar);
   const sectionTitle=(eyebrow,title,action,fn)=>{const bar=node("div","ds-home-section-head");const copy=node("div","");copy.append(node("span","ds-home-section-kicker",eyebrow),node("h2","",title));bar.append(copy);if(action){const b=node("button","ds-home-section-link",action);b.type="button";b.onclick=fn;bar.append(b);}return bar;};
   const layout=node("div","ds-home-layout-v2");
   const focus=card("ds-home-panel ds-home-focus-v2");
   focus.append(sectionTitle("KEEP YOUR MOMENTUM","Your next steps","View Workbench →",()=>go("planner")));
+  focus.hidden=!dashboardPrefs.nextSteps;
   const sorted=pending.slice().sort((a,b)=>(a.due||"9999").localeCompare(b.due||"9999")).slice(0,5);
   if(!sorted.length)focus.append(empty("Room to breathe","Your task list is clear. Capture a next step above whenever you're ready."));
   sorted.forEach((t,i)=>{const row=node("div","ds-home-task ds-home-task-v2");row.append(node("span","ds-home-task-index",String(i+1).padStart(2,"0")),node("strong","",t.title),node("small","",t.due?(t.due<todayKey?"Overdue · ":"Due · ")+new Date(t.due+"T12:00:00").toLocaleDateString([],{month:"short",day:"numeric"}):"No date"));focus.append(row);});
@@ -61,13 +77,14 @@ export function renderStudyHub({workspace,user,channels=[],activityItems=[],reso
   shortcuts.append(sectionTitle("YOUR TOOLS","Make a move"));
   const actions=node("div","ds-home-actions ds-home-actions-v2");
   [["planner","＋","Add a task","Keep work moving"],["notes","✎","Write a note","Save a useful thought"],["timetable","◷","Plan your time","Make room to focus"],["activity","↗","Open Connect","Pick up a conversation"]].forEach(([id,mark,label,sub])=>{const b=node("button","ds-home-action ds-home-action-v2");b.type="button";const icon=node("span","",mark),copy=node("span","ds-home-action-copy");copy.append(node("strong","",label),node("small","",sub));b.append(icon,copy,node("span","ds-home-action-arrow","↗"));b.onclick=()=>go(id);actions.append(b);});
-  shortcuts.append(actions);side.append(shortcuts);
+  shortcuts.append(actions);shortcuts.hidden=!dashboardPrefs.shortcuts;side.append(shortcuts);
   const pinned=data.notes.filter(n=>n.pinned).slice(0,3);
-  if(pinned.length){const pins=card("ds-home-panel ds-home-pinned ds-home-pinned-v2");pins.append(sectionTitle("QUICK REFERENCE","Pinned knowledge","Open Knowledge →",()=>go("notes")));pinned.forEach(n=>{const b=node("button","ds-home-pin",n.title||"Untitled note");b.type="button";b.onclick=()=>go("notes");pins.append(b);});side.append(pins);}
+  if(pinned.length){const pins=card("ds-home-panel ds-home-pinned ds-home-pinned-v2");pins.append(sectionTitle("QUICK REFERENCE","Pinned knowledge","Open Knowledge →",()=>go("notes")));pinned.forEach(n=>{const b=node("button","ds-home-pin",n.title||"Untitled note");b.type="button";b.onclick=()=>go("notes");pins.append(b);});pins.hidden=!dashboardPrefs.pinned;side.append(pins);}
   layout.append(focus,side);content.append(layout);
   const recent=card("ds-home-panel ds-home-recent ds-home-recent-v2");recent.append(sectionTitle("FROM YOUR WORKSPACE","Recent activity","Open Connect →",()=>go("activity")));
   if(activityItems.length){activityItems.slice(0,4).forEach(a=>{const item=node("div","study-hub-feed-item");const meta=node("div","ds-home-activity-meta");meta.append(node("strong","",a.channelName||"Workspace"),node("small","",a.author||"Member"));item.append(meta,node("p","",a.content||"A shared update"));recent.append(item);});}
   else recent.append(empty("Your space is just getting started","Messages and shared updates from your workspace will show up here."));
+  recent.hidden=!dashboardPrefs.recent;
   content.append(recent);
  } function taskRow(t){const r=node("div","study-hub-task-row"+(t.done?" is-done":""));const check=node("input","");check.type="checkbox";check.checked=t.done;check.setAttribute("aria-label","Mark task complete");check.onchange=()=>{t.done=check.checked;save();render();};const copy=node("div","study-hub-task-copy");copy.append(node("strong","",t.title),node("small","",[t.subject,t.due||"No due date",t.priority+" priority"].filter(Boolean).join(" · ")));const del=node("button","study-hub-icon-button","×");del.type="button";del.title="Delete task";del.onclick=()=>{data.tasks=data.tasks.filter(x=>x.id!==t.id);save();render();};r.append(check,copy,del);return r;}
  function planner(){
