@@ -5259,3 +5259,28 @@ dialog input,dialog textarea,dialog select,
 /* One navigation system: the global bottom dock owns primary navigation. */
 .study-hub-shell{grid-template-columns:minmax(0,1fr);max-width:1240px}
 .study-hub-side{display:none}
+
+/* Doomspace quality pass: briefing, search feedback, focus and mobile safe areas. */
+.ds-home-briefing{display:grid;gap:5px;margin-top:20px;padding:14px 16px;border:1px solid #a9bea02b;border-radius:14px;background:linear-gradient(110deg,#a9bea012,#c0782808)}
+.ds-home-briefing span{font-size:9px;letter-spacing:.16em;font-weight:800;color:#a9bea0}
+.ds-home-briefing strong{font-size:13px;font-weight:600;color:#e8eee5}
+.ds-home-pinned{display:grid;gap:8px;padding:18px;margin:14px 0}
+.ds-home-pinned h2{margin:0 0 4px;font-size:15px}
+.ds-home-pin{width:100%;padding:10px 12px;border:1px solid #a9bea022;border-radius:10px;background:#a9bea008;text-align:left;color:inherit}
+.ds-home-pin:hover{background:#a9bea018}
+.spirit-ai-retry{display:inline-flex;margin-top:12px;padding:7px 11px;border:1px solid #a9bea033;border-radius:9px;background:#a9bea010;color:#dce8d8;font-size:12px}
+.spirit-ai-retry:hover{background:#a9bea022}
+.command-palette-item{min-width:0}
+.command-palette-copy{min-width:0}
+.command-palette-copy strong{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.global-bottom-nav{padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(max-width:760px){
+ .ds-home-briefing{margin-top:15px}
+ .ds-home-pinned{margin:10px 0}
+ .global-bottom-nav{min-height:calc(66px + env(safe-area-inset-bottom,0px))}
+ .global-bottom-item{min-height:52px;touch-action:manipulation}
+ .spirit-ai-retry{min-height:36px}
+}
+@media(prefers-reduced-motion:reduce){
+ *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+}
