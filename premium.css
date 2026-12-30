@@ -8414,3 +8414,118 @@ body{
   #app #messages .message .msg-body{font-size:13px!important;padding:9px 12px!important}
   #app #messages .message .file-card{width:min(100%,360px)!important;padding:9px!important}
 }
+
+
+/* VIEW LAYOUT GUARD — prevent inactive screens from painting over the active view.
+   Several view classes declare display:flex, which otherwise overrides the browser's
+   default [hidden] rule and leaves Spirit AI / Ask AI visible behind channel chat. */
+#app [hidden],
+#app .main > section[hidden]{
+  display:none!important;
+}
+#app .main{
+  display:flex!important;
+  flex-direction:column!important;
+  min-width:0!important;
+  min-height:0!important;
+  height:100%!important;
+  max-height:100%!important;
+  overflow:hidden!important;
+  isolation:isolate!important;
+}
+#app .main > .channel-header{
+  position:relative!important;
+  z-index:2!important;
+  flex:0 0 auto!important;
+}
+#app .main > #chat-view,
+#app .main > #files-view,
+#app .main > #ai-view,
+#app .main > #spirit-ai-view,
+#app .main > #memories-view,
+#app .main > #study-hub-view,
+#app .main > #admin-view,
+#app .main > #empty-main{
+  position:relative!important;
+  inset:auto!important;
+  flex:1 1 0!important;
+  width:100%!important;
+  min-width:0!important;
+  min-height:0!important;
+  max-width:100%!important;
+  max-height:none!important;
+  margin:0!important;
+  box-sizing:border-box!important;
+}
+#app #chat-view{
+  display:flex!important;
+  flex-direction:column!important;
+  overflow:hidden!important;
+  height:auto!important;
+  background:#141416!important;
+}
+#app #chat-view[hidden]{display:none!important}
+#app #messages{
+  position:relative!important;
+  flex:1 1 0!important;
+  min-height:0!important;
+  max-height:none!important;
+  overflow-y:auto!important;
+  overflow-x:hidden!important;
+  overscroll-behavior:contain!important;
+}
+#app #chat-view .typing-indicator,
+#app #chat-view .reply-bar,
+#app #chat-view .composer{
+  position:relative!important;
+  z-index:1!important;
+  flex:0 0 auto!important;
+}
+#app #chat-view .composer{
+  width:min(calc(100% - 32px),940px)!important;
+  max-width:940px!important;
+  margin:0 auto max(14px,env(safe-area-inset-bottom))!important;
+  box-sizing:border-box!important;
+}
+#app #spirit-ai-view,
+#app #ai-view{
+  display:flex!important;
+  flex-direction:column!important;
+  flex:1 1 0!important;
+  height:auto!important;
+  min-height:0!important;
+  max-height:none!important;
+  overflow:hidden!important;
+  box-sizing:border-box!important;
+}
+#app #spirit-ai-view[hidden],
+#app #ai-view[hidden]{display:none!important}
+#app #spirit-ai-view .spirit-ai-thread,
+#app #ai-view .ai-thread{
+  flex:1 1 0!important;
+  min-height:0!important;
+  max-height:none!important;
+  overflow-y:auto!important;
+  overscroll-behavior:contain!important;
+}
+#app #spirit-ai-view .spirit-ai-composer-wrap,
+#app #ai-view>.composer{
+  position:relative!important;
+  flex:0 0 auto!important;
+  max-width:min(100%,920px)!important;
+  box-sizing:border-box!important;
+}
+#app #files-view,
+#app #memories-view,
+#app #study-hub-view,
+#app #admin-view{
+  overflow-y:auto!important;
+  overscroll-behavior:contain!important;
+}
+@media(max-width:760px){
+  #app #chat-view .composer{
+    width:calc(100% - 20px)!important;
+    margin:0 auto max(10px,env(safe-area-inset-bottom))!important;
+  }
+  #app #messages{padding:14px 10px 20px!important}
+}
