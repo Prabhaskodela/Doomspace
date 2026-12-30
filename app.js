@@ -1013,7 +1013,7 @@ function renderSidebar() {
     tree.push(el("button", { class: `spirit-ai-link${state.view === "spirit-ai" ? " is-active" : ""}`, type: "button", onclick: openSpiritAi },
       el("img", { class: "spirit-ai-doom-logo", src: new URL("./assets/doom-space-logo.webp", import.meta.url).href, alt: "", onerror: (event) => { event.currentTarget.replaceWith(el("span", { class: "doom-logo-fallback", text: "✦", "aria-hidden": "true" })); } }), "AI Assistant"));
     tree.push(el("button", { class: `memories-link${state.view === "memories" ? " is-active" : ""}`, type: "button", onclick: openMemories },
-      el("span", { class: "memories-mark", "aria-hidden": "true" }, memoriesIcon()), "Knowledge"));
+      el("span", { class: "memories-mark", "aria-hidden": "true" }, memoriesIcon()), "Memories"));
   }
   if (workspace) tree.push(el("button", { class: `study-hub-link${state.view === "study-hub" ? " is-active" : ""}`, type: "button", onclick: openStudyHub },
     el("span", { class: "study-hub-link-mark", "aria-hidden": "true", text: "▦" }), "Workspace overview"));
@@ -1036,7 +1036,7 @@ function renderHeader() {
   const roomIndex = channel ? state.channels.filter((candidate) => candidate.semester_id === channel.semester_id).findIndex((candidate) => candidate.id === channel.id) : -1;
   const roomThemes = ["#65d6c8", "#b69cff", "#ff9c72", "#e4c76a", "#78b8ff", "#ef8fbd"];
   document.querySelector(".main")?.style.setProperty("--room-accent", roomThemes[Math.max(0, roomIndex) % roomThemes.length]);
-  const special = state.workspace && { "spirit-ai": ["doom", "AI Assistant"], memories: ["camera", "Knowledge"], admin: ["🛠", "Admin panel"], "study-hub": ["✦", "Workspace overview"] }[state.view];
+  const special = state.workspace && { "spirit-ai": ["doom", "AI Assistant"], memories: ["camera", "Memories"], admin: ["🛠", "Admin panel"], "study-hub": ["✦", "Workspace overview"] }[state.view];
   document.querySelector(".channel-header")?.classList.toggle("special-view-header", state.view === "spirit-ai" || state.view === "memories" || state.view === "admin");
   document.querySelector(".channel-title").hidden = !channel && !special;
   document.querySelector(".tabs").hidden = !channel;
