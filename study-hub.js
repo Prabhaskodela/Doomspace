@@ -99,7 +99,7 @@ export function renderStudyHub({workspace,user,channels=[],activityItems=[],reso
     const foot=node("div","ds-knowledge-foot");foot.append(node("small","",n.updated?"Updated "+new Date(n.updated).toLocaleDateString([],{month:"short",day:"numeric"}):"Saved note"));
     const actions=node("div","study-hub-note-actions");
     const pin=node("button","study-hub-text-button",n.pinned?"Unpin":"Pin");pin.type="button";pin.onclick=()=>{n.pinned=!n.pinned;save();draw();};
-    const copy=node("button","study-hub-text-button","Copy");copy.type="button";copy.onclick=async()=>{try{await navigator.clipboard.writeText(n.body);toast("Note copied.");}catch{toast("Clipboard access is unavailable in this browser.");}};
+    const copy=node("button","study-hub-text-button","Copy");copy.type="button";copy.onclick=async()=>{try{await navigator.clipboard.writeText(n.body);copy.textContent="Copied";}catch{copy.textContent="Copy unavailable";}};
     const edit=node("button","study-hub-text-button","Edit");edit.type="button";edit.onclick=()=>{const nextTitle=prompt("Note title:",n.title);if(nextTitle===null)return;if(!nextTitle.trim()){toast("A note needs a title.");return;}const nextBody=prompt("Note content:",n.body);if(nextBody===null)return;if(!nextBody.trim()){toast("Note content cannot be empty.");return;}n.title=nextTitle.trim().slice(0,120);n.body=nextBody.trim();n.updated=Date.now();save();draw();};
     const del=node("button","study-hub-text-button is-danger","Delete");del.type="button";del.onclick=()=>{if(confirm("Delete this saved item?")){data.notes=data.notes.filter(x=>x.id!==n.id);save();draw();}};
     actions.append(pin,copy,edit,del);foot.append(actions);c.append(foot);list.append(c);
