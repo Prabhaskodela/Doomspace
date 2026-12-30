@@ -1011,12 +1011,12 @@ function renderSidebar() {
   const tree = [];
   if (workspace) {
     tree.push(el("button", { class: `spirit-ai-link${state.view === "spirit-ai" ? " is-active" : ""}`, type: "button", onclick: openSpiritAi },
-      el("img", { class: "spirit-ai-doom-logo", src: new URL("./assets/doom-space-logo.webp", import.meta.url).href, alt: "", onerror: (event) => { event.currentTarget.replaceWith(el("span", { class: "doom-logo-fallback", text: "✦", "aria-hidden": "true" })); } }), "Spirit AI"));
+      el("img", { class: "spirit-ai-doom-logo", src: new URL("./assets/doom-space-logo.webp", import.meta.url).href, alt: "", onerror: (event) => { event.currentTarget.replaceWith(el("span", { class: "doom-logo-fallback", text: "✦", "aria-hidden": "true" })); } }), "AI Assistant"));
     tree.push(el("button", { class: `memories-link${state.view === "memories" ? " is-active" : ""}`, type: "button", onclick: openMemories },
-      el("span", { class: "memories-mark", "aria-hidden": "true" }, memoriesIcon()), "Memories"));
+      el("span", { class: "memories-mark", "aria-hidden": "true" }, memoriesIcon()), "Knowledge"));
   }
   if (workspace) tree.push(el("button", { class: `study-hub-link${state.view === "study-hub" ? " is-active" : ""}`, type: "button", onclick: openStudyHub },
-    el("span", { class: "study-hub-link-mark", "aria-hidden": "true", text: "▦" }), "Study hub"));
+    el("span", { class: "study-hub-link-mark", "aria-hidden": "true", text: "▦" }), "Workspace overview"));
   const loose = state.channels.filter((channel) => !channel.semester_id);
   if (loose.length) tree.push(el("div", { class: "category" }, ...loose.map((channel, index) => channelRow(channel, index + 1))));
   for (const [semesterIndex, semester] of state.semesters.entries()) {
@@ -1036,7 +1036,7 @@ function renderHeader() {
   const roomIndex = channel ? state.channels.filter((candidate) => candidate.semester_id === channel.semester_id).findIndex((candidate) => candidate.id === channel.id) : -1;
   const roomThemes = ["#65d6c8", "#b69cff", "#ff9c72", "#e4c76a", "#78b8ff", "#ef8fbd"];
   document.querySelector(".main")?.style.setProperty("--room-accent", roomThemes[Math.max(0, roomIndex) % roomThemes.length]);
-  const special = state.workspace && { "spirit-ai": ["doom", "Spirit AI"], memories: ["camera", "Memories"], admin: ["🛠", "Admin panel"], "study-hub": ["✦", "Study hub"] }[state.view];
+  const special = state.workspace && { "spirit-ai": ["doom", "AI Assistant"], memories: ["camera", "Knowledge"], admin: ["🛠", "Admin panel"], "study-hub": ["✦", "Workspace overview"] }[state.view];
   document.querySelector(".channel-header")?.classList.toggle("special-view-header", state.view === "spirit-ai" || state.view === "memories" || state.view === "admin");
   document.querySelector(".channel-title").hidden = !channel && !special;
   document.querySelector(".tabs").hidden = !channel;
@@ -1060,8 +1060,8 @@ function renderHeader() {
         id: "spirit-ai-header-settings",
         class: "icon-btn spirit-ai-header-settings",
         type: "button",
-        title: "Spirit AI settings",
-        "aria-label": "Spirit AI settings",
+        title: "AI Assistant settings",
+        "aria-label": "AI Assistant settings",
         onclick: openSpiritAiSettings,
       }, "⚙");
     }
@@ -3019,7 +3019,7 @@ async function aiMessages(channel, question) {
 
 async function askAi(question) {
   if (state.ai.configured === null) await refreshAi();
-  if (!state.ai.configured) { toast("Connect an AI provider in Spirit AI settings first."); return openSpiritAiSettings(); }
+  if (!state.ai.configured) { toast("Connect an AI provider in AI Assistant settings first."); return openSpiritAiSettings(); }
   const channel = state.channel, thread = threadFor(channel.id);
   const history = relevantAiHistory(thread, question, 4);
   const answer = { role: "assistant", text: "", pending: true };
@@ -3494,7 +3494,7 @@ async function openSpiritAiSettings() {
     state.ai.configured = configured;
   } catch (error) {
     status.className = "bad small";
-    status.textContent = error.message || "Couldn't load Spirit AI settings.";
+    status.textContent = error.message || "Couldn't load AI Assistant settings.";
   }
   const remove = el("button", {
     class: "btn small ghost",
@@ -3531,7 +3531,7 @@ async function openSpiritAiSettings() {
     type: "button",
     onclick: () => {
       clearSpiritAiThread(state.workspace.id);
-      toast("Spirit AI chat cleared");
+      toast("AI conversation cleared");
     },
   }, "Clear chat");
   body.append(el("div", { class: "spirit-ai-settings-actions" }, clearChat));
@@ -3549,7 +3549,7 @@ async function openSpiritAiSettings() {
       ? "Smart Auto: Groq is primary; Gemini is the fallback and handles images or scanned PDFs."
       : (selected === "groq" ? "Manual mode: always use Groq for supported text requests." : "Manual mode: always use Gemini.");
   });
-  const accepted = await ask({ title: "Spirit AI settings", body, okLabel: "Save settings" });
+  const accepted = await ask({ title: "AI Assistant settings", body, okLabel: "Save settings" });
   if (!accepted) return;
   const selectedProvider = providerSelect.value;
   const apiKey = keyInput.value.trim();
@@ -3598,7 +3598,7 @@ function renderSpiritAiView() {
     id: "spirit-ai-input",
     autocomplete: "off",
     maxlength: 4000,
-    placeholder: "Ask Spirit AI for this workspace…",
+    placeholder: "Ask Doomspace AI anything…",
     "aria-label": "Ask Spirit AI",
   });
   const fileInput = el("input", {
@@ -3639,7 +3639,7 @@ function renderSpiritAiView() {
     }
     if (state.ai.provider === "auto" && !state.ai.geminiConfigured) {
       fileInput.value = "";
-      return toast("Smart Auto needs a saved Gemini key for images and scanned PDFs. Add Gemini in Spirit AI settings.");
+      return toast("Smart Auto needs a saved Gemini key for images and scanned PDFs. Add Gemini in AI Assistant settings.");
     }
     if (!spiritAiMimeType(file)) {
       fileInput.value = "";
@@ -3651,7 +3651,7 @@ function renderSpiritAiView() {
     }
     if (file.size > SPIRIT_AI_MAX_FILE_BYTES) {
       fileInput.value = "";
-      return toast("Spirit AI accepts files up to 4 MB for now.");
+      return toast("AI Assistant accepts files up to 4 MB for now.");
     }
     setAttachedFile(file);
   });
@@ -3688,7 +3688,7 @@ function renderSpiritAiThread() {
   const thread = spiritAiThreadFor(workspace.id);
   if (!thread.length) {
     box.replaceChildren(el("div", { class: "spirit-ai-empty-state" },
-      el("p", { text: "Start a conversation with Spirit AI. You can ask for a simple explanation, help debugging code, study notes or a fresh idea." })));
+      el("p", { text: "Start a conversation with Doomspace AI. Ask about work, learning, coding, research, writing or a new idea." })));
     return;
   }
   box.replaceChildren(...thread.map((message) => {
@@ -3788,7 +3788,7 @@ async function refreshAi() {
 
 async function summarize(file) {
   if (state.ai.configured === null) await refreshAi();
-  if (!state.ai.configured) { toast("Connect an AI provider in Spirit AI settings first."); return openSpiritAiSettings(); }
+  if (!state.ai.configured) { toast("Connect an AI provider in AI Assistant settings first."); return openSpiritAiSettings(); }
   const channel = state.channel; if (!channel || !state.workspace) return;
   const status = el("p", { class: "muted small", text: "Preparing your study material…" });
   const output = el("div", { class: "md summary-output" });
