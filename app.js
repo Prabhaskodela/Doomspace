@@ -3460,14 +3460,20 @@ function queuePersonalWorkspaceSync(workspaceId, snapshot) {
 }
 async function loadPersonalWorkspaceData(workspaceId) {
   const userId = state.user.id, key = personalWorkspaceKey(workspaceId, userId);
-  let localData = {};
-  try { localData = JSON.parse(localStorage.getItem(key) || "{}") || {}; } catch {}
+  const before = localStorage.getItem(key);
   const { data: remote, error } = await supabase.from("doomspace_personal_data").select("data,updated_at")
     .eq("user_id", userId).eq("workspace_id", workspaceId).maybeSingle();
   if (error) throw error;
+  const latest = localStorage.getItem(key);
+  let localData = {};
+  try { localData = JSON.parse(latest || "{}") || {}; } catch {}
   const merged = mergePersonalWorkspaceData(localData, remote?.data || {});
   localStorage.setItem(key, JSON.stringify(merged));
-  return { data: merged, needsUpload: !remote || JSON.stringify(merged) !== JSON.stringify(remote.data || {}) };
+  return {
+    data: merged,
+    needsUpload: !remote || JSON.stringify(merged) !== JSON.stringify(remote.data || {}),
+    localChangedDuringFetch: latest !== before,
+  };
 }
 
 async function openStudyHub(page = "overview") {
@@ -3485,12 +3491,10 @@ async function openStudyHub(page = "overview") {
   renderHeader();
   refreshStorage();
   const channels = orderedChannels();
-  let cloudSnapshot = null;
-  try { cloudSnapshot = await loadPersonalWorkspaceData(workspaceId); }
-  catch (error) { console.warn("Using local Doomspace data; cloud sync could not load:", error?.message || error); toast("Personal data is available on this device; cloud sync is temporarily unavailable."); }
-  if (state.workspace?.id !== workspaceId || state.view !== "study-hub") return;
-  const renderHub = (activity = [], resources = []) => {
+  let hubActivity = [], hubResources = [];
+  const renderHub = (activity = hubActivity, resources = hubResources) => {
     if (state.workspace?.id !== workspaceId || state.view !== "study-hub") return;
+    hubActivity = activity; hubResources = resources;
     panel.replaceChildren(renderStudyHub({
       workspace: state.workspace, user: state.user, initialPage: state.hubPage,
       onOpenMemories: openMemories,
@@ -3499,8 +3503,15 @@ async function openStudyHub(page = "overview") {
       onOpenChannel: (id) => { void openChannel(id); },
     }));
   };
+  // Render local data immediately. Network sync is always background work, never a startup gate.
   renderHub();
-  if (cloudSnapshot?.needsUpload) queuePersonalWorkspaceSync(workspaceId, cloudSnapshot.data);
+  void loadPersonalWorkspaceData(workspaceId).then((cloudSnapshot) => {
+    if (state.workspace?.id !== workspaceId || state.view !== "study-hub") return;
+    if (!cloudSnapshot.localChangedDuringFetch) renderHub();
+    if (cloudSnapshot.needsUpload) queuePersonalWorkspaceSync(workspaceId, cloudSnapshot.data);
+  }).catch((error) => {
+    console.warn("Doomspace is using local personal data until cloud sync is available:", error?.message || error);
+  });
   const ids = channels.map((channel) => channel.id);
   if (!ids.length) return;
   try {
