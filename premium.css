@@ -9222,17 +9222,25 @@ html,body{width:100%;height:100%;min-width:0;overflow:hidden}
 }
 
 
-/* DOOMSPACE SIDEBAR / CONTENT SEPARATION — final override */
+/* DOOMSPACE NAV SHELL — rail and channel sidebar are sibling columns.
+   The old flex-column wrapper stacked the rail above the sidebar and made the
+   content frame appear to run underneath it. Keep the complete nav in column 1. */
 #app.app{
   display:grid!important;
   grid-template-columns:300px minmax(0,1fr)!important;
   grid-template-rows:minmax(0,1fr)!important;
   grid-auto-flow:row!important;
   align-items:stretch!important;
+  width:100%!important;
+  min-width:0!important;
+  height:100dvh!important;
+  overflow:hidden!important;
 }
 #app.app > #nav.nav{
   grid-area:1 / 1 / 2 / 2!important;
-  display:flex!important;
+  display:grid!important;
+  grid-template-columns:66px minmax(0,1fr)!important;
+  grid-template-rows:76px minmax(0,1fr)!important;
   position:relative!important;
   inset:auto!important;
   float:none!important;
@@ -9240,13 +9248,68 @@ html,body{width:100%;height:100%;min-width:0;overflow:hidden}
   min-width:300px!important;
   max-width:300px!important;
   height:100%!important;
+  min-height:0!important;
   margin:0!important;
+  padding:0!important;
   transform:none!important;
+  overflow:hidden!important;
   z-index:5!important;
+  box-sizing:border-box!important;
+}
+#app.app > #nav.nav > .nav-brand{
+  grid-area:1 / 1 / 2 / 3!important;
+  display:flex!important;
+  width:100%!important;
+  min-width:0!important;
+  height:76px!important;
+  min-height:0!important;
+  box-sizing:border-box!important;
+}
+#app.app > #nav.nav > .rail{
+  grid-area:2 / 1 / 3 / 2!important;
+  display:flex!important;
+  flex-direction:column!important;
+  align-items:center!important;
+  justify-content:flex-start!important;
+  width:66px!important;
+  min-width:66px!important;
+  max-width:66px!important;
+  height:100%!important;
+  min-height:0!important;
+  margin:0!important;
+  padding:12px 8px!important;
+  overflow-x:hidden!important;
+  overflow-y:auto!important;
+  box-sizing:border-box!important;
+}
+#app.app > #nav.nav > .rail > .rail-list{
+  display:flex!important;
+  flex-direction:column!important;
+  align-items:center!important;
+  width:100%!important;
+  min-width:0!important;
+}
+#app.app > #nav.nav > .sidebar{
+  grid-area:2 / 2 / 3 / 3!important;
+  display:flex!important;
+  flex-direction:column!important;
+  width:100%!important;
+  min-width:0!important;
+  max-width:none!important;
+  height:100%!important;
+  min-height:0!important;
+  margin:0!important;
+  padding-top:0!important;
+  position:relative!important;
+  inset:auto!important;
+  transform:none!important;
+  overflow:hidden!important;
+  box-sizing:border-box!important;
 }
 #app.app > main.main{
   grid-area:1 / 2 / 2 / 3!important;
   display:flex!important;
+  flex-direction:column!important;
   position:relative!important;
   inset:auto!important;
   float:none!important;
@@ -9255,24 +9318,39 @@ html,body{width:100%;height:100%;min-width:0;overflow:hidden}
   max-width:none!important;
   height:100%!important;
   min-height:0!important;
+  max-height:100%!important;
   margin:0!important;
   transform:none!important;
+  overflow:hidden!important;
   z-index:1!important;
+  box-sizing:border-box!important;
 }
 #app.app > main.main > *{min-width:0!important;max-width:100%!important;box-sizing:border-box!important}
 @media(max-width:1100px) and (min-width:761px){
-  #app.app{grid-template-columns:270px minmax(0,1fr)!important}
-  #app.app > #nav.nav{width:270px!important;min-width:270px!important;max-width:270px!important}
+  #app.app{grid-template-columns:280px minmax(0,1fr)!important}
+  #app.app > #nav.nav{grid-template-columns:62px minmax(0,1fr)!important;width:280px!important;min-width:280px!important;max-width:280px!important}
+  #app.app > #nav.nav > .rail{width:62px!important;min-width:62px!important;max-width:62px!important}
 }
 @media(max-width:760px){
-  #app.app{display:grid!important;grid-template-columns:minmax(0,1fr)!important}
+  #app.app{grid-template-columns:minmax(0,1fr)!important}
   #app.app > #nav.nav{
     grid-area:auto!important;
+    grid-template-columns:62px minmax(0,1fr)!important;
+    grid-template-rows:62px minmax(0,1fr)!important;
     position:fixed!important;
+    inset:0 auto 0 0!important;
     width:min(340px,90vw)!important;
     min-width:0!important;
     max-width:90vw!important;
+    height:100dvh!important;
     z-index:100!important;
+    transform:translateX(-105%)!important;
+    transition:transform .22s ease!important;
+    box-shadow:none!important;
   }
-  #app.app > main.main{grid-area:1 / 1 / 2 / 2!important}
+  #app.app.nav-open > #nav.nav{transform:translateX(0)!important;box-shadow:var(--shadow)!important}
+  #app.app > #nav.nav > .nav-brand{grid-area:1 / 1 / 2 / 3!important;height:62px!important}
+  #app.app > #nav.nav > .rail{grid-area:2 / 1 / 3 / 2!important;width:62px!important;min-width:62px!important;max-width:62px!important}
+  #app.app > #nav.nav > .sidebar{grid-area:2 / 2 / 3 / 3!important}
+  #app.app > main.main{grid-area:1 / 1 / 2 / 2!important;width:100%!important;min-width:0!important}
 }
