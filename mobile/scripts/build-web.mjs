@@ -10,7 +10,7 @@ const webDir = resolve(mobileDir, "www");
 
 await rm(webDir, { recursive: true, force: true });
 await mkdir(webDir, { recursive: true });
-for (const name of ["index.html", "app.js", "app.css", "premium.css", "gemini.js", "backup.js", "spirit-ai.js", "config.js", "pet.js"]) {
+for (const name of ["index.html", "app.js", "app.css", "premium.css", "gemini.js", "backup.js", "spirit-ai.js", "config.js", "pet.js", "study-hub.js"]) {
   await cp(resolve(repoDir, name), resolve(webDir, name));
 }
 await cp(resolve(mobileDir, "mobile-native.css"), resolve(webDir, "mobile-native.css"));
