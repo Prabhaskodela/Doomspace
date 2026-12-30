@@ -572,7 +572,7 @@ function renderGlobalBottomNav() {
   nav.replaceChildren(...items.map(([id, mark, label, action]) => {
     const active = id === "home" && state.view === "study-hub" && state.hubPage === "overview"
       || id === "ai" && state.view === "spirit-ai"
-      || id === "spaces" && state.view === "channel"
+      || id === "spaces" && (state.view === "channel" || state.view === "memories")
       || id === "workbench" && state.view === "study-hub" && state.hubPage === "planner"
       || id === "knowledge" && state.view === "study-hub" && state.hubPage === "notes"
       || id === "connect" && state.view === "study-hub" && state.hubPage === "activity"
@@ -607,7 +607,6 @@ function resetWorkspace() {
   $("memories-view").hidden = true;
   $("admin-view").hidden = true;
   $("ai-view").hidden = true;
-  $("spirit-ai-view").hidden = true;
   $("spirit-ai-view").hidden = true;
   clearReply();
 }
@@ -2691,6 +2690,7 @@ async function openMemories() {
   unsubscribe();
   clearReply();
   Object.assign(state, { view: "memories", channel: null, messages: [], files: [], reactions: [] });
+  renderGlobalBottomNav();
   closePanels();
   $("empty-main").hidden = true;
   $("chat-view").hidden = true;
