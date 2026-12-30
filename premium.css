@@ -6647,3 +6647,153 @@ body{background:radial-gradient(ellipse at 15% 0%,rgba(192,120,40,.10),transpare
 #app :where(.channel-sem,.channel-link,.account-settings-icon){background:#34271e!important;color:#e4ac69!important;border-color:#c0782855!important}
 #app :where(.tab.is-active,.channel.is-active,.memories-link.is-active){background:#34271e!important;color:#fff0df!important;border-color:#c0782860!important}
 @media(max-width:760px){#app #chat-view{background-attachment:scroll!important}#app #chat-view .messages{background:transparent!important}#app #spirit-ai-view.spirit-ai-view{background-attachment:scroll!important}}
+
+
+/* FINAL OVERRIDE: no cool-blue hover states anywhere in Doomspace. */
+#app button:hover,#app button:focus-visible,#app a:hover,
+#app .btn:hover,#app .btn:focus-visible,#app .icon-btn:hover,
+#app .tool:hover,#app .attach:hover,#app .send:hover,
+#app .rail-btn:hover,#app .rail-btn.is-active,#app .rail-btn.add:hover,
+#app .channel:hover,#app .channel.is-active,#app .tab:hover,#app .tab.is-active,
+#app .memories-link:hover,#app .memories-link.is-active,
+#app .spirit-ai-link:hover,#app .spirit-ai-link.is-active,
+#app .account-settings-toggle:hover,#app .account-settings-toggle[aria-expanded=true],
+#app .account-settings-item:hover,#app .ws-menu button:hover,
+#app .ds-home-action-v2:hover,#app .ds-home-section-link:hover,
+#app .ds-home-customize-button:hover,#app .study-hub-primary:hover,
+#app .study-hub-secondary:hover,#app .member:hover,#app .reaction:hover,
+#app .file-card:hover,#app .tile:hover,#app .notification:hover,
+#app .memory:hover,#app .admin-card:hover{
+ background:#3a2b22!important;background-image:none!important;
+ color:#fff4e8!important;border-color:#c07828!important;
+ outline-color:#e4ac69!important;box-shadow:0 0 0 1px #c0782828!important;
+}
+#app button:focus-visible,#app a:focus-visible,#app :focus-visible{outline-color:#e4ac69!important}
+#app .btn.primary:hover,#app .send:hover,#app .study-hub-primary:hover{
+ background:#dfa04e!important;color:#171313!important;border-color:#e4ac69!important;
+}
+#app .ds-home-action-v2:hover .ds-home-action-icon{background:#493326!important;color:#ffd29a!important}
+#app .ds-home-action-v2:hover .ds-home-action-arrow{color:#ffd29a!important}
+
+/* Home tool cards: keep every word in its own readable line and prevent clipping. */
+#app .ds-home-actions-v2{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:12px!important;align-items:stretch!important}
+#app .ds-home-action-v2{
+ display:grid!important;grid-template-columns:42px minmax(0,1fr) 18px!important;
+ align-items:center!important;justify-content:stretch!important;gap:12px!important;
+ width:100%!important;min-width:0!important;min-height:82px!important;
+ padding:14px 15px!important;overflow:visible!important;text-align:left!important;
+ white-space:normal!important;word-break:normal!important;border-radius:14px!important;
+}
+#app .ds-home-action-v2>*{min-width:0!important}
+#app .ds-home-action-v2 .ds-home-action-icon{width:42px!important;height:42px!important;flex:0 0 42px!important;display:grid!important;place-items:center!important;font-size:20px!important}
+#app .ds-home-action-v2 .ds-home-action-copy{
+ display:flex!important;flex-direction:column!important;align-items:flex-start!important;
+ justify-content:center!important;gap:5px!important;width:100%!important;min-width:0!important;
+ overflow:visible!important;white-space:normal!important;text-align:left!important;
+}
+#app .ds-home-action-v2 .ds-home-action-copy strong{
+ display:block!important;width:100%!important;margin:0!important;padding:0!important;
+ font-size:14px!important;font-weight:700!important;line-height:1.35!important;
+ white-space:normal!important;overflow:visible!important;text-overflow:clip!important;
+ overflow-wrap:break-word!important;word-break:normal!important;
+}
+#app .ds-home-action-v2 .ds-home-action-copy small{
+ display:block!important;width:100%!important;margin:0!important;padding:0!important;
+ font-size:12px!important;line-height:1.45!important;white-space:normal!important;
+ overflow:visible!important;text-overflow:clip!important;overflow-wrap:break-word!important;
+}
+#app .ds-home-action-v2 .ds-home-action-arrow{display:block!important;justify-self:end!important;align-self:center!important;font-size:16px!important}
+@media(max-width:760px){#app .ds-home-actions-v2{grid-template-columns:1fr!important}#app .ds-home-action-v2{min-height:72px!important}}
+
+/* Instagram-inspired conversation layout: distinct left incoming and right outgoing bubbles. */
+#app #chat-view .messages{
+ display:flex!important;flex-direction:column!important;align-items:stretch!important;
+ gap:7px!important;padding:22px clamp(14px,3vw,42px) 28px!important;
+ background:transparent!important;
+}
+#app #chat-view .messages>.message{
+ display:grid!important;grid-template-columns:32px minmax(0,1fr)!important;
+ align-items:end!important;column-gap:9px!important;row-gap:3px!important;
+ width:min(100%,860px)!important;min-width:0!important;margin:7px auto 0!important;
+ padding:0 12% 0 0!important;background:transparent!important;border:0!important;
+ border-radius:0!important;box-shadow:none!important;float:none!important;
+}
+#app #chat-view .messages>.message>.avatar{
+ grid-column:1!important;grid-row:1!important;width:30px!important;height:30px!important;
+ margin:0 0 3px!important;align-self:end!important;
+}
+#app #chat-view .messages>.message>.msg-time-gutter{
+ grid-column:1!important;grid-row:1!important;align-self:end!important;
+ margin:0 0 5px!important;color:#93837a!important;font-size:10px!important;
+}
+#app #chat-view .messages>.message>.msg-main{
+ grid-column:2!important;grid-row:1!important;display:flex!important;
+ flex-direction:column!important;align-items:flex-start!important;
+ width:100%!important;min-width:0!important;margin:0!important;
+}
+#app #chat-view .message .msg-meta{
+ display:flex!important;align-items:baseline!important;justify-content:flex-start!important;
+ gap:8px!important;margin:0 0 5px 3px!important;min-height:15px!important;
+}
+#app #chat-view .message .msg-meta strong{color:#ecc084!important;font-size:11px!important;font-weight:700!important}
+#app #chat-view .message .msg-meta time{color:#93837a!important;font-size:10px!important}
+#app #chat-view .message .msg-content-row{
+ display:flex!important;align-items:flex-end!important;justify-content:flex-start!important;
+ gap:6px!important;width:100%!important;min-width:0!important;
+}
+#app #chat-view .message .msg-content{
+ display:flex!important;flex-direction:column!important;align-items:flex-start!important;
+ gap:5px!important;width:auto!important;max-width:min(100%,620px)!important;min-width:0!important;
+}
+#app #chat-view .message .msg-body,#app #chat-view .message p.msg-body{
+ display:block!important;width:fit-content!important;max-width:100%!important;
+ padding:10px 14px!important;margin:0!important;
+ border:1px solid #68554b70!important;border-radius:18px 18px 18px 5px!important;
+ background:#302725!important;color:#f4ece5!important;
+ font-size:14px!important;line-height:1.55!important;white-space:pre-wrap!important;
+ overflow-wrap:anywhere!important;word-break:normal!important;box-shadow:0 2px 8px #0002!important;
+}
+#app #chat-view .message .msg-body *{color:inherit!important}
+#app #chat-view .message .msg-menu{position:relative!important;flex:0 0 auto!important;align-self:flex-end!important}
+#app #chat-view .message .msg-menu-trigger{color:#b5aaa4!important}
+#app #chat-view .message .msg-actions{background:#282020!important;border:1px solid #68554b70!important;color:#f0e8e8!important}
+#app #chat-view .message.own{
+ display:flex!important;flex-direction:column!important;align-items:flex-end!important;
+ width:min(100%,860px)!important;margin:7px auto 0!important;padding:0 0 0 12%!important;
+ background:transparent!important;border:0!important;box-shadow:none!important;
+}
+#app #chat-view .message.own>.avatar,#app #chat-view .message.own>.msg-time-gutter{display:none!important}
+#app #chat-view .message.own>.msg-main{
+ display:flex!important;flex-direction:column!important;align-items:flex-end!important;
+ width:auto!important;max-width:min(100%,680px)!important;margin:0!important;
+}
+#app #chat-view .message.own .msg-meta{justify-content:flex-end!important;margin:0 3px 5px!important}
+#app #chat-view .message.own .msg-content-row{justify-content:flex-end!important}
+#app #chat-view .message.own .msg-content{align-items:flex-end!important}
+#app #chat-view .message.own .msg-body{
+ align-self:flex-end!important;background:#8f5429!important;
+ border:1px solid #d18a4c!important;color:#fff6ec!important;
+ border-radius:18px 18px 5px 18px!important;
+}
+#app #chat-view .message.grouped{margin-top:2px!important}
+#app #chat-view .message.grouped>.msg-time-gutter{font-size:9px!important;color:#93837a!important}
+#app #chat-view .message.grouped .msg-main{padding-top:0!important}
+#app #chat-view .message.grouped .msg-meta{display:none!important}
+#app #chat-view .message .quote,#app #chat-view .message .file-card,
+#app #chat-view .message .reaction{background:#282020!important;border:1px solid #68554b70!important;color:#f0e8e8!important}
+#app #chat-view .message .message-seen{color:#e4ac69!important}
+#app #chat-view .message .reactions{display:flex!important;flex-wrap:wrap!important;gap:5px!important}
+#app #chat-view .composer{
+ background:#201d1e!important;border:1px solid #80624d!important;
+ border-radius:20px!important;box-shadow:0 8px 26px #0003!important;
+}
+#app #chat-view .composer:focus-within{border-color:#c07828!important;box-shadow:0 0 0 3px #c0782825!important}
+#app #chat-view .composer>input{color:#f0e8e8!important}
+#app #chat-view .composer .tool,#app #chat-view .composer .attach{border-radius:50%!important}
+@media(max-width:760px){
+ #app #chat-view .messages{padding:14px 10px 22px!important;gap:5px!important}
+ #app #chat-view .messages>.message{grid-template-columns:27px minmax(0,1fr)!important;padding-right:7%!important}
+ #app #chat-view .messages>.message>.avatar{width:26px!important;height:26px!important}
+ #app #chat-view .message.own{padding-left:7%!important}
+ #app #chat-view .message .msg-body{font-size:13px!important;padding:9px 12px!important}
+}
