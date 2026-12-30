@@ -715,6 +715,7 @@ async function openChannel(id) {
   const unreadAtOpen = state.channelUnread.get(id);
   state.unreadMarker = unreadAtOpen?.messageId || null;
   Object.assign(state, { channel, messages: [], files: [], reactions: [], view: "channel", aiPicked: new Set() });
+  renderGlobalBottomNav();
   clearReply();
   closePanels();
   const last = local.get(LAST_KEY) || {};
@@ -1148,6 +1149,7 @@ function setTab(tab) {
 function showEmpty(kind) {
   unsubscribe();
   Object.assign(state, { channel: null, messages: [], files: [], reactions: [], view: "channel" });
+  renderGlobalBottomNav();
   $("chat-view").hidden = true;
   $("files-view").hidden = true;
   $("ai-view").hidden = true;
@@ -3342,6 +3344,7 @@ function openSpiritAi() {
   unsubscribe();
   clearReply();
   Object.assign(state, { view: "spirit-ai", channel: null, messages: [], files: [], reactions: [] });
+  renderGlobalBottomNav();
   closePanels();
   $("empty-main").hidden = true;
   $("chat-view").hidden = true;
@@ -3364,6 +3367,7 @@ async function openStudyHub(page = "overview") {
   clearReply();
   const workspaceId = state.workspace.id;
   Object.assign(state, { view: "study-hub", hubPage: page, channel: null, messages: [], files: [], reactions: [] });
+  renderGlobalBottomNav();
   closePanels();
   for (const id of ["empty-main", "chat-view", "files-view", "ai-view", "spirit-ai-view", "memories-view", "admin-view"]) $(id).hidden = true;
   const panel = $("study-hub-view");
