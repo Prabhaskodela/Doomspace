@@ -6349,3 +6349,136 @@ body{background:radial-gradient(ellipse at 50% -25%,rgba(49,91,150,.22),transpar
  #app #chat-view .message,#app #chat-view .messages>.message{padding:9px 0!important}
  #app #chat-view .message.own>.msg-main{width:90%!important}
 }
+
+
+/* DOOMSPACE — midnight navy repair layer: one blue hover language, no green. */
+:root{
+ color-scheme:dark;
+ --bg:#091426;--rail:#0B172B;--side:#12233D;--main:#091426;--raised:#172D4D;
+ --line:rgba(190,213,242,.14);--text:#EAF2FF;--muted:#B8C9E2;--subtle:#91A8C8;
+ --accent:#69A9F5;--accent-soft:#A8CEFF;--accent-glow:rgba(105,169,245,.18);
+ accent-color:#69A9F5;
+}
+html,body,#auth,#setup,#app,#app.app,#app .main,#app .chat,#app .messages,
+#app .files,#app .memories,#app .ai-view,#app .admin,#app .study-hub-view,
+#app .empty-main{background-color:#091426!important;color:#EAF2FF!important}
+body,#auth,#setup{background-image:radial-gradient(ellipse at 50% -20%,rgba(55,105,170,.2),transparent 55%)!important}
+#app .nav,#app .sidebar,#app .channel-tree,#app .members,#app .ws-header,#app .me,
+#app .nav-brand,#app .rail,#app .channel-header{background-color:#12233D!important;border-color:rgba(190,213,242,.12)!important}
+#app :where(.ws-menu,.mention-picker,.picker,.tabs,.tile,.notification,.memory,.admin-card,
+.file-card,.modal,.toast,.input,.select,.command-palette,.file-viewer,.photo-crop-controls,
+.account-settings,.reply-bar,.study-hub-card,.study-hub-panel,.study-hub-note-card,
+.study-hub-task-card,.study-hub-timetable-card,.study-hub-stat,.study-hub-feed,
+.study-hub-section,.ds-home-panel,.ds-home-stat,.ds-home-capture-v2,.ds-home-action-v2){
+ background-color:#172D4D!important;color:#EAF2FF!important;border-color:rgba(168,206,255,.2)!important;
+}
+#app :where(button,.btn,.rail-btn,.channel,.memories-link,.tab,.icon-btn,.tool,.attach,.send,
+.study-hub-primary,.ds-home-section-link,.ds-home-customize-button){
+ color:#EAF2FF!important;border-color:rgba(168,206,255,.28)!important;
+}
+#app :where(button:hover,.btn:hover,.rail-btn:hover,.rail-btn.is-active,.channel:hover,.channel.is-active,
+.memories-link:hover,.memories-link.is-active,.tab:hover,.tab.is-active,.icon-btn:hover,
+.tool:hover,.attach:hover,.send:hover,.study-hub-primary:hover,.ds-home-action-v2:hover,
+.ds-home-section-link:hover,.ds-home-customize-button:hover,.account-settings-item:hover,
+.member:hover,.reaction:hover,.file-card:hover,.tile:hover,.notification:hover,.memory:hover,.admin-card:hover){
+ background-color:#244B7A!important;border-color:#79B5FF!important;color:#FFFFFF!important;
+}
+#app :where(button:active,.btn:active,.icon-btn:active,.tool:active,.send:active){background-color:#315F96!important}
+#app :where(button:disabled,.btn:disabled){opacity:.48!important;cursor:not-allowed!important}
+#app :where(h1,h2,h3,h4,strong,.channel-title,.nav-brand-copy strong,.member-name,.msg-meta strong,.md h4,.md strong){color:#EAF2FF!important}
+#app :where(p,label,.muted,.small,.category-head,.members-head,.msg-meta time,.msg-time-gutter,.me-copy small,.nav-brand-copy small){color:#B8C9E2!important}
+#app a,#app .link{color:#A8CEFF!important}
+#app :where(input,textarea,select,.input,.select){background:#0D1D35!important;color:#EAF2FF!important;border-color:rgba(168,206,255,.3)!important}
+#app :where(input,textarea,select)::placeholder{color:#91A8C8!important}
+#app :where(input:focus,textarea:focus,select:focus){border-color:#79B5FF!important;box-shadow:0 0 0 3px rgba(105,169,245,.18)!important}
+#app :where(.btn.primary,.send,.study-hub-primary,[type=submit]){background:#3977B9!important;border:1px solid #79B5FF!important;color:#FFFFFF!important}
+#app :where(.btn.primary:hover,.send:hover,.study-hub-primary:hover,[type=submit]:hover){background:#4A8DD2!important;color:#FFFFFF!important}
+#app :where(.btn.ghost,.tool,.attach,.icon-btn){background:#1B3558!important;color:#C9E1FF!important}
+#app :focus-visible{outline:2px solid #8BC0FF!important;outline-offset:3px!important}
+#app ::selection{background:#315F96!important;color:#fff!important}
+#app .storage-track{background:#203D64!important}#app #storage-fill{background:#69A9F5!important}
+#app .badge,#app .channel-link:before,#app .file-icon,#app .empty-glyph,#app .intro-hash{background:#244B7A!important;color:#EAF2FF!important;border-color:#6EAFFF!important}
+#app .presence-dot{background:#69A9F5!important;border-color:#091426!important}
+#app svg [fill="#34A853"],#app svg [fill="#0f9d58"],#app svg [fill="#00c853"]{fill:#69A9F5!important}
+#app .ds-home-hero-v2{background:linear-gradient(125deg,#172D4D,#0D1D35 70%,#102542)!important;border:1px solid rgba(168,206,255,.25)!important}
+#app .ds-home-stat-v2,#app .ds-home-action-v2,#app .ds-home-signal{background:#172D4D!important;border:1px solid rgba(168,206,255,.23)!important}
+#app .ds-home-stat-v2:nth-child(2),#app .ds-home-action-v2:nth-child(2){background:#1B3A60!important}
+#app .ds-home-stat-v2:nth-child(3),#app .ds-home-action-v2:nth-child(3){background:#142945!important}
+#app .ds-home-stat-v2:nth-child(4),#app .ds-home-action-v2:nth-child(4){background:#203F68!important}
+#app .ds-home-stat-v2 :where(strong,small),#app .ds-home-action-v2 :where(strong,small,.ds-home-action-icon,.ds-home-action-arrow){color:#EAF2FF!important}
+#app .ds-home-action-v2{
+ display:grid!important;grid-template-columns:42px minmax(0,1fr) 20px!important;
+ align-items:center!important;gap:12px!important;width:100%!important;min-width:0!important;
+ min-height:76px!important;padding:14px 16px!important;text-align:left!important;
+ white-space:normal!important;overflow:visible!important;border-radius:14px!important;
+}
+#app .ds-home-action-copy{display:flex!important;flex-direction:column!important;align-items:flex-start!important;justify-content:center!important;gap:4px!important;min-width:0!important;width:100%!important;white-space:normal!important}
+#app .ds-home-action-copy strong{display:block!important;font-size:14px!important;line-height:1.3!important;white-space:normal!important;overflow-wrap:anywhere!important}
+#app .ds-home-action-copy small{display:block!important;font-size:12px!important;line-height:1.4!important;white-space:normal!important;overflow-wrap:anywhere!important;opacity:.86!important}
+#app .ds-home-action-icon{display:grid!important;place-items:center!important;width:40px!important;height:40px!important;flex:0 0 40px!important;border-radius:12px!important;background:#244B7A!important;color:#EAF2FF!important}
+#app .ds-home-action-arrow{justify-self:end!important;color:#A8CEFF!important}
+#app .ds-home-actions-v2{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important;align-items:stretch!important}
+#app .ds-home-shortcuts-v2{min-width:0!important}
+#app .ds-home-section-head{gap:12px!important;align-items:center!important;flex-wrap:wrap!important}
+#app .ds-home-section-head h2{line-height:1.2!important}
+#app .ds-home-section-link,#app .ds-home-customize-button{min-height:38px!important;padding:8px 12px!important;border-radius:10px!important;background:#1B3558!important;color:#EAF2FF!important}
+#app .ds-home-panel{min-width:0!important}
+#app .ds-home-task-v2,#app .ds-home-recent-v2 .study-hub-feed-item{border-color:rgba(168,206,255,.18)!important}
+#app .ds-home-masthead,#app .ds-home-kicker,#app .ds-home-overline,#app .ds-home-section-kicker{color:#A8CEFF!important}
+#app .ds-home-intro p,#app .ds-home-signal small{color:#B8C9E2!important}
+
+/* Chat repair: preserve DOM order and keep author, text, tools in stable columns. */
+#app #chat-view,#app #chat-view .messages{background:#091426!important}
+#app #chat-view .messages{display:flex!important;flex-direction:column!important;gap:0!important;padding:22px clamp(16px,3vw,42px)!important}
+#app #chat-view .messages>.message,
+#app #chat-view .messages>.message:not(.own),
+#app #chat-view .messages>.message.own{
+ display:grid!important;grid-template-columns:36px minmax(0,1fr)!important;
+ align-items:start!important;gap:10px!important;width:min(100%,980px)!important;
+ min-width:0!important;margin:0 auto!important;padding:12px 0!important;
+ border:0!important;border-radius:0!important;background:transparent!important;
+ box-shadow:none!important;float:none!important;clear:both!important;
+}
+#app #chat-view .messages>.message.own{grid-template-columns:minmax(0,1fr)!important}
+#app #chat-view .message>.avatar{grid-column:1!important;grid-row:1!important;display:grid!important;width:32px!important;height:32px!important;margin:2px 0 0!important}
+#app #chat-view .message>.msg-main{grid-column:2!important;grid-row:1!important;display:block!important;width:100%!important;min-width:0!important;margin:0!important}
+#app #chat-view .message.own>.msg-main{grid-column:1!important;width:min(86%,760px)!important;margin-left:auto!important}
+#app #chat-view .message.own>.avatar{display:none!important}
+#app #chat-view .message>.msg-time-gutter{grid-column:1!important;grid-row:1!important;align-self:start!important;margin-top:5px!important}
+#app #chat-view .message.grouped>.msg-main{grid-column:2!important}
+#app #chat-view .message.grouped.own>.msg-main{grid-column:1!important}
+#app #chat-view .msg-meta{display:flex!important;flex-wrap:wrap!important;align-items:baseline!important;gap:8px!important;margin:0 0 5px!important}
+#app #chat-view .msg-content-row{display:grid!important;grid-template-columns:minmax(0,1fr) auto!important;align-items:start!important;gap:8px!important;width:100%!important;min-width:0!important}
+#app #chat-view .msg-content{display:block!important;min-width:0!important;width:100%!important}
+#app #chat-view .message .msg-body,#app #chat-view .message p.msg-body{
+ display:block!important;width:auto!important;max-width:100%!important;margin:0!important;padding:0!important;
+ color:#EAF2FF!important;background:transparent!important;border:0!important;border-radius:0!important;
+ box-shadow:none!important;line-height:1.65!important;white-space:pre-wrap!important;
+ overflow-wrap:anywhere!important;word-break:normal!important;opacity:1!important;visibility:visible!important;
+}
+#app #chat-view .message .msg-body *{color:inherit!important}
+#app #chat-view .message .msg-content>*{max-width:100%!important}
+#app #chat-view .message .msg-actions{position:relative!important;inset:auto!important;display:flex!important;flex-wrap:wrap!important;max-width:210px!important;z-index:2!important;background:#172D4D!important;border:1px solid rgba(168,206,255,.2)!important;border-radius:10px!important}
+#app #chat-view .message .msg-menu{position:relative!important;justify-self:end!important}
+#app #chat-view .message.own .msg-content-row{grid-template-columns:minmax(0,1fr) auto!important}
+#app #chat-view .message.own .msg-content{text-align:left!important}
+#app #chat-view .message .quote,#app #chat-view .message .file-card,#app #chat-view .message .reaction{background:#172D4D!important;border:1px solid rgba(168,206,255,.22)!important;color:#EAF2FF!important;border-radius:10px!important}
+#app #chat-view .message .msg-meta strong{color:#A8CEFF!important}
+#app #chat-view .message .msg-meta time,#app #chat-view .message .msg-time-gutter{color:#91A8C8!important}
+#app #chat-view .message .mention{color:#A8CEFF!important;background:rgba(57,119,185,.24)!important}
+#app #chat-view .message .reactions{display:flex!important;flex-wrap:wrap!important;gap:6px!important;background:transparent!important;border:0!important}
+#app #chat-view .composer{display:flex!important;align-items:center!important;gap:8px!important;flex-wrap:nowrap!important;background:#12233D!important;border:1px solid rgba(168,206,255,.25)!important;border-radius:16px!important}
+#app #chat-view .composer>input{flex:1 1 auto!important;min-width:0!important;background:transparent!important;color:#EAF2FF!important}
+#app #chat-view .composer .attach,#app #chat-view .composer .tool{flex:0 0 auto!important;min-width:38px!important;min-height:38px!important;display:grid!important;place-items:center!important}
+#app #chat-view .composer .send{flex:0 0 42px!important;width:42px!important;height:42px!important;display:grid!important;place-items:center!important}
+@media(max-width:760px){
+ #app .ds-home-actions-v2{grid-template-columns:1fr!important}
+ #app .ds-home-action-v2{min-height:68px!important}
+ #app #chat-view .messages{padding:14px 12px!important}
+ #app #chat-view .messages>.message{grid-template-columns:30px minmax(0,1fr)!important;padding:10px 0!important}
+ #app #chat-view .messages>.message.own{grid-template-columns:minmax(0,1fr)!important}
+ #app #chat-view .message.own>.msg-main{width:92%!important}
+ #app #chat-view .msg-content-row{grid-template-columns:minmax(0,1fr) auto!important}
+ #app #chat-view .composer{margin:0 8px 10px!important;gap:5px!important;padding:6px!important}
+ #app #chat-view .composer .tool,#app #chat-view .composer .attach{min-width:34px!important;min-height:34px!important}
+}
