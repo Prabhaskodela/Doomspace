@@ -67,7 +67,7 @@ export async function spiritAiRequest(client, payload, { signal, onProgress } = 
   if (!client) throw new Error("Spirit AI isn't connected to this project yet.");
   const { data, error } = await client.auth.getSession();
   if (error || !data.session?.access_token) throw new Error("Sign in again to use Spirit AI.");
-  const files = Array.isArray(payload.files) ? payload.files.slice(0, 3) : payload.file ? [payload.file] : [];
+  const files = Array.isArray(payload.files) && payload.files.length ? payload.files.slice(0, 3) : payload.file ? [payload.file] : [];
   let attachments = payload.attachment ? [payload.attachment] : [];
   if (files.length) {
     const totalBytes = files.reduce((sum, file) => sum + (Number(file.size) || 0), 0);
