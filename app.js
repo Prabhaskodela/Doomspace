@@ -559,30 +559,7 @@ function showApp() {
 
 function renderGlobalBottomNav() {
   const nav = $("global-bottom-nav");
-  if (!nav) return;
-  const items = [
-    ["home", "⌂", "Home", () => openStudyHub("overview")],
-    ["ai", "✦", "AI", openSpiritAi],
-    ["spaces", "▦", "Spaces", () => $("menu-toggle").click()],
-    ["workbench", "✓", "Workbench", () => openStudyHub("planner")],
-    ["knowledge", "▤", "Knowledge", () => openStudyHub("notes")],
-    ["connect", "↗", "Connect", () => openStudyHub("activity")],
-    ["schedule", "◷", "Schedule", () => openStudyHub("timetable")],
-  ];
-  nav.replaceChildren(...items.map(([id, mark, label, action]) => {
-    const active = id === "home" && state.view === "study-hub" && state.hubPage === "overview"
-      || id === "ai" && state.view === "spirit-ai"
-      || id === "spaces" && state.view === "channel"
-      || id === "knowledge" && state.view === "memories"
-      || id === "workbench" && state.view === "study-hub" && state.hubPage === "planner"
-      || id === "knowledge" && state.view === "study-hub" && state.hubPage === "notes"
-      || id === "connect" && state.view === "study-hub" && state.hubPage === "activity"
-      || id === "schedule" && state.view === "study-hub" && state.hubPage === "timetable";
-    return el("button", { class: "global-bottom-item" + (active ? " is-active" : ""), type: "button", "aria-current": active ? "page" : null, onclick: action },
-      el("span", { class: "global-bottom-icon", "aria-hidden": "true", text: mark }),
-      el("span", { text: label }));
-  }));
-  nav.hidden = !state.workspace;
+  if (nav) nav.hidden = true;
 }
 
 /* ---------- Loading data ---------- */
