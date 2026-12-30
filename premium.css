@@ -9762,35 +9762,93 @@ html,body{
   grid-row:2!important;
 }
 
-/* FINAL SIDEBAR HEADER FIX:
-   Position the brand header across the entire nav shell, independent of
-   conflicting legacy grid-column rules that left the rail's header cell empty. */
+/* Correct navigation grid: masthead on row one, rail and channel sidebar below it.
+   Keep all three elements in normal grid flow; do not overlay the header or pad
+   the sidebar/rail to compensate for an incorrect grid row. */
 #app.app>#nav.nav{
   position:relative!important;
   display:grid!important;
   grid-template-columns:66px minmax(0,1fr)!important;
   grid-template-rows:68px minmax(0,1fr)!important;
+  width:300px!important;
+  min-width:300px!important;
+  max-width:300px!important;
+  height:100%!important;
+  min-height:0!important;
+  overflow:hidden!important;
 }
 #app.app>#nav.nav>.nav-brand{
-  position:absolute!important;
-  top:0!important;left:0!important;right:0!important;
-  grid-column:auto!important;grid-row:auto!important;
+  position:relative!important;
+  inset:auto!important;
+  grid-column:1 / -1!important;
+  grid-row:1!important;
   display:flex!important;
-  width:100%!important;min-width:0!important;max-width:none!important;
-  height:68px!important;min-height:68px!important;max-height:68px!important;
-  margin:0!important;padding:0 18px!important;
+  width:100%!important;
+  min-width:0!important;
+  max-width:none!important;
+  height:68px!important;
+  min-height:68px!important;
+  max-height:68px!important;
+  margin:0!important;
+  padding:0 16px!important;
   box-sizing:border-box!important;
-  background:#151518!important;
-  border-bottom:1px solid #ffffff14!important;
-  z-index:20!important;
+  z-index:2!important;
 }
 #app.app>#nav.nav>.rail{
-  grid-column:1!important;grid-row:1 / -1!important;
-  padding-top:80px!important;
+  position:relative!important;
+  inset:auto!important;
+  grid-column:1!important;
+  grid-row:2!important;
+  width:66px!important;
+  height:100%!important;
+  min-height:0!important;
+  padding:12px 8px!important;
   box-sizing:border-box!important;
+  overflow-x:hidden!important;
+  overflow-y:auto!important;
 }
 #app.app>#nav.nav>.sidebar{
-  grid-column:2!important;grid-row:1 / -1!important;
-  padding-top:68px!important;
+  position:relative!important;
+  grid-column:2!important;
+  grid-row:2!important;
+  min-width:0!important;
+  min-height:0!important;
+  height:100%!important;
+  padding:0!important;
   box-sizing:border-box!important;
+}
+/* This header is intentionally empty in the markup; it was reserving a second
+   blank strip above the channel list. */
+#app.app>#nav.nav>.sidebar>.ws-header[aria-hidden="true"]{
+  display:none!important;
+}
+@media(max-width:760px){
+  #app.app>#nav.nav{
+    display:flex!important;
+    flex-direction:column!important;
+    width:min(340px,90vw)!important;
+    min-width:0!important;
+    max-width:90vw!important;
+  }
+  #app.app>#nav.nav>.nav-brand{
+    flex:0 0 64px!important;
+    height:64px!important;
+    min-height:64px!important;
+  }
+  #app.app>#nav.nav>.rail{
+    width:100%!important;
+    height:58px!important;
+    min-height:58px!important;
+    flex:0 0 58px!important;
+    flex-direction:row!important;
+    padding:8px 12px!important;
+    overflow-x:auto!important;
+    overflow-y:hidden!important;
+  }
+  #app.app>#nav.nav>.rail .rail-list{flex-direction:row!important}
+  #app.app>#nav.nav>.sidebar{
+    flex:1 1 auto!important;
+    width:100%!important;
+    min-height:0!important;
+  }
 }
