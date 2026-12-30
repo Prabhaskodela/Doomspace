@@ -1056,7 +1056,8 @@ function renderHeader() {
   }
   document.querySelector(".channel-header")?.classList.toggle("special-view-header", ["spirit-ai", "memories", "admin", "study-hub"].includes(state.view));
   document.querySelector(".channel-title").hidden = !channel && !special;
-  document.querySelector(".tabs").hidden = !channel;
+  // These tabs belong only to channel spaces (Chit Chat and semester subjects), never Spirit AI or other standalone views.
+  document.querySelector(".tabs").hidden = !channel || state.view !== "channel";
   const toolbar = $("subject-toolbar");
   if (toolbar) {
     const subjects = state.semesters.flatMap((semester) => state.channels
