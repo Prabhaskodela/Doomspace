@@ -3762,10 +3762,11 @@ function renderSpiritAiView() {
     type: "file",
     accept: "application/pdf,image/png,image/jpeg,image/webp",
     hidden: true,
+    multiple: true,
   });
   const fileLabel = el("label", {
     class: "attach spirit-ai-attach",
-    title: "Attach one PDF or image (up to 4 MB)",
+    title: "Attach up to 3 PDFs or images (4 MB total)",
     "aria-label": "Attach a PDF or image",
   }, fileInput, "＋");
   const fileRow = el("div", { class: "spirit-ai-file-row", hidden: true });
@@ -3774,22 +3775,24 @@ function renderSpiritAiView() {
     type: "button",
     "aria-label": "Remove attachment",
   }, "×");
-  let attachedFile = null;
-  const setAttachedFile = (file) => {
-    attachedFile = file;
-    fileRow.hidden = !file;
+  let attachedFiles = [];
+  const setAttachedFiles = (files) => {
+    attachedFiles = files;
+    fileRow.hidden = !files.length;
     fileRow.replaceChildren(
-      file ? el("span", { text: "📎 " + file.name + " · " + formatSpiritAiFileSize(file.size) + " · ready to send" }) : null,
-      file ? removeFile : null,
+      files.length ? el("span", { text: "📎 " + files.map(file => file.name).join(", ") + " · " + formatSpiritAiFileSize(files.reduce((sum, file) => sum + file.size, 0)) + " · ready to send" }) : null,
+      files.length ? removeFile : null,
     );
   };
   removeFile.addEventListener("click", () => {
-    setAttachedFile(null);
+    setAttachedFiles([]);
     fileInput.value = "";
   });
   fileInput.addEventListener("change", () => {
-    const file = fileInput.files?.[0];
-    if (!file) return;
+    const files = Array.from(fileInput.files || []);
+    if (!files.length) return;
+    if (files.length > 3) { fileInput.value = ""; return toast("Choose up to 3 documents at a time."); }
+    if (files.reduce((sum, file) => sum + file.size, 0) > SPIRIT_AI_MAX_FILE_BYTES) { fileInput.value = ""; return toast("Keep the combined attachment size under 4 MB."); }
     if (state.ai.provider === "groq") {
       fileInput.value = "";
       return toast("Groq is text-only. Choose Smart Auto or Gemini to attach PDFs or images.");
@@ -3798,34 +3801,27 @@ function renderSpiritAiView() {
       fileInput.value = "";
       return toast("Smart Auto needs a saved Gemini key for images and scanned PDFs. Add Gemini in AI Assistant settings.");
     }
-    if (!spiritAiMimeType(file)) {
-      fileInput.value = "";
-      return toast("Attach a PDF, PNG, JPEG, or WebP file.");
+    for (const file of files) {
+      if (!spiritAiMimeType(file)) { fileInput.value = ""; return toast("Attach only PDF, PNG, JPEG or WebP files."); }
+      if (!file.size) { fileInput.value = ""; return toast("One selected file is empty."); }
+      if (file.size > SPIRIT_AI_MAX_FILE_BYTES) { fileInput.value = ""; return toast("Keep each attachment under 4 MB."); }
     }
-    if (!file.size) {
-      fileInput.value = "";
-      return toast("This file is empty. Choose another file.");
-    }
-    if (file.size > SPIRIT_AI_MAX_FILE_BYTES) {
-      fileInput.value = "";
-      return toast("AI Assistant accepts files up to 4 MB for now.");
-    }
-    setAttachedFile(file);
+    setAttachedFiles(files);
   });
   const form = el("form", {
     class: "composer spirit-ai-form",
     onsubmit: (event) => {
       event.preventDefault();
       if (state.spiritAiBusy) return;
-      const prompt = input.value.trim() || (attachedFile
-        ? "Read this file, solve the question, explain the steps, and include Python code when useful."
+      const prompt = input.value.trim() || (attachedFiles.length
+        ? "Analyze these documents together. Compare their key information, identify connections and differences, and answer using evidence from the files."
         : "");
       if (!prompt) return;
-      const file = attachedFile;
+      const files = attachedFiles.slice();
       input.value = "";
-      setAttachedFile(null);
+      setAttachedFiles([]);
       fileInput.value = "";
-      sendSpiritAi(prompt, file);
+      sendSpiritAi(prompt, files);
     },
   }, fileLabel, input, el("button", {
     class: "send",
@@ -3877,12 +3873,13 @@ function renderSpiritAiThread() {
   box.scrollTop = box.scrollHeight;
 }
 
-async function sendSpiritAi(prompt, file) {
+async function sendSpiritAi(prompt, files = []) {
+  files = Array.isArray(files) ? files : files ? [files] : [];
   const workspace = state.workspace;
   if (!workspace || state.view !== "spirit-ai" || state.spiritAiBusy) return;
   const thread = spiritAiThreadFor(workspace.id);
   const history = relevantAiHistory(thread, prompt, 8);
-  const userMessage = { role: "user", text: prompt, ...(file ? { attachmentName: file.name } : {}) };
+  const userMessage = { role: "user", text: prompt, ...(files.length ? { attachmentName: files.map(file => file.name).join(", ") } : {}) };
   const answer = { role: "model", text: "", pending: true };
   thread.push(userMessage, answer);
   state.spiritAiBusy = true;
@@ -3892,10 +3889,10 @@ async function sendSpiritAi(prompt, file) {
       workspaceId: workspace.id,
       prompt,
       history,
-      file,
+      files,
       provider: state.ai.provider || "gemini",
       approvedMemories: relevantApprovedMemories((await supabase.from("spirit_ai_memories").select("memory").eq("user_id", state.user.id).order("created_at", { ascending: false }).limit(20)).data?.map((item) => item.memory) || [], prompt),
-      onProgress: file ? ({ stage, percent = 0 }) => {
+      onProgress: files.length ? ({ stage, percent = 0 }) => {
         const progress = Math.floor(percent / 5) * 5;
         const status = stage === "preparing"
           ? `Preparing file… ${progress}%`
@@ -3923,7 +3920,7 @@ async function sendSpiritAi(prompt, file) {
     if (state.workspace?.id === workspace.id && state.view === "spirit-ai") renderSpiritAiThread();
 
     void supabase.from("spirit_ai_messages").insert([
-      { user_id: state.user.id, workspace_id: workspace.id, role: "user", content: prompt, attachment_name: file?.name || null },
+      { user_id: state.user.id, workspace_id: workspace.id, role: "user", content: prompt, attachment_name: files.length ? files.map(file => file.name).join(", ").slice(0, 255) : null },
       { user_id: state.user.id, workspace_id: workspace.id, role: "model", content: (answer.text + (answer.provider ? "\n\n[Answered by " + (answer.provider === "groq" ? "Groq" : "Gemini") + "]" : "")).slice(0, 30000) },
     ]).then(({ error }) => {
       if (error) console.warn("Spirit AI history could not be synced:", error.message);
