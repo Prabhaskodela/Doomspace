@@ -3373,14 +3373,11 @@ function openSpiritAi() {
   Object.assign(state, { view: "spirit-ai", channel: null, messages: [], files: [], reactions: [] });
   renderGlobalBottomNav();
   closePanels();
-  $("empty-main").hidden = true;
-  $("chat-view").hidden = true;
-  $("files-view").hidden = true;
-  $("ai-view").hidden = true;
-  $("spirit-ai-view").hidden = false;
-  $("memories-view").hidden = true;
-  $("admin-view").hidden = true;
-  $("study-hub-view").hidden = true;
+  // Enforce one active main-canvas view; no hidden section may remain layered.
+  for (const id of ["empty-main", "chat-view", "files-view", "ai-view", "memories-view", "admin-view", "study-hub-view", "spirit-ai-view"]) {
+    $(id).hidden = id !== "spirit-ai-view";
+  }
+  state.tab = "chat";
   renderSidebar();
   renderHeader();
   refreshStorage();
