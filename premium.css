@@ -5414,3 +5414,42 @@ body{background-image:radial-gradient(ellipse at 50% -24%,#85879b16,transparent 
 .ds-home-recent-v2 .study-hub-feed-item p{margin:6px 0 0;color:#c1c2cc;font-size:12px;line-height:1.5}
 @media(max-width:820px){.ds-home-hero-v2{grid-template-columns:1fr;min-height:0}.ds-home-masthead{grid-column:auto}.ds-home-signal{max-width:none}.ds-home-capture-v2{grid-column:auto}}
 @media(max-width:620px){.ds-home-hero-v2{padding:23px 17px!important;border-radius:21px!important;gap:20px}.ds-home-intro h1{font-size:clamp(40px,12vw,58px)}.ds-home-capture-v2{grid-template-columns:1fr}.ds-home-capture-label{padding:0}.ds-home-capture-v2 button{width:100%}.ds-home-stats-v2{grid-template-columns:repeat(2,minmax(0,1fr))}.ds-home-layout-v2{grid-template-columns:1fr}.ds-home-stat-v2{min-height:100px}.ds-home-task-v2{grid-template-columns:28px minmax(0,1fr)}.ds-home-task-v2 small{grid-column:2}}
+
+
+/* Button contrast pass — replace electric blue defaults with restrained graphite/silver. */
+.study-hub-view button,.study-hub button,.main button{
+  color:#e9eaf0;
+}
+.study-hub-view button:not(.study-hub-primary):not(.study-hub-text-button):not(.ds-home-section-link):not(.ds-home-pin),
+.study-hub button:not(.study-hub-primary):not(.study-hub-text-button):not(.ds-home-section-link):not(.ds-home-pin),
+.main button:not(.send):not(.command-palette-toggle):not(.study-hub-primary):not(.study-hub-text-button):not(.ds-home-section-link):not(.ds-home-pin){
+  background-color:#20222b;
+  border-color:#ffffff20;
+  color:#ececf2;
+  box-shadow:none;
+}
+.study-hub-view button:not(.study-hub-primary):not(.study-hub-text-button):not(.ds-home-section-link):not(.ds-home-pin):hover,
+.study-hub button:not(.study-hub-primary):not(.study-hub-text-button):not(.ds-home-section-link):not(.ds-home-pin):hover,
+.main button:not(.send):not(.command-palette-toggle):not(.study-hub-primary):not(.study-hub-text-button):not(.ds-home-section-link):not(.ds-home-pin):hover{
+  background-color:#2b2e39;
+  border-color:#c5c7d64a;
+  color:#ffffff;
+}
+.study-hub-view button:focus-visible,.main button:focus-visible{
+  outline:2px solid #c3c5d2!important;
+  outline-offset:2px;
+}
+.study-hub-view .study-hub-primary,.study-hub-view .ds-home-capture-v2 button,
+.study-hub .study-hub-primary{
+  background:linear-gradient(145deg,#e1e2e9,#bfc1cd)!important;
+  border:1px solid #f0f1f5!important;
+  color:#15161c!important;
+  font-weight:750;
+}
+.study-hub-view .study-hub-primary:hover,.study-hub-view .ds-home-capture-v2 button:hover,
+.study-hub .study-hub-primary:hover{
+  background:#f2f3f7!important;color:#101116!important;
+}
+.ds-home-action-v2,.ds-home-pin{color:#ededf3!important}
+.ds-home-action-v2 .ds-home-action-copy strong{color:#f1f1f5!important}
+.ds-home-action-v2 .ds-home-action-copy small{color:#aeb0bc!important}
