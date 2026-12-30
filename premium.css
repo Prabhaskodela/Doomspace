@@ -5570,83 +5570,76 @@ button:disabled{opacity:.48;cursor:not-allowed}
 }
 
 
-/* Accessible charcoal monochrome finish — graphite surfaces, silver accents. */
+
+/* Graphite Glass — translucent layered surfaces with restrained silver highlights. */
 :root{
- color-scheme:dark!important;
- --bg:#191919!important;--rail:#202020!important;--side:#252525!important;--main:#1d1d1d!important;
- --raised:#303030!important;--line:#ffffff20!important;--text:#f3f3f3!important;
- --muted:#c0c0c0!important;--subtle:#969696!important;
- --pink:#d0d0d0!important;--violet:#c8c8c8!important;--mint:#d0d0d0!important;
- --amber:#d0d0d0!important;--danger:#d0d0d0!important;
- --accent:#d0d0d0!important;--accent-2:#bdbdbd!important;--accent-soft:#e4e4e4!important;
- --accent-glow:#ffffff16!important;
+ --bg:#15171b!important;--rail:#191c21!important;--side:#20242a!important;--main:#181b20!important;
+ --raised:#292e35!important;--line:#ffffff22!important;--text:#f2f4f7!important;
+ --muted:#b8bec8!important;--subtle:#858d99!important;
 }
-html,body,#app{background:#191919!important;color:#f3f3f3!important}
-/* Do not apply a page-wide filter: it can flatten contrast and affect overlays. */
-#app :where(button,[role="button"],input,textarea,select){accent-color:#d0d0d0!important}
-#app :where(.btn.primary,.send,.study-hub-primary,.ds-home-capture-v2 button,[type="submit"]){
- background:linear-gradient(145deg,#e0e0e0,#bcbcbc)!important;
- border:1px solid #f0f0f0!important;color:#181818!important;
- box-shadow:0 6px 18px #0005!important;font-weight:700!important;
+html,body{background:#15171b!important}
+body{
+ background:
+  radial-gradient(ellipse at 12% 0%,#aeb8c51a 0,transparent 34%),
+  radial-gradient(ellipse at 88% 14%,#8c98a712 0,transparent 30%),
+  linear-gradient(145deg,#171a1f 0%,#121519 58%,#1a1d22 100%) fixed!important;
 }
-#app :where(.btn.primary,.send,.study-hub-primary,.ds-home-capture-v2 button,[type="submit"]):hover{
- background:#f1f1f1!important;color:#111!important;
+#app{background:transparent!important}
+#app :where(.nav,.members,.channel-header,.study-hub,.study-hub-view,.main){
+ background:rgba(27,30,36,.76)!important;
+ border-color:#ffffff18!important;
 }
-#app :where(button:not(.btn.primary):not(.send):not(.study-hub-primary):not([type="submit"])){
- background-color:#343434!important;border-color:#ffffff26!important;color:#f0f0f0!important;
+#app :where(.nav,.members){
+ backdrop-filter:blur(22px) saturate(115%)!important;
+ -webkit-backdrop-filter:blur(22px) saturate(115%)!important;
 }
-#app :where(button:not(.btn.primary):not(.send):not(.study-hub-primary):not([type="submit"])):hover{
- background-color:#414141!important;border-color:#ffffff48!important;color:#fff!important;
+#app :where(.channel-header){
+ backdrop-filter:blur(18px)!important;-webkit-backdrop-filter:blur(18px)!important;
 }
-#app :where(input,textarea,select){background-color:#292929!important;color:#f3f3f3!important;border-color:#ffffff2b!important}
-#app :where(a){color:#dedede!important}
+#app :where(.study-hub-card,.ds-home-panel,.ds-home-stat-v2,.ds-home-signal,.study-hub-stat){
+ background:linear-gradient(145deg,rgba(62,68,78,.48),rgba(35,39,46,.66))!important;
+ border:1px solid rgba(235,239,245,.14)!important;
+ box-shadow:0 14px 38px rgba(0,0,0,.22),inset 0 1px 0 rgba(255,255,255,.055)!important;
+ backdrop-filter:blur(18px) saturate(120%)!important;
+ -webkit-backdrop-filter:blur(18px) saturate(120%)!important;
+}
 #app :where(.ds-home-hero-v2){
- background:radial-gradient(ellipse at 82% 0%,#ffffff14,transparent 44%),linear-gradient(135deg,#3a3a3a,#292929 58%,#222)!important;
- border-color:#ffffff28!important;
+ background:
+  radial-gradient(ellipse at 80% 0%,rgba(224,231,240,.15),transparent 44%),
+  linear-gradient(130deg,rgba(91,99,111,.58),rgba(39,43,51,.76) 56%,rgba(27,30,36,.84))!important;
+ border:1px solid rgba(245,247,250,.2)!important;
+ box-shadow:0 22px 56px rgba(0,0,0,.28),inset 0 1px 0 rgba(255,255,255,.09)!important;
+ backdrop-filter:blur(22px)!important;-webkit-backdrop-filter:blur(22px)!important;
 }
-#app :where(.ds-home-signal,.ds-home-panel,.ds-home-stat-v2,.study-hub-card,.study-hub-stat){
- background:linear-gradient(145deg,#303030,#252525)!important;border-color:#ffffff24!important;
+#app :where(.ds-home-action-v2,.ds-home-pin,.ds-home-section-link,.spirit-ai-suggestion){
+ background:rgba(77,83,93,.28)!important;
+ border:1px solid rgba(235,239,245,.16)!important;
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.045)!important;
+ backdrop-filter:blur(12px)!important;-webkit-backdrop-filter:blur(12px)!important;
 }
-#app :where(.ds-home-action-v2){
- display:grid!important;grid-template-columns:34px minmax(0,1fr) 20px!important;
- align-items:center!important;gap:11px!important;width:100%!important;min-width:0!important;
- min-height:64px!important;padding:11px 13px!important;
- border:1px solid #ffffff2b!important;border-radius:13px!important;
- background:#303030!important;color:#f4f4f4!important;text-align:left!important;
+#app :where(.ds-home-action-v2:hover,.ds-home-pin:hover,.ds-home-section-link:hover,.spirit-ai-suggestion:hover){
+ background:rgba(112,119,131,.32)!important;border-color:rgba(245,247,250,.28)!important;
 }
 #app :where(.ds-home-action-v2 > span:first-child){
- display:grid!important;place-items:center!important;width:32px!important;height:32px!important;
- min-width:32px!important;margin:0!important;padding:0!important;
- border:1px solid #ffffff28!important;border-radius:10px!important;
- background:#414141!important;color:#f1f1f1!important;font-size:17px!important;
+ background:rgba(190,197,208,.12)!important;border-color:#ffffff25!important;
 }
-#app :where(.ds-home-action-v2 > .ds-home-action-copy){
- display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:4px!important;
- align-content:center!important;justify-items:start!important;
- width:auto!important;min-width:0!important;height:auto!important;min-height:0!important;
- margin:0!important;padding:0!important;border:0!important;border-radius:0!important;
- background:transparent!important;color:#f4f4f4!important;
+#app :where(.ds-home-customize-panel,.ds-home-customize-button,.spirit-ai-form,.spirit-ai-retry){
+ background:rgba(49,54,63,.66)!important;border-color:#ffffff24!important;
+ backdrop-filter:blur(16px)!important;-webkit-backdrop-filter:blur(16px)!important;
 }
-#app :where(.ds-home-action-v2 .ds-home-action-copy strong){
- display:block!important;width:auto!important;height:auto!important;margin:0!important;
- color:#f7f7f7!important;font-size:12px!important;line-height:1.4!important;font-weight:700!important;
+#app :where(input,textarea,select){
+ background:rgba(25,28,33,.82)!important;border-color:#ffffff26!important;
 }
-#app :where(.ds-home-action-v2 .ds-home-action-copy small){
- display:block!important;width:auto!important;height:auto!important;margin:0!important;
- color:#c2c2c2!important;font-size:10px!important;line-height:1.5!important;
+#app :where(.btn.primary,.send,.study-hub-primary,.ds-home-capture-v2 button,[type="submit"]){
+ background:linear-gradient(145deg,#e3e6eb,#b9c0ca)!important;
+ border:1px solid rgba(255,255,255,.82)!important;color:#171a1f!important;
+ box-shadow:0 8px 22px rgba(0,0,0,.24),inset 0 1px 0 #ffffff!important;
 }
-#app :where(.ds-home-action-v2 > .ds-home-action-arrow){
- display:grid!important;place-items:center!important;width:20px!important;height:24px!important;
- margin:0!important;padding:0!important;border:0!important;border-radius:0!important;
- background:transparent!important;color:#c8c8c8!important;font-size:14px!important;
+#app :where(.btn.primary:hover,.send:hover,.study-hub-primary:hover,.ds-home-capture-v2 button:hover,[type="submit"]:hover){
+ background:#f0f2f5!important;color:#111418!important;
 }
-#app :where(.ds-home-action-v2:hover){background:#3b3b3b!important;border-color:#ffffff48!important;transform:translateY(-1px)}
-#app :where(.ds-home-actions-v2){display:grid!important;grid-template-columns:1fr!important;gap:9px!important}
-#app :where(.ds-home-customize-button,.ds-home-customize-panel,.ds-home-customize-option){
- background-color:#303030!important;border-color:#ffffff2b!important;color:#eeeeee!important;
+@media(prefers-reduced-transparency:reduce){
+ #app :where(.study-hub-card,.ds-home-panel,.ds-home-stat-v2,.ds-home-signal,.ds-home-hero-v2,.ds-home-action-v2,.ds-home-pin,.ds-home-section-link,.spirit-ai-suggestion,.ds-home-customize-panel,.spirit-ai-form){
+  backdrop-filter:none!important;-webkit-backdrop-filter:none!important;background-color:#292e35!important;
+ }
 }
-#app :where(.spirit-ai-suggestion){background:#303030!important;border-color:#ffffff2b!important;color:#f0f0f0!important}
-#app :where(.spirit-ai-suggestion:hover){background:#414141!important;border-color:#ffffff4a!important}
-#app :where(.spirit-ai-suggestion strong){color:#f7f7f7!important}
-#app :where(.spirit-ai-suggestion span){color:#c4c4c4!important}
-@media(max-width:640px){#app :where(.ds-home-action-v2){min-height:62px!important;padding:10px!important}}
