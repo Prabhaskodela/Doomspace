@@ -10417,3 +10417,133 @@ body > #ws-menu .ws-menu-workspace small{
     max-height:calc(100dvh - 24px)!important;
   }
 }
+
+
+/* Spirit AI + Ask AI full-canvas layout, shared with the restored chat surface. */
+#app .main:has(#ai-view:not([hidden])),
+#app .main:has(#spirit-ai-view:not([hidden])){
+  min-width:0!important;min-height:0!important;height:100%;overflow:hidden!important;
+  background:#252B2F!important;
+}
+#app #ai-view.ai-view,
+#app #spirit-ai-view.spirit-ai-view{
+  flex:1 1 0!important;width:100%!important;min-width:0!important;min-height:0!important;
+  height:100%!important;max-height:none!important;display:flex;flex-direction:column;
+  overflow:hidden!important;box-sizing:border-box!important;
+  background:#252B2F!important;color:#F2F0EE!important;
+}
+#app #ai-view[hidden],#app #spirit-ai-view[hidden]{display:none!important}
+#app #ai-view .ask-ai-toolbar{
+  flex:0 0 auto!important;width:100%!important;box-sizing:border-box!important;
+  padding:12px 20px!important;background:#202528!important;border-bottom:1px solid #695044!important;
+}
+#app #ai-view .ai-thread,
+#app #spirit-ai-view .spirit-ai-thread{
+  flex:1 1 0!important;width:100%!important;min-width:0!important;min-height:0!important;
+  height:auto!important;max-height:none!important;box-sizing:border-box!important;
+  overflow-y:auto!important;overflow-x:hidden!important;
+  padding:clamp(16px,3vw,34px) clamp(14px,4vw,48px)!important;
+  background:transparent!important;
+}
+#app #ai-view .ask-msg,
+#app #spirit-ai-view .ask-msg{
+  max-width:min(860px,88%)!important;box-sizing:border-box!important;
+  border:1px solid #695044!important;border-radius:15px!important;
+  background:#382F30!important;color:#F2F0EE!important;
+}
+#app #ai-view .ask-msg.own,
+#app #spirit-ai-view .ask-msg.own{
+  align-self:flex-end!important;background:#49352F!important;color:#F2F0EE!important;
+}
+#app #ai-view .ask-ai-composer{
+  flex:0 0 auto!important;width:min(1040px,100%)!important;box-sizing:border-box!important;
+  margin:0 auto max(16px,env(safe-area-inset-bottom))!important;padding:10px 16px!important;
+  border:1px solid #695044!important;border-radius:18px!important;background:#202528!important;
+}
+#app #ai-view .ask-ai-composer>input{
+  min-width:0!important;flex:1 1 auto!important;color:#F2F0EE!important;
+}
+#app #ai-view .ask-ai-composer .send,
+#app #spirit-ai-view .spirit-ai-form .send{
+  flex:0 0 44px!important;width:44px!important;height:44px!important;
+  background:#49352F!important;border:1px solid #695044!important;color:#F2F0EE!important;
+}
+#app #spirit-ai-view .spirit-ai-composer-wrap{
+  flex:0 0 auto!important;width:100%!important;max-width:none!important;
+  box-sizing:border-box!important;padding:10px clamp(12px,3vw,28px) max(16px,env(safe-area-inset-bottom))!important;
+  background:#202528!important;border-top:1px solid #695044!important;
+}
+#app #spirit-ai-view .spirit-ai-form{
+  width:min(1040px,100%)!important;margin:0 auto!important;
+  box-sizing:border-box!important;background:#202528!important;border-color:#695044!important;
+}
+#app #spirit-ai-view .spirit-ai-welcome{min-height:100%!important;width:min(900px,100%)!important}
+#app #spirit-ai-view .spirit-ai-suggestions{width:min(760px,100%)!important}
+#app #spirit-ai-view .spirit-ai-suggestion{
+  background:#382F30!important;border:1px solid #695044!important;color:#F2F0EE!important;
+}
+#app #spirit-ai-view .spirit-ai-suggestion:hover{
+  background:#49352F!important;border-color:#f0a9c2!important;
+}
+#app #ai-view .ai-empty-state{margin:auto!important;max-width:720px!important;text-align:center!important}
+
+/* Restore a visible, viewport-contained settings popover after it is portaled to body. */
+body>#ws-menu,body>#account-settings{
+  position:fixed!important;z-index:2147483000!important;box-sizing:border-box!important;
+  width:min(320px,calc(100vw - 24px))!important;max-width:calc(100vw - 24px)!important;
+  max-height:calc(100dvh - 24px)!important;overflow-x:hidden!important;overflow-y:auto!important;
+  padding:9px!important;border:1px solid #695044!important;border-radius:15px!important;
+  background:#202528!important;color:#F2F0EE!important;
+  box-shadow:0 22px 60px #000b!important;
+}
+body>#ws-menu[hidden],body>#account-settings[hidden]{display:none!important}
+body>#ws-menu button,body>#account-settings button{
+  color:#F2F0EE!important;border-radius:10px!important;
+}
+body>#ws-menu button:hover,body>#account-settings button:hover{
+  background:#49352F!important;border-color:#f0a9c2!important;color:#fff!important;
+}
+body>#account-settings .account-settings-heading{color:#C7A46B!important}
+
+/* Unified sidebar controls: Spirit AI bronze base and light-pink hover glow. */
+#app .sidebar .spirit-ai-link,
+#app .sidebar .memories-link,
+#app .sidebar .channel,
+#app .sidebar .add-semester,
+#app .sidebar .category-head .row-actions button,
+#app .sidebar .channel .row-actions button,
+#app .rail .rail-btn{
+  background:#49352F!important;border:1px solid #695044!important;color:#F2F0EE!important;
+  border-radius:11px!important;transition:background .18s ease,border-color .18s ease,color .18s ease,box-shadow .18s ease,transform .18s ease!important;
+}
+#app .sidebar .channel{background:#49352F!important}
+#app .sidebar .channel-link{background:transparent!important;color:inherit!important;border:0!important}
+#app .sidebar .spirit-ai-link>span,
+#app .sidebar .memories-link>span{background:#382F30!important;border-color:#695044!important;color:#C7A46B!important}
+#app .sidebar .channel.is-active,
+#app .sidebar .spirit-ai-link.is-active,
+#app .sidebar .memories-link.is-active,
+#app .rail .rail-btn.is-active{
+  background:#49352F!important;border-color:#C7A46B!important;color:#fff!important;
+  box-shadow:inset 3px 0 #C7A46B,0 0 0 1px #C7A46B22!important;
+}
+#app .sidebar .spirit-ai-link:hover,
+#app .sidebar .memories-link:hover,
+#app .sidebar .channel:hover,
+#app .sidebar .add-semester:hover,
+#app .sidebar .category-head .row-actions button:hover,
+#app .sidebar .channel .row-actions button:hover,
+#app .rail .rail-btn:hover,
+#app .sidebar button:focus-visible,
+#app .rail button:focus-visible{
+  background:#f0a9c2!important;background-image:none!important;
+  border-color:#ffd0df!important;color:#30232a!important;
+  box-shadow:0 0 0 1px #f0a9c266,0 0 18px #f0a9c255!important;
+  transform:translateY(-1px);
+}
+@media(max-width:760px){
+  #app #ai-view .ai-thread,#app #spirit-ai-view .spirit-ai-thread{padding:14px 12px!important}
+  #app #ai-view .ask-msg,#app #spirit-ai-view .ask-msg{max-width:94%!important}
+  #app #ai-view .ask-ai-composer{margin:0 10px max(10px,env(safe-area-inset-bottom))!important;width:auto!important}
+  #app #spirit-ai-view .spirit-ai-composer-wrap{padding:9px 10px max(10px,env(safe-area-inset-bottom))!important}
+}
