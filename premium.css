@@ -9184,3 +9184,64 @@ body{
 /* Never allow standalone Spirit AI to show the channel-only segmented tabs. */
 #app .channel-header .tabs[hidden]{display:none!important}
 #app .channel-header:not(:has(.channel-title:not([hidden]))) .tabs{display:none!important}
+
+
+/* Spirit AI navigation + tab visibility: explicit final overrides.
+   The channel tabs must never render in standalone Spirit AI. Keep the
+   workspace rail and channel sidebar visible instead of collapsing .nav. */
+#app .channel-header .tabs[hidden],
+#app.spirit-ai-open .channel-header .tabs,
+#app:has(#spirit-ai-view:not([hidden])) .channel-header .tabs{
+  display:none!important;visibility:hidden!important;pointer-events:none!important;
+}
+#app.spirit-ai-open,
+#app:has(#spirit-ai-view:not([hidden])){
+  grid-template-columns:72px 248px minmax(0,1fr)!important;
+  grid-template-rows:minmax(0,1fr)!important;
+}
+#app.spirit-ai-open .nav,
+#app:has(#spirit-ai-view:not([hidden])) .nav{display:contents!important}
+#app.spirit-ai-open .rail,
+#app:has(#spirit-ai-view:not([hidden])) .rail{
+  display:flex!important;grid-column:1!important;grid-row:1!important;
+  position:relative!important;inset:auto!important;visibility:visible!important;
+  transform:none!important;z-index:5!important;min-width:0!important;
+}
+#app.spirit-ai-open .sidebar,
+#app:has(#spirit-ai-view:not([hidden])) .sidebar{
+  display:flex!important;grid-column:2!important;grid-row:1!important;
+  position:relative!important;inset:auto!important;visibility:visible!important;
+  transform:none!important;opacity:1!important;pointer-events:auto!important;
+  width:auto!important;min-width:0!important;height:100%!important;
+  z-index:4!important;
+}
+#app.spirit-ai-open>.main,
+#app:has(#spirit-ai-view:not([hidden]))>.main{
+  grid-column:3!important;grid-row:1!important;position:relative!important;
+  width:auto!important;min-width:0!important;max-width:none!important;
+  height:100%!important;min-height:0!important;overflow:hidden!important;
+  z-index:1!important;
+}
+#app.spirit-ai-open #spirit-ai-view:not([hidden]),
+#app:has(#spirit-ai-view:not([hidden])) #spirit-ai-view:not([hidden]){
+  position:relative!important;inset:auto!important;display:flex!important;
+  grid-column:auto!important;grid-row:auto!important;
+  width:100%!important;min-width:0!important;max-width:100%!important;
+  height:100%!important;min-height:0!important;margin:0!important;
+}
+/* Keep navigation available in Spirit AI on narrow screens too. */
+@media(max-width:760px){
+ #app.spirit-ai-open,
+ #app:has(#spirit-ai-view:not([hidden])){
+   grid-template-columns:58px minmax(150px,190px) minmax(0,1fr)!important;
+   grid-template-rows:minmax(0,1fr)!important;
+ }
+ #app.spirit-ai-open .nav,
+ #app:has(#spirit-ai-view:not([hidden])) .nav{display:contents!important}
+ #app.spirit-ai-open .rail,
+ #app:has(#spirit-ai-view:not([hidden])) .rail{display:flex!important;grid-column:1!important}
+ #app.spirit-ai-open .sidebar,
+ #app:has(#spirit-ai-view:not([hidden])) .sidebar{display:flex!important;grid-column:2!important}
+ #app.spirit-ai-open>.main,
+ #app:has(#spirit-ai-view:not([hidden]))>.main{grid-column:3!important}
+}
