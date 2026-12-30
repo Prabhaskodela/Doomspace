@@ -1181,7 +1181,7 @@ function summaryDetails(file) {
 
 // Archived files (update 004) were moved off Supabase to free up space; their name, sharer and AI summary
 // stay, and they still open on devices whose backup has them.
-function fileCard(file, full = false) {
+function fileCard(file, full = false, messageMenu = null) {
   const archived = Boolean(file.archived_at);
   const image = file.mime.startsWith("image/") && !archived;
   const extension = (file.name.split(".").pop() || "FILE").toUpperCase().slice(0, 5);
@@ -1203,6 +1203,7 @@ function fileCard(file, full = false) {
     previewNode,
     el("div", { class: "file-info" }, el("strong", { text: file.name, title: file.name }), note),
     actions,
+    messageMenu,
     file.summary ? summaryDetails(file) : null);
   if (image) fileUrl(file).then((url) => { const thumb = card.querySelector("img"); if (thumb) thumb.src = url; }).catch(() => {});
   if (archived) {
@@ -1354,10 +1355,10 @@ function messageNode(message, grouped, reactions) {
       : null,
     forMe ? el("span", { class: "mention-label", text: "Mentioned you" }) : null,
     message.kind === "sticker" ? stickerNode(message.body) : message.body ? bodyNode(message.body, mentions) : null,
-    file ? (file.mime === "image/gif" && !file.archived_at ? gifNode(file) : fileCard(file)) : message.file_id ? el("p", { class: "muted small", text: "Uploading…" }) : null,
+    file ? (file.mime === "image/gif" && !file.archived_at ? gifNode(file) : fileCard(file, false, actionsMenu)) : message.file_id ? el("p", { class: "muted small", text: "Uploading…" }) : null,
     seenBy.length ? el("button", { class: "message-seen", type: "button", title: `Seen by ${seenBy.join(", ")}`, "aria-label": `Seen by ${seenBy.length} ${seenBy.length === 1 ? "member" : "members"}`, onclick: () => showSeenBy(seenBy) }, seenBy.length === 1 ? `Seen by ${seenBy[0]}` : `Seen by ${seenBy.length} members`) : null,
     reactions?.length ? reactionsRow(message, reactions) : null);
-  const contentRow = el("div", { class: "msg-content-row" }, content, actionsMenu);
+  const contentRow = el("div", { class: "msg-content-row" }, content, file && file.mime !== "image/gif" ? null : actionsMenu);
   const main = el("div", { class: "msg-main" }, meta, contentRow);
   const node = el("article", { class: `message${ownMessage ? " own" : ""}${grouped ? " grouped" : ""}${forMe ? " mentions-me" : ""}`, "data-id": message.id },
     grouped
