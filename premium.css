@@ -9144,100 +9144,79 @@ body{
 
 
 
-/* DOOMSPACE GLOBAL LAYOUT CONTRACT
-   One layout for every view. The .nav wrapper owns the complete left column;
-   its brand, workspace rail and channel sidebar never become app-grid siblings. */
+/* DOOMSPACE GLOBAL LAYOUT CONTRACT — single, non-overlapping application frame.
+   .nav is the complete left sidebar; .main is the only content column.
+   The member roster is an intentional fixed drawer, never a grid column. */
+html,body{width:100%;height:100%;min-width:0;overflow:hidden}
 #app.app{
-  display:grid!important;
-  grid-template-columns:280px minmax(0,1fr)!important;
-  grid-template-rows:minmax(0,1fr)!important;
-  width:100%!important;height:100dvh!important;min-width:0!important;
-  min-height:0!important;overflow:hidden!important;position:relative!important;
+ display:grid!important;grid-template-columns:minmax(240px,280px) minmax(0,1fr)!important;
+ grid-template-rows:minmax(0,1fr)!important;width:100%!important;height:100dvh!important;
+ min-width:0!important;min-height:0!important;overflow:hidden!important;position:relative!important;isolation:isolate!important;
 }
 #app.app>.nav{
-  grid-column:1!important;grid-row:1!important;
-  display:flex!important;flex-direction:column!important;
-  width:280px!important;min-width:0!important;max-width:280px!important;
-  height:100%!important;min-height:0!important;
-  position:relative!important;inset:auto!important;transform:none!important;
-  visibility:visible!important;opacity:1!important;overflow:hidden!important;
-  z-index:2!important;
+ grid-column:1!important;grid-row:1!important;display:flex!important;flex-direction:column!important;
+ width:100%!important;min-width:0!important;max-width:280px!important;height:100%!important;min-height:0!important;
+ position:relative!important;inset:auto!important;transform:none!important;visibility:visible!important;
+ opacity:1!important;overflow:hidden!important;z-index:2!important;
 }
-#app.app>.nav>.nav-brand{
-  display:flex!important;flex:0 0 64px!important;
-  width:100%!important;min-width:0!important;height:64px!important;
-}
+#app.app>.nav>.nav-brand{display:flex!important;flex:0 0 76px!important;width:100%!important;min-width:0!important}
 #app.app>.nav>.rail{
-  display:flex!important;flex:0 0 58px!important;
-  flex-direction:row!important;align-items:center!important;
-  width:100%!important;min-width:0!important;height:58px!important;
-  position:relative!important;inset:auto!important;overflow-x:auto!important;
-  overflow-y:hidden!important;
+ display:flex!important;flex:0 0 66px!important;flex-direction:row!important;align-items:center!important;
+ width:100%!important;min-width:0!important;height:66px!important;position:relative!important;inset:auto!important;
+ overflow-x:auto!important;overflow-y:hidden!important;
 }
-#app.app>.nav>.rail .rail-list{
-  display:flex!important;flex-direction:row!important;
-  align-items:center!important;min-width:0!important;
-}
+#app.app>.nav>.rail .rail-list{display:flex!important;flex-direction:row!important;align-items:center!important;min-width:0!important}
 #app.app>.nav>.sidebar{
-  display:flex!important;flex:1 1 auto!important;flex-direction:column!important;
-  width:100%!important;min-width:0!important;max-width:none!important;
-  height:auto!important;min-height:0!important;
-  position:relative!important;inset:auto!important;transform:none!important;
-  visibility:visible!important;opacity:1!important;overflow:hidden!important;
-  padding-top:0!important;
+ display:flex!important;flex:1 1 auto!important;flex-direction:column!important;width:100%!important;
+ min-width:0!important;max-width:none!important;height:auto!important;min-height:0!important;
+ position:relative!important;inset:auto!important;transform:none!important;visibility:visible!important;
+ opacity:1!important;overflow:hidden!important;
 }
 #app.app>.main{
-  display:flex!important;grid-column:2!important;grid-row:1!important;
-  flex-direction:column!important;position:relative!important;inset:auto!important;
-  width:100%!important;min-width:0!important;max-width:none!important;
-  height:100%!important;min-height:0!important;max-height:100%!important;
-  overflow:hidden!important;margin:0!important;transform:none!important;z-index:1!important;
+ display:flex!important;grid-column:2!important;grid-row:1!important;flex:1 1 auto!important;
+ flex-direction:column!important;position:relative!important;inset:auto!important;width:100%!important;
+ min-width:0!important;max-width:none!important;height:100%!important;min-height:0!important;
+ max-height:100%!important;overflow:hidden!important;margin:0!important;transform:none!important;z-index:1!important;
 }
 #app.app>.main>.channel-header{flex:0 0 auto!important;min-width:0!important;max-width:100%!important}
-#app.app>.main>#chat-view,
-#app.app>.main>#files-view,
-#app.app>.main>#ai-view,
-#app.app>.main>#spirit-ai-view,
-#app.app>.main>#memories-view,
-#app.app>.main>#admin-view,
-#app.app>.main>#study-hub-view{
-  flex:1 1 auto!important;min-width:0!important;min-height:0!important;
-  max-width:100%!important;overflow:auto!important;
+#app.app>.main>#chat-view,#app.app>.main>#files-view,#app.app>.main>#ai-view,
+#app.app>.main>#spirit-ai-view,#app.app>.main>#memories-view,#app.app>.main>#admin-view,
+#app.app>.main>#study-hub-view,#app.app>.main>#empty-main{
+ flex:1 1 0!important;min-width:0!important;min-height:0!important;max-width:100%!important;
+ max-height:100%!important;box-sizing:border-box!important;
 }
+#app.app>.main>#chat-view:not([hidden]){display:flex!important;flex-direction:column!important;overflow:hidden!important}
 #app.app>.main>#spirit-ai-view:not([hidden]){
-  display:flex!important;flex-direction:column!important;
-  width:100%!important;height:100%!important;max-height:100%!important;
-  margin:0!important;position:relative!important;inset:auto!important;
+ display:flex!important;flex-direction:column!important;width:100%!important;height:auto!important;
+ min-height:0!important;max-height:none!important;margin:0!important;position:relative!important;
+ inset:auto!important;overflow:hidden!important;
 }
-#app.app>.nav>.sidebar,
-#app.app>.main,
-#app.app>.main>*{box-sizing:border-box!important}
-#app.app .channel-header .tabs[hidden],
-#app.app.spirit-ai-open .channel-header .tabs{display:none!important}
-#app.app>.members{z-index:30!important;max-width:min(290px,90vw)!important}
+#app.app>.main>#files-view:not([hidden]),#app.app>.main>#ai-view:not([hidden]),
+#app.app>.main>#memories-view:not([hidden]),#app.app>.main>#admin-view:not([hidden]),
+#app.app>.main>#study-hub-view:not([hidden]),#app.app>.main>#empty-main:not([hidden]){overflow:auto!important}
+#app.app>.members{
+ position:fixed!important;inset:0 0 0 auto!important;z-index:80!important;width:min(340px,88vw)!important;
+ max-width:88vw!important;height:100dvh!important;transform:translateX(102%)!important;
+ overflow-y:auto!important;box-sizing:border-box!important;
+}
+#app.app.members-open>.members{transform:translateX(0)!important}
+#app.app .channel-header .tabs[hidden],#app.app.spirit-ai-open .channel-header .tabs{display:none!important}
+#app.app>.nav,#app.app>.main,#app.app>.main>*{box-sizing:border-box!important}
 @media(max-width:1100px) and (min-width:761px){
- #app.app{grid-template-columns:264px minmax(0,1fr)!important}
- #app.app>.nav{width:264px!important;max-width:264px!important}
+ #app.app{grid-template-columns:minmax(220px,264px) minmax(0,1fr)!important}
+ #app.app>.nav{max-width:264px!important}
 }
 @media(max-width:760px){
  #app.app{grid-template-columns:minmax(0,1fr)!important}
  #app.app>.nav{
-  position:fixed!important;inset:0 auto 0 0!important;
-  width:min(340px,90vw)!important;max-width:90vw!important;
-  height:100dvh!important;z-index:60!important;
-  transform:translateX(-105%)!important;
-  transition:transform .22s ease!important;
-  box-shadow:none!important;
+  position:fixed!important;inset:0 auto 0 0!important;width:min(340px,90vw)!important;
+  max-width:90vw!important;height:100dvh!important;z-index:90!important;
+  transform:translateX(-105%)!important;transition:transform .22s ease!important;box-shadow:none!important;
  }
  #app.app.nav-open>.nav{transform:translateX(0)!important;box-shadow:var(--shadow)!important}
- #app.app>.nav>.nav-brand{flex-basis:62px!important;height:62px!important}
- #app.app>.nav>.rail{
-  flex:0 0 58px!important;width:100%!important;height:58px!important;
-  flex-direction:row!important;overflow-x:auto!important;overflow-y:hidden!important;
- }
- #app.app>.nav>.rail .rail-list{flex-direction:row!important}
- #app.app>.nav>.sidebar{flex:1 1 auto!important}
- #app.app>.main{grid-column:1!important;grid-row:1!important;width:100%!important}
+ #app.app>.main{grid-column:1!important;grid-row:1!important;width:100%!important;min-width:0!important}
  #app.app>.main>.channel-header{padding-left:10px!important;padding-right:10px!important}
  #app.app>.main>#spirit-ai-view:not([hidden]){width:100%!important;min-width:0!important}
+ #app.app>.nav>.rail{flex-basis:66px!important;width:100%!important;height:66px!important}
+ #app.app>.nav>.sidebar{flex:1 1 auto!important}
 }
