@@ -4224,7 +4224,6 @@ function openCommandPalette() {
     ["Shared memories", "Browse photos shared in this workspace", "▧", openMemories],
   ];
   for (const channel of state.channels) commands.push([channelDisplayName(channel.name), "Open workspace channel", "#", () => openChannel(channel.id)]);
-  // Search the user's existing local Workbench and Knowledge data without creating a second manager.
   try {
     const key = "doomspace:study-hub:" + state.user.id + ":" + state.workspace.id;
     const saved = JSON.parse(localStorage.getItem(key) || "{}") || {};
@@ -4237,7 +4236,7 @@ function openCommandPalette() {
   } catch (error) { console.warn("Local search index unavailable:", error); }
   for (const message of state.messages.slice(-80)) {
     const channel = state.channel?.name || "Current conversation";
-    commands.push([String(message.content || "").slice(0, 100) || "Message", "Message · " + channel, "↗", () => openChannel(message.channel_id || state.channel?.id), message.content || ""]);
+    commands.push([String(message.body || message.content || "").slice(0, 100) || "Message", "Message · " + channel, "↗", () => openChannel(message.channel_id || state.channel?.id), message.body || message.content || ""]);
   }
   for (const file of state.files) commands.push([file.name, "File · " + formatSize(file.size), "▧", () => openFile(file), file.name]);
   let remoteCommands = [];
@@ -4265,20 +4264,7 @@ function openCommandPalette() {
       const channelIds = state.channels.map((channel) => channel.id);
       if (!channelIds.length) return;
       try {
-        const pattern = "%" + query.replace(/[\\%_]/g, "\\  const draw = () => {
-    const query = input.value.trim().toLocaleLowerCase();
-    const matches = (query
-      ? commands.filter(([label, hint, , , searchable]) => (label + " " + hint + " " + (searchable || "")).toLocaleLowerCase().includes(query))
-      : commands.slice(0, 12)).slice(0, 12);
-    results.replaceChildren(...matches.map(([label, hint, mark, run]) => el("button", {
-      class: "command-palette-item", type: "button", onclick: () => { dialog.close(); run(); },
-    }, el("span", { class: "command-palette-mark", text: mark }), el("span", { class: "command-palette-copy" }, el("strong", { text: label }), el("small", { text: hint })), el("span", { class: "command-palette-enter", text: "↵" }))));
-    if (!matches.length) results.append(el("p", { class: "command-palette-empty", text: "No matching pages or channels." }));
-  };
-  input.value = "";
-  draw();
-  if (!dialog.open) dialog.showModal();
-  input.oninput = draw;") + "%";
+        const pattern = "%" + query + "%";
         const [messageResult, fileResult] = await Promise.all([
           supabase.from("hub_messages").select("id,channel_id,body,created_at").in("channel_id", channelIds)
             .ilike("body", pattern).order("created_at", { ascending: false }).limit(6),
@@ -4293,7 +4279,7 @@ function openCommandPalette() {
           ...(messageResult.data || []).map((message) => [
             String(message.body || "").slice(0, 96) || "Workspace message",
             "Message · " + (byId.get(message.channel_id)?.name || "Workspace channel"),
-            "↗", () => openChannel(message.channel_id), message.body || "",
+            "↗", () => { void openChannel(message.channel_id); }, message.body || "",
           ]),
           ...(fileResult.data || []).map((file) => [
             file.name || "Workspace file",
