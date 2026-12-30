@@ -5288,3 +5288,7 @@ dialog input,dialog textarea,dialog select,
 .personal-data-tools{display:grid;gap:10px;max-width:520px}
 .personal-data-tools p{margin:0 0 6px;line-height:1.55}
 .personal-data-tools .btn{justify-self:start}
+
+/* Multi-document AI composer */
+.spirit-ai-file-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.spirit-ai-file-row span{min-width:0;overflow-wrap:anywhere}
