@@ -2453,6 +2453,58 @@ async function savePhotos(folder, pickers) {
 
 const removeUploads = (paths) => (paths.length ? supabase.storage.from(BUCKET).remove(paths).then(() => {}) : Promise.resolve());
 
+/* ---------- Personal data export and restore ---------- */
+function personalDataPrefixes() {
+  if (!state.user?.id) return [];
+  return ["doomspace:study-hub:" + state.user.id + ":", "spirithub-hub:spirit-ai:" + state.user.id + ":"];
+}
+function downloadPersonalData() {
+  const prefixes = personalDataPrefixes();
+  const entries = [];
+  for (let index = 0; index < localStorage.length; index += 1) {
+    const key = localStorage.key(index);
+    if (key && prefixes.some((prefix) => key.startsWith(prefix))) entries.push({ key, value: localStorage.getItem(key) });
+  }
+  const payload = { format: "doomspace-personal-data", version: 1, userId: state.user.id, exportedAt: new Date().toISOString(), entries };
+  const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
+  const url = URL.createObjectURL(blob);
+  const link = el("a", { href: url, download: "doomspace-personal-data-" + new Date().toISOString().slice(0, 10) + ".json" });
+  document.body.append(link);
+  link.click();
+  link.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+  toast("Personal data export created.");
+}
+async function restorePersonalData(file) {
+  if (!file || file.size > 10 * 1024 * 1024) return toast("Choose a JSON export under 10 MB.");
+  try {
+    const payload = JSON.parse(await file.text());
+    const prefixes = personalDataPrefixes();
+    if (payload?.format !== "doomspace-personal-data" || payload.version !== 1 || payload.userId !== state.user.id || !Array.isArray(payload.entries)) {
+      throw new Error("This file isn't a valid export for the signed-in Doomspace account.");
+    }
+    const entries = payload.entries.filter((entry) => entry && typeof entry.key === "string" && typeof entry.value === "string" && prefixes.some((prefix) => entry.key.startsWith(prefix)));
+    if (!entries.length || entries.length !== payload.entries.length) throw new Error("The export contains unsupported or mismatched data.");
+    const confirmed = await ask({ title: "Restore personal data?", body: "This will replace matching local Workbench, Knowledge and AI conversation data on this device with " + entries.length + " exported item(s). Continue only if this is the export you want to restore.", okLabel: "Restore data", danger: true });
+    if (!confirmed) return;
+    for (const entry of entries) localStorage.setItem(entry.key, entry.value);
+    toast("Personal data restored. Reloading Doomspace…");
+    setTimeout(() => location.reload(), 700);
+  } catch (error) {
+    toast(error.message || "Couldn't restore this data export.");
+  }
+}
+async function openPersonalDataTools() {
+  const picker = el("input", { type: "file", accept: "application/json,.json", hidden: true });
+  picker.addEventListener("change", () => { const file = picker.files?.[0]; if (file) void restorePersonalData(file); });
+  const body = el("div", { class: "personal-data-tools" },
+    el("p", { class: "muted", text: "Export or restore your private Workbench tasks, Knowledge notes and saved AI conversations. This does not include shared workspace messages or uploaded files, which have their own device backup." }),
+    el("button", { class: "btn primary", type: "button", onclick: downloadPersonalData }, "↓ Export personal data"),
+    el("button", { class: "btn", type: "button", onclick: () => picker.click() }, "↑ Restore from JSON export"),
+    picker);
+  await ask({ title: "Personal data", body, okLabel: "Close", cancelLabel: null });
+}
+
 /* ---------- Profile ---------- */
 
 async function editProfile() {
@@ -3988,7 +4040,7 @@ $("account-settings").addEventListener("click", (event) => {
   if (!action) return;
   $("account-settings").hidden = true;
   $("account-settings-toggle").setAttribute("aria-expanded", "false");
-  ({ profile: editProfile, ai: openSpiritAiSettings, signout: signOut })[action]?.();
+  ({ profile: editProfile, ai: openSpiritAiSettings, data: openPersonalDataTools, signout: signOut })[action]?.();
 });
 $("file-viewer-close").addEventListener("click", () => $("file-viewer").close());
 $("file-viewer").addEventListener("click", (event) => {
