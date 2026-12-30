@@ -67,24 +67,27 @@ export async function spiritAiRequest(client, payload, { signal, onProgress } = 
   if (!client) throw new Error("Spirit AI isn't connected to this project yet.");
   const { data, error } = await client.auth.getSession();
   if (error || !data.session?.access_token) throw new Error("Sign in again to use Spirit AI.");
-  let attachment = payload.attachment || null;
-  if (payload.file) {
-    const file = payload.file;
-    const mime = spiritAiMimeType(file);
-    if (!mime) throw new Error("Attach a PDF, PNG, JPEG, or WebP file.");
-    if (!file.size) throw new Error("This file is empty. Choose another file.");
-    if (file.size > SPIRIT_AI_MAX_FILE_BYTES) throw new Error("Spirit AI accepts files up to 4 MB for now.");
+  const files = Array.isArray(payload.files) ? payload.files.slice(0, 3) : payload.file ? [payload.file] : [];
+  let attachments = payload.attachment ? [payload.attachment] : [];
+  if (files.length) {
+    const totalBytes = files.reduce((sum, file) => sum + (Number(file.size) || 0), 0);
+    if (files.length > 3 || totalBytes > SPIRIT_AI_MAX_FILE_BYTES) throw new Error("Attach up to 3 files with a combined size under 4 MB.");
     onProgress?.({ stage: "preparing", percent: 0 });
-    const encoded = await readFileAsBase64(file, (percent) => onProgress?.({ stage: "preparing", percent: Math.round(percent * 100) }));
-    attachment = { name: file.name, mime, data: encoded };
+    for (const file of files) {
+      const mime = spiritAiMimeType(file);
+      if (!mime) throw new Error("Attach only PDF, PNG, JPEG, or WebP files.");
+      if (!file.size || file.size > SPIRIT_AI_MAX_FILE_BYTES) throw new Error("Each attachment must be between 1 byte and 4 MB.");
+      const encoded = await readFileAsBase64(file, (percent) => onProgress?.({ stage: "preparing", percent: Math.round(percent * 100) }));
+      attachments.push({ name: file.name, mime, data: encoded });
+    }
   }
-  const { file, ...requestPayload } = payload;
+  const { file, files: ignoredFiles, ...requestPayload } = payload;
   const request = () => postWithProgress(
     SUPABASE_URL + "/functions/v1/spirit-ai",
     data.session.access_token,
-    { ...requestPayload, attachment },
+    { ...requestPayload, attachment: attachments[0] || null, ...(attachments.length > 1 ? { attachments } : {}) },
     signal,
-    attachment ? onProgress : undefined,
+    attachments.length ? onProgress : undefined,
   );
   try { return await request(); }
   catch (error) {
@@ -93,8 +96,8 @@ export async function spiritAiRequest(client, payload, { signal, onProgress } = 
   }
 }
 
-export async function askSpiritAi(client, { workspaceId, prompt, history = [], file = null, approvedMemories = [], provider = "auto", signal, onProgress }) {
-  const result = await spiritAiRequest(client, { action: "chat", workspaceId, prompt, history, file, approvedMemories, provider }, { signal, onProgress });
+export async function askSpiritAi(client, { workspaceId, prompt, history = [], file = null, files = [], approvedMemories = [], provider = "auto", signal, onProgress }) {
+  const result = await spiritAiRequest(client, { action: "chat", workspaceId, prompt, history, file, files, approvedMemories, provider }, { signal, onProgress });
   if (typeof result.text !== "string" || !result.text.trim()) throw new Error("Spirit AI returned an empty answer. Please try again.");
   return result;
 }
