@@ -1,5 +1,5 @@
 // Doomspace service worker.
-const CACHE_NAME = "doomspace-shell-v14";
+const CACHE_NAME = "doomspace-shell-v15";
 const APP_SHELL = new URL("./", self.location.href).href;
 const SHELL_ASSETS = ["index.html", "app.css?v=20261230-global-dock-v2", "premium.css?v=20261230-monochrome-home-fix-v17", "app.js?v=20261230-monochrome-home-fix-v17", "config.js", "gemini.js", "backup.js", "pet.js", "spirit-ai.js", "study-hub.js", "manifest.json", "favicon.svg", "vendor/supabase-2.117.3.min.js"];
 
