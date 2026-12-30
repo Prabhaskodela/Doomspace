@@ -4155,24 +4155,36 @@ function closeNavigationPopups(except = null) {
   }
 }
 
-function positionNavigationPopup(menu, trigger, placement) {
+function positionNavigationPopup(menu, trigger, placement = "below") {
   if (!menu || !trigger || menu.hidden) return;
   const vv = window.visualViewport;
   const vx = vv?.offsetLeft || 0, vy = vv?.offsetTop || 0;
   const vw = vv?.width || document.documentElement.clientWidth || window.innerWidth;
   const vh = vv?.height || document.documentElement.clientHeight || window.innerHeight;
-  const margin = 12, gap = 8, width = Math.min(320, Math.max(220, vw - 24));
-  Object.assign(menu.style,{position:'fixed',zIndex:'2147483000',boxSizing:'border-box',width:width+'px',maxWidth:(vw-24)+'px',maxHeight:(vh-24)+'px',overflowX:'hidden',overflowY:'auto',left:(vx+margin)+'px',top:(vy+margin)+'px'});
+  const margin = 12, gap = 8;
+  const width = Math.min(320, Math.max(220, vw - margin * 2));
+  Object.assign(menu.style, {
+    position: "fixed", zIndex: "2147483000", boxSizing: "border-box",
+    width: width + "px", maxWidth: (vw - margin * 2) + "px",
+    maxHeight: (vh - margin * 2) + "px", overflowX: "hidden",
+    overflowY: "auto", left: (vx + margin) + "px", top: (vy + margin) + "px"
+  });
   const rect = trigger.getBoundingClientRect();
-  const measured = Math.min(menu.scrollHeight || menu.getBoundingClientRect().height || 280,vh-24);
-  const below = Math.max(0,vy+vh-rect.bottom-20), above = Math.max(0,rect.top-vy-20);
-  const up = placement==='above' ? (above>=Math.min(measured,180)||above>=below) : (below<Math.min(measured,180)&&above>below);
-  const available = Math.max(120,Math.min(vh-24,up?above:below));
-  menu.style.maxHeight = available+'px';
-  const height = Math.min(menu.scrollHeight||measured,available);
-  const top = Math.max(vy+12,Math.min(up?rect.top-8-height:rect.bottom+8,vy+vh-height-12));
-  const left = Math.max(vx+12,Math.min(rect.left,vx+vw-width-12));
-  menu.style.left=left+'px'; menu.style.top=top+'px';
+  const naturalHeight = menu.scrollHeight || menu.getBoundingClientRect().height || 280;
+  const below = Math.max(0, vy + vh - rect.bottom - gap - margin);
+  const above = Math.max(0, rect.top - vy - gap - margin);
+  const required = Math.min(naturalHeight, vh - margin * 2);
+  let openAbove = placement === "above";
+  if (placement === "below") openAbove = below < Math.min(required, 180) && above > below;
+  if (placement === "above" && above < Math.min(required, 180) && below > above) openAbove = false;
+  const available = Math.max(80, Math.min(vh - margin * 2, openAbove ? above : below));
+  menu.style.maxHeight = available + "px";
+  const height = Math.min(naturalHeight, available);
+  const preferredTop = openAbove ? rect.top - gap - height : rect.bottom + gap;
+  const top = Math.max(vy + margin, Math.min(preferredTop, vy + vh - margin - height));
+  const left = Math.max(vx + margin, Math.min(rect.left, vx + vw - margin - width));
+  menu.style.left = left + "px";
+  menu.style.top = top + "px";
 }
 function repositionNavigationPopups() {
   if (!$("ws-menu").hidden) positionNavigationPopup($("ws-menu"), $("workspace-channel-settings"), "below");
@@ -4188,11 +4200,12 @@ function toggleMenu(open) {
   menu.hidden = !open;
   $("workspace-channel-settings")?.setAttribute("aria-expanded", String(open));
   if (!open || !state.workspace) return;
-  positionNavigationPopup(menu, $("workspace-channel-settings"), "below");
   const admin = state.role === "admin";
   const owner = state.workspace.created_by === state.user.id;
   const hiddenFor = { workspace: false, invite: false, admin: !admin, semester: !admin, channel: !admin, leave: owner, delete: !owner };
   menu.querySelectorAll("button").forEach((button) => { button.hidden = hiddenFor[button.dataset.ws]; });
+  // Measure only the visible menu items, after the browser has laid them out.
+  requestAnimationFrame(() => positionNavigationPopup(menu, $("workspace-channel-settings"), "below"));
 }
 
 const workspaceChannelSettingsButton = $("workspace-channel-settings");
