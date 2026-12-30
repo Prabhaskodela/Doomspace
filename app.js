@@ -4143,14 +4143,58 @@ function closePanels() {
   $("members-toggle").setAttribute("aria-expanded", "false");
 }
 
+function closeNavigationPopups(except = null) {
+  if (except !== "workspace") {
+    $("ws-menu").hidden = true;
+    $("workspace-channel-settings")?.setAttribute("aria-expanded", "false");
+  }
+  if (except !== "account") {
+    $("account-settings").hidden = true;
+    $("account-settings-toggle").setAttribute("aria-expanded", "false");
+  }
+}
+
+function positionNavigationPopup(menu, trigger, placement) {
+  if (!menu || !trigger || menu.hidden) return;
+  const viewportWidth = document.documentElement.clientWidth;
+  const viewportHeight = window.innerHeight;
+  const width = Math.min(320, Math.max(220, viewportWidth - 24));
+  menu.style.position = "fixed";
+  menu.style.zIndex = "1200";
+  menu.style.width = `min(320px, calc(100vw - 24px))`;
+  menu.style.maxHeight = `min(70dvh, ${Math.max(180, viewportHeight - 24)}px)`;
+  menu.style.overflowY = "auto";
+  menu.style.left = "0px";
+  menu.style.top = "0px";
+  const rect = trigger.getBoundingClientRect();
+  const measured = menu.getBoundingClientRect();
+  const popupHeight = Math.min(measured.height || 240, viewportHeight - 24);
+  const maxLeft = Math.max(12, viewportWidth - width - 12);
+  const left = placement === "above"
+    ? Math.min(maxLeft, Math.max(12, rect.right - width))
+    : Math.min(maxLeft, Math.max(12, rect.left));
+  let top = placement === "above" ? rect.top - popupHeight - 8 : rect.bottom + 8;
+  if (top + popupHeight > viewportHeight - 12) top = rect.top - popupHeight - 8;
+  top = Math.min(Math.max(12, top), Math.max(12, viewportHeight - popupHeight - 12));
+  menu.style.left = `${left}px`;
+  menu.style.top = `${top}px`;
+}
+
+function repositionNavigationPopups() {
+  if (!$("ws-menu").hidden) positionNavigationPopup($("ws-menu"), $("workspace-channel-settings"), "below");
+  if (!$("account-settings").hidden) positionNavigationPopup($("account-settings"), $("account-settings-toggle"), "above");
+}
+
 function toggleMenu(open) {
   const menu = $("ws-menu");
   if (!menu) return;
   if (open === undefined) open = menu.hidden;
   if (open && !state.workspace) return;
+  if (open) closeNavigationPopups("workspace");
   menu.hidden = !open;
   $("workspace-channel-settings")?.setAttribute("aria-expanded", String(open));
   if (!open || !state.workspace) return;
+  positionNavigationPopup(menu, $("workspace-channel-settings"), "below");
   const admin = state.role === "admin";
   const owner = state.workspace.created_by === state.user.id;
   const hiddenFor = { workspace: false, invite: false, admin: !admin, semester: !admin, channel: !admin, leave: owner, delete: !owner };
@@ -4158,6 +4202,10 @@ function toggleMenu(open) {
 }
 
 const workspaceChannelSettingsButton = $("workspace-channel-settings");
+// Render these popups at the document root so the navigation grid cannot clip them.
+document.body.append($("ws-menu"), $("account-settings"));
+window.addEventListener("resize", repositionNavigationPopups);
+window.addEventListener("scroll", repositionNavigationPopups, true);
 workspaceChannelSettingsButton?.addEventListener("click", (event) => {
   event.stopPropagation();
   toggleMenu();
@@ -4172,8 +4220,8 @@ workspaceMenu?.addEventListener("click", (event) => {
 });
 document.addEventListener("click", (event) => {
   const menu = $("ws-menu");
-  if (menu && !menu.hidden && !event.target.closest("#ws-menu")) toggleMenu(false);
-  if (!$("account-settings").hidden && !event.target.closest(".me")) {
+  if (menu && !menu.hidden && !event.target.closest("#ws-menu") && !event.target.closest("#workspace-channel-settings")) toggleMenu(false);
+  if (!$("account-settings").hidden && !event.target.closest("#account-settings") && !event.target.closest("#account-settings-toggle")) {
     $("account-settings").hidden = true;
     $("account-settings-toggle").setAttribute("aria-expanded", "false");
   }
@@ -4193,9 +4241,11 @@ $("account-settings-toggle").addEventListener("click", (event) => {
   event.stopPropagation();
   const menu = $("account-settings");
   const open = menu.hidden;
+  if (open) closeNavigationPopups("account");
   menu.hidden = !open;
   $("account-settings-toggle").setAttribute("aria-expanded", String(open));
   if (open) {
+    positionNavigationPopup(menu, $("account-settings-toggle"), "above");
     menu.querySelector("[data-account-action='profile']")?.focus();
   }
 });
