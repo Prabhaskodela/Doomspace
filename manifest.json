@@ -1,18 +1,19 @@
 {
-  "id": "/Spirit/",
-  "name": "Doom Space",
-  "short_name": "Doom Space",
-  "description": "Your command center for learning, collaboration, conversations and ideas.",
+  "id": "./",
+  "name": "Doomspace",
+  "short_name": "Doomspace",
+  "description": "Your personal AI-powered space to think, organize, create and connect.",
   "lang": "en",
   "dir": "ltr",
-  "start_url": "/Spirit/",
-  "scope": "/Spirit/",
+  "start_url": "./",
+  "scope": "./",
   "display": "standalone",
   "display_override": [
     "standalone"
   ],
   "orientation": "any",
   "categories": [
+    "productivity",
     "education",
     "social"
   ],
