@@ -7,7 +7,7 @@ import { markdown, readForAi, summarizeFile, askGemini } from "./gemini.js?v=202
 import * as backup from "./backup.js?v=20261102-startup-repair";
 import { createPet } from "./pet.js?v=20261103-ask-ai-pets-1";
 import { SPIRIT_AI_MAX_FILE_BYTES, spiritAiMimeType, askSpiritAi as requestSpiritAi, getSpiritAiSettings, saveSpiritAiSettings, setSpiritAiProvider, removeSpiritAiKey } from "./spirit-ai.js?v=20261230-multi-document-v12";
-import { renderStudyHub } from "./study-hub.js?v=20261230-charcoal-home-v12";
+import { renderStudyHub } from "./study-hub.js?v=20261230-remove-home-v1";
 
 const BUCKET = "hub-files";
 const FILE_TYPES = ["application/pdf", "image/png", "image/jpeg", "image/webp", "image/gif"];
@@ -76,7 +76,7 @@ const state = {
   openSummaries: new Set(),
   storageUsed: 0,
   view: "channel", // current main workspace destination
-  hubPage: "overview",
+  hubPage: "planner",
   replyTo: null,
   reactions: [],
   memories: [],
@@ -681,7 +681,6 @@ async function openWorkspace(id) {
   showBackupStatus(id);
   setTimeout(() => backupNow(id), 2000); // keep this device's backup current without a sidebar button
   // Start each workspace visit in Spirit AI, matching the app’s primary landing experience.
-  // Home and the other workspace areas remain available from the sidebar.
   await openSpiritAi();
 }
 
@@ -1019,7 +1018,6 @@ function renderSidebar() {
     tree.push(el("button", { class: `spirit-ai-link${state.view === "spirit-ai" ? " is-active" : ""}`, type: "button", onclick: openSpiritAi },
       el("img", { class: "spirit-ai-doom-logo", src: new URL("./assets/doom-space-logo.webp", import.meta.url).href, alt: "", onerror: (event) => { event.currentTarget.replaceWith(el("span", { class: "doom-logo-fallback", text: "✦", "aria-hidden": "true" })); } }), "Spirit AI"));
     const destinations = [
-      ["overview", "⌂", "Home"],
       ["planner", "✓", "Workbench"],
       ["notes", "▤", "Knowledge"],
       ["activity", "◷", "Connect"],
@@ -1053,8 +1051,8 @@ function renderHeader() {
   document.querySelector(".main")?.style.setProperty("--room-accent", roomThemes[Math.max(0, roomIndex) % roomThemes.length]);
   let special = state.workspace && { "spirit-ai": ["doom", "Spirit AI"], memories: ["camera", "Memories"], admin: ["🛠", "Admin panel"] }[state.view];
   if (state.view === "study-hub") {
-    const labels = { overview: "Home", planner: "Workbench", notes: "Knowledge", activity: "Connect", timetable: "Schedule" };
-    special = ["✦", labels[state.hubPage] || "Home"];
+    const labels = { planner: "Workbench", notes: "Knowledge", activity: "Connect", timetable: "Schedule" };
+    special = ["✦", labels[state.hubPage] || "Workbench"];
   }
   document.querySelector(".channel-header")?.classList.toggle("special-view-header", ["spirit-ai", "memories", "admin", "study-hub"].includes(state.view));
   document.querySelector(".channel-title").hidden = !channel && !special;
@@ -3447,7 +3445,7 @@ async function loadPersonalWorkspaceData(workspaceId) {
   };
 }
 
-async function openStudyHub(page = "overview") {
+async function openStudyHub(page = "planner") {
   if (!state.workspace || !state.user) return;
   unsubscribe();
   clearReply();
@@ -4223,7 +4221,6 @@ function openCommandPalette() {
   const results = $("command-palette-results");
   if (!dialog || !input || !results) return;
   const commands = [
-    ["Home", "Go to your overview", "⌂", () => openStudyHub("overview")],
     ["AI Assistant", "Start or continue an AI conversation", "✦", openSpiritAi],
     ["Workbench", "Open tasks and deadlines", "✓", () => openStudyHub("planner")],
     ["Knowledge", "Open notes and shared resources", "▤", () => openStudyHub("notes")],
