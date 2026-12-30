@@ -10569,3 +10569,64 @@ body>#account-settings .account-settings-heading{color:#C7A46B!important}
 /* Clamp both heading popovers inside the visible viewport. */
 body>#ws-menu,body>#account-settings{position:fixed!important;z-index:2147483000!important;max-height:calc(100dvh - 24px)!important;overflow-x:hidden!important;overflow-y:auto!important;overscroll-behavior:contain!important}
 body>#ws-menu[hidden],body>#account-settings[hidden]{display:none!important}
+
+/* FINAL SIDEBAR OVERRIDE — charcoal and bronze only. Keep this last so legacy theme blocks cannot repaint it. */
+#app .nav,
+#app .sidebar,
+#app .rail{
+  background:#202528!important;
+  background-image:none!important;
+  color:#F2F0EE!important;
+  border-color:#695044!important;
+}
+#app .sidebar *,
+#app .rail *{--pink:#C7A46B!important;--violet:#A77B45!important;--mint:#C7A46B!important;--amber:#C7A46B!important}
+#app .sidebar button,
+#app .sidebar a,
+#app .sidebar [role="button"],
+#app .rail button,
+#app .rail a,
+#app .rail [role="button"],
+#app .sidebar .channel,
+#app .sidebar .spirit-ai-link,
+#app .sidebar .memories-link,
+#app .sidebar .add-semester,
+#app .sidebar .category-head,
+#app .sidebar .category-head button,
+#app .sidebar .channel-tree button,
+#app .sidebar .sidebar-section button,
+#app .sidebar .sidebar-actions button,
+#app .sidebar .sidebar-footer button,
+#app .rail .rail-btn{
+  background:#49352F!important;
+  background-image:none!important;
+  color:#F2F0EE!important;
+  border-color:#695044!important;
+  box-shadow:none!important;
+}
+#app .sidebar .channel-link{background:transparent!important;border-color:transparent!important;color:#F2F0EE!important}
+#app .sidebar .spirit-ai-link>span,
+#app .sidebar .memories-link>span{background:#382F30!important;color:#C7A46B!important;border-color:#695044!important}
+#app .sidebar button:hover,
+#app .sidebar a:hover,
+#app .sidebar [role="button"]:hover,
+#app .rail button:hover,
+#app .rail a:hover,
+#app .rail [role="button"]:hover,
+#app .sidebar button:focus-visible,
+#app .sidebar a:focus-visible,
+#app .rail button:focus-visible,
+#app .rail a:focus-visible{
+  background:#594238!important;
+  background-image:none!important;
+  color:#F2F0EE!important;
+  border-color:#A77B45!important;
+  box-shadow:0 0 0 1px #A77B4533,0 0 14px #A77B4522!important;
+}
+#app .sidebar .is-active,
+#app .sidebar [aria-current="page"],
+#app .rail .is-active{
+  background:#382F30!important;
+  color:#F2F0EE!important;
+  border-color:#C7A46B!important;
+}
