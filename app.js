@@ -161,7 +161,8 @@ function timeLabel(iso) {
 let toastTimer;
 function toast(message, ms = 3400) {
   const node = $("toast");
-  node.textContent = message;
+  const readableMessage = message instanceof Node ? (message.textContent || "") : String(message ?? "");
+  node.textContent = readableMessage;
   node.classList.add("is-visible");
   clearTimeout(toastTimer);
   toastTimer = setTimeout(() => node.classList.remove("is-visible"), ms);
