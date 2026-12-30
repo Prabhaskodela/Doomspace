@@ -4240,7 +4240,32 @@ function openCommandPalette() {
     commands.push([String(message.content || "").slice(0, 100) || "Message", "Message · " + channel, "↗", () => openChannel(message.channel_id || state.channel?.id), message.content || ""]);
   }
   for (const file of state.files) commands.push([file.name, "File · " + formatSize(file.size), "▧", () => openFile(file), file.name]);
+  let remoteCommands = [];
+  let searchSequence = 0;
+  let searchTimer;
   const draw = () => {
+    const query = input.value.trim().toLocaleLowerCase();
+    const localMatches = query
+      ? commands.filter(([label, hint, , , searchable]) => (label + " " + hint + " " + (searchable || "")).toLocaleLowerCase().includes(query))
+      : commands.slice(0, 12);
+    const matches = [...localMatches, ...remoteCommands].slice(0, 12);
+    results.replaceChildren(...matches.map(([label, hint, mark, run]) => el("button", {
+      class: "command-palette-item", type: "button", onclick: () => { dialog.close(); run(); },
+    }, el("span", { class: "command-palette-mark", text: mark }), el("span", { class: "command-palette-copy" }, el("strong", { text: label }), el("small", { text: hint })), el("span", { class: "command-palette-enter", text: "↵" }))));
+    if (!matches.length) results.append(el("p", { class: "command-palette-empty", text: query.length < 3 ? "Type at least 3 characters to search workspace content." : "No matching pages or workspace content." }));
+  };
+  const searchWorkspaceContent = () => {
+    const query = input.value.trim();
+    const sequence = ++searchSequence;
+    clearTimeout(searchTimer);
+    remoteCommands = [];
+    if (query.length < 3) { draw(); return; }
+    draw();
+    searchTimer = setTimeout(async () => {
+      const channelIds = state.channels.map((channel) => channel.id);
+      if (!channelIds.length) return;
+      try {
+        const pattern = "%" + query.replace(/[\\%_]/g, "\\  const draw = () => {
     const query = input.value.trim().toLocaleLowerCase();
     const matches = (query
       ? commands.filter(([label, hint, , , searchable]) => (label + " " + hint + " " + (searchable || "")).toLocaleLowerCase().includes(query))
@@ -4253,7 +4278,39 @@ function openCommandPalette() {
   input.value = "";
   draw();
   if (!dialog.open) dialog.showModal();
-  input.oninput = draw;
+  input.oninput = draw;") + "%";
+        const [messageResult, fileResult] = await Promise.all([
+          supabase.from("hub_messages").select("id,channel_id,body,created_at").in("channel_id", channelIds)
+            .ilike("body", pattern).order("created_at", { ascending: false }).limit(6),
+          supabase.from("hub_files").select("*").in("channel_id", channelIds)
+            .ilike("name", pattern).is("archived_at", null).order("created_at", { ascending: false }).limit(6),
+        ]);
+        if (sequence !== searchSequence || !dialog.open || input.value.trim() !== query) return;
+        if (messageResult.error) throw messageResult.error;
+        if (fileResult.error) throw fileResult.error;
+        const byId = new Map(state.channels.map((channel) => [channel.id, channel]));
+        remoteCommands = [
+          ...(messageResult.data || []).map((message) => [
+            String(message.body || "").slice(0, 96) || "Workspace message",
+            "Message · " + (byId.get(message.channel_id)?.name || "Workspace channel"),
+            "↗", () => openChannel(message.channel_id), message.body || "",
+          ]),
+          ...(fileResult.data || []).map((file) => [
+            file.name || "Workspace file",
+            "File · " + (byId.get(file.channel_id)?.name || "Workspace channel"),
+            "▧", () => { void openFile(file); }, file.name || "",
+          ]),
+        ];
+        draw();
+      } catch (error) {
+        if (sequence === searchSequence) console.warn("Workspace search unavailable:", error?.message || error);
+      }
+    }, 260);
+  };
+  input.value = "";
+  draw();
+  if (!dialog.open) dialog.showModal();
+  input.oninput = searchWorkspaceContent;
   requestAnimationFrame(() => input.focus());
 }
 $("command-palette-toggle")?.addEventListener("click", openCommandPalette);
