@@ -1,11 +1,13 @@
 // Doomspace service worker.
-const CACHE_NAME = "doomspace-shell-v4";
+const CACHE_NAME = "doomspace-shell-v5";
 const APP_SHELL = new URL("./", self.location.href).href;
+const SHELL_ASSETS = ["index.html", "app.css?v=20261230-global-dock-v2", "premium.css?v=20261230-quality-pass-v9", "app.js?v=20261230-quality-pass-v9", "config.js", "gemini.js", "backup.js", "pet.js", "spirit-ai.js", "study-hub.js", "manifest.json", "favicon.svg", "vendor/supabase-2.117.3.min.js"];
 
 self.addEventListener("install", (event) => {
   event.waitUntil((async () => {
     const cache = await caches.open(CACHE_NAME);
     try { await cache.add(new Request(APP_SHELL, { cache: "reload" })); } catch {}
+    await Promise.allSettled(SHELL_ASSETS.map((asset) => cache.add(new Request(new URL(asset, self.location.href), { cache: "reload" }))));
     await self.skipWaiting();
   })());
 });
