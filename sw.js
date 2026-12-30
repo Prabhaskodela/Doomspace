@@ -1,5 +1,5 @@
 // Doomspace service worker.
-const CACHE_NAME = "doomspace-shell-v3";
+const CACHE_NAME = "doomspace-shell-v4";
 const APP_SHELL = new URL("./", self.location.href).href;
 
 self.addEventListener("install", (event) => {
