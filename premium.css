@@ -5130,3 +5130,63 @@ dialog input,dialog textarea,dialog select,
  .ds-home-panel{padding:17px!important}
 }
 @media(prefers-reduced-motion:no-preference){.study-hub-nav-item,.ds-home-action,.ds-home-space{transition:background .18s,border-color .18s,transform .18s}.ds-home-action:active,.ds-home-space:active{transform:scale(.985)}}
+
+
+/* Doomspace global navigation — available across every workspace view. */
+.global-bottom-nav {
+  position: fixed;
+  z-index: 80;
+  left: 50%;
+  bottom: max(14px, env(safe-area-inset-bottom));
+  transform: translateX(-50%);
+  display: flex;
+  align-items: stretch;
+  justify-content: center;
+  gap: 5px;
+  width: max-content;
+  max-width: min(94vw, 760px);
+  padding: 7px;
+  border: 1px solid rgba(255,255,255,.11);
+  border-radius: 22px;
+  background: rgba(20,21,25,.88);
+  box-shadow: 0 14px 48px rgba(0,0,0,.38), inset 0 1px rgba(255,255,255,.06);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+}
+.global-bottom-nav[hidden] { display: none; }
+.global-bottom-item {
+  min-width: 76px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  padding: 8px 10px;
+  border: 0;
+  border-radius: 15px;
+  color: #a7a8b1;
+  background: transparent;
+  font: inherit;
+  font-size: 11px;
+  font-weight: 650;
+  cursor: pointer;
+  transition: color .18s ease, background .18s ease, transform .18s ease;
+}
+.global-bottom-item:hover { color: #fff; background: rgba(255,255,255,.07); }
+.global-bottom-item:active { transform: scale(.96); }
+.global-bottom-item.is-active { color: #fff; background: rgba(151,126,255,.18); }
+.global-bottom-icon { font-size: 19px; line-height: 1; }
+.main { padding-bottom: 100px; }
+@media (max-width: 760px) {
+  .global-bottom-nav {
+    left: 8px; right: 8px; bottom: max(8px, env(safe-area-inset-bottom));
+    transform: none; width: auto; max-width: none; justify-content: space-between;
+    gap: 1px; padding: 5px; border-radius: 19px;
+  }
+  .global-bottom-item { min-width: 0; flex: 1 1 0; padding: 8px 2px; font-size: 10px; gap: 4px; }
+  .global-bottom-icon { font-size: 18px; }
+  .main { padding-bottom: 92px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .global-bottom-item { transition: none; }
+}
