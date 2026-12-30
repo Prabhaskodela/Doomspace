@@ -1113,11 +1113,16 @@ function renderHeader() {
 
 function setTab(tab) {
   state.tab = tab;
-  $("chat-view").hidden = tab !== "chat";
-  $("files-view").hidden = tab !== "files";
-  $("ai-view").hidden = tab !== "ai";
-  $("spirit-ai-view").hidden = state.view !== "spirit-ai";
-  if (tab === "ai") renderAiView();
+  const spiritActive = state.view === "spirit-ai";
+  // Spirit AI is a standalone main view, never a second layer over channel chat.
+  $("chat-view").hidden = spiritActive || tab !== "chat";
+  $("files-view").hidden = spiritActive || tab !== "files";
+  $("ai-view").hidden = spiritActive || tab !== "ai";
+  $("spirit-ai-view").hidden = !spiritActive;
+  if (spiritActive) {
+    for (const id of ["empty-main", "memories-view", "admin-view", "study-hub-view"]) $(id).hidden = true;
+  }
+  if (tab === "ai" && !spiritActive) renderAiView();
   renderHeader();
   renderTypingIndicator();
 }
