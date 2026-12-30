@@ -1,7 +1,7 @@
 // Doomspace service worker.
-const CACHE_NAME = "doomspace-shell-v82";
+const CACHE_NAME = "doomspace-shell-v83";
 const APP_SHELL = new URL("./", self.location.href).href;
-const SHELL_ASSETS = ["index.html", "app.css?v=20261230-shell-grid-v18", "premium.css?v=20261230-shell-grid-v18", "app.js?v=20261230-shell-grid-v7", "config.js", "gemini.js", "backup.js", "pet.js", "spirit-ai.js", "study-hub.js", "manifest.json", "favicon.svg", "vendor/supabase-2.117.3.min.js"];
+const SHELL_ASSETS = ["index.html", "app.css?v=20261230-spirit-center-v19", "premium.css?v=20261230-spirit-center-v19", "app.js?v=20261230-shell-grid-v7", "config.js", "gemini.js", "backup.js", "pet.js", "spirit-ai.js", "study-hub.js", "manifest.json", "favicon.svg", "vendor/supabase-2.117.3.min.js"];
 
 self.addEventListener("install", (event) => {
   event.waitUntil((async () => {
